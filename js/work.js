@@ -121,7 +121,7 @@
       .filter(([, v]) => v);
     // Photo tiles for a gallery; empty lists show labelled placeholders.
     const tiles = (list, label, count, base) => (list || []).length
-      ? list.map((im, i) => ({ ...im, caption: P(im, 'caption') })).map((im, i) => locked
+      ? list.map((im, i) => ({ ...im, caption: P(im, 'caption') })).map((im, i) => locked && !im.unlocked
         ? `<figure class="reveal is-locked" style="--d:${base + i * 0.1}s"><img src="${esc(im.src)}" alt="" loading="lazy" /><span class="lock-badge">${LOCK}</span></figure>`
         : `<figure class="reveal" style="--d:${base + i * 0.1}s" tabindex="0" role="button" aria-label="View ${label.toLowerCase()} ${i + 1} larger"><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy"${im.focus ? ` style="object-position:${esc(im.focus)}"` : ''} />${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('')
       : Array.from({ length: count }, (_, i) => `<div class="placeholder reveal" style="--d:${base + i * 0.1}s">${T(label)} 0${i + 1}<small>assets/work/${esc(p.id)}/</small></div>`).join('');
@@ -257,7 +257,7 @@
     const m = e.target.closest('[data-mag]');
     if (m) return flip(m.closest('.mag'), m.dataset.mag === 'next' ? 1 : -1);
     const fig = e.target.closest('.pj-gallery figure:not(.is-locked)');
-    if (fig) openLightbox([...fig.parentElement.querySelectorAll('figure')], fig);
+    if (fig) openLightbox([...fig.parentElement.querySelectorAll('figure:not(.is-locked)')], fig);
   });
 
   // ── Lightbox: click a gallery photo to see it big, flip with ← / → ──
@@ -314,7 +314,7 @@
     }
     if (!active) return;
     const f = document.activeElement && document.activeElement.closest && document.activeElement.closest('.pj-gallery figure');
-    if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return openLightbox([...f.parentElement.querySelectorAll('figure')], f); }
+    if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return openLightbox([...f.parentElement.querySelectorAll('figure:not(.is-locked)')], f); }
     if (e.key === 'Escape') return close();
     const mag = active.classList.contains('is-dropped') && active.querySelector('.mag[data-pdf]:not([data-pdf=""])');
     if (mag && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) flip(mag, e.key === 'ArrowRight' ? 1 : -1);

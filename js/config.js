@@ -232,7 +232,8 @@ window.SITE = {
       ], video: '', links: [] },
     { id: 'unbound', title: 'UNBOUND', date: 'OCT 2026', color: '#44d95f', ink: '#000000',
       // Locked until the issue is out: shows COMING SOON, hides the text and credits, and uses blurred
-      // copies of the photos (locked/). To launch: set locked to false and point the paths back at the full-size images.
+      // copies of the photos (locked/). Single photos can be released early with unlocked: true + the full-size path.
+      // To launch: set locked to false and point the paths back at the full-size images.
       locked: true,
       tag: 'EDITION 03 · ANGELO BY ANGELO STUDIO', role: 'Editor-in-chief · Art director', format: 'Print magazine',
       summary: 'The third edition of Angelo by Angelo Studio asks what it means to be unbound. Cover star Eider Enamorado, a skater who never touches the brakes, spends an afternoon at the skatepark falling and getting back up until the trick finally lands on the sixteenth try, and explains why, for him, freedom means choosing your own rules.',
@@ -257,10 +258,10 @@ window.SITE = {
         { src: 'assets/work/unbound/locked/unbound-01.jpg' },
         { src: 'assets/work/unbound/locked/unbound-02.jpg' },
         { src: 'assets/work/unbound/locked/unbound-03.jpg' },
-        { src: 'assets/work/unbound/locked/unbound-04.jpg' },
+        { src: 'assets/work/unbound/unbound-04.jpg', unlocked: true }, // released early as a teaser
         { src: 'assets/work/unbound/locked/unbound-05.jpg' },
-        { src: 'assets/work/unbound/locked/unbound-06.jpg' },
-        { src: 'assets/work/unbound/locked/unbound-07.jpg' },
+        { src: 'assets/work/unbound/unbound-06.jpg', unlocked: true }, // released early as a teaser
+        { src: 'assets/work/unbound/unbound-07.jpg', unlocked: true }, // released early as a teaser
         { src: 'assets/work/unbound/locked/unbound-08.jpg' },
         { src: 'assets/work/unbound/locked/unbound-09.jpg' },
         { src: 'assets/work/unbound/locked/unbound-10.jpg' },
