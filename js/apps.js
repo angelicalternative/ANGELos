@@ -425,31 +425,43 @@ function Minesweeper(win) {
     led();
   }
 
-  board.addEventListener('click', e => {
-    const b = e.target.closest('.ms-cell');
-    if (!b || state === 'over') return;
-    const k = +b.dataset.k;
-    if (flagMode) { toggleFlag(k); return; }
+  function dig(k) {
     if (cells[k].flag || cells[k].open) return;
     if (state === 'ready') plant(k);
     if (cells[k].mine) return lose(k);
     open(k); face('smile'); checkWin();
+  }
+  // Holding Ctrl flips flag mode while it's held (on → off, off → on); letting go flips it back.
+  let ctrlHeld = false;
+  const flagging = () => flagMode !== ctrlHeld;
+  function paintFlagMode() {
+    flagBtn.setAttribute('aria-pressed', flagging());
+    flagBtn.querySelector('b').textContent = I18N.t(flagging() ? 'ON' : 'OFF');
+  }
+  const setCtrl = on => { if (on !== ctrlHeld) { ctrlHeld = on; paintFlagMode(); } };
+  document.addEventListener('keydown', e => { if (e.key === 'Control' && !win.hidden) setCtrl(true); });
+  document.addEventListener('keyup', e => { if (e.key === 'Control') setCtrl(false); });
+  window.addEventListener('blur', () => setCtrl(false)); // switching apps while holding Ctrl
+  board.addEventListener('click', e => {
+    const b = e.target.closest('.ms-cell');
+    if (!b || state === 'over') return;
+    const k = +b.dataset.k;
+    if (flagMode !== (ctrlHeld || e.ctrlKey)) toggleFlag(k); else dig(k);
   });
+  // Right-click always does the opposite of the flag mode you picked: flags normally, digs in flag mode.
   board.addEventListener('contextmenu', e => {
     const b = e.target.closest('.ms-cell');
     if (!b) return;
     e.preventDefault();
-    toggleFlag(+b.dataset.k);
+    if (state === 'over') return;
+    const k = +b.dataset.k;
+    if (flagMode) dig(k); else toggleFlag(k);
   });
   board.addEventListener('pointerdown', e => { if (state !== 'over' && e.button === 0 && e.target.closest('.ms-cell')) face('wow'); });
   document.addEventListener('pointerup', () => { if (state !== 'over') face('smile'); });
   faceBtn.addEventListener('click', reset);
-  flagBtn.addEventListener('click', () => {
-    flagMode = !flagMode;
-    flagBtn.setAttribute('aria-pressed', flagMode);
-    flagBtn.querySelector('b').textContent = I18N.t(flagMode ? 'ON' : 'OFF');
-  });
+  flagBtn.addEventListener('click', () => { flagMode = !flagMode; paintFlagMode(); });
   flagBtn.querySelector('.ms-flag-ico').innerHTML = FLAG;
-  I18N.on(() => { flagBtn.querySelector('b').textContent = I18N.t(flagMode ? 'ON' : 'OFF'); });
+  I18N.on(paintFlagMode);
   reset();
 }

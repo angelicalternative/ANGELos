@@ -198,6 +198,8 @@
       if (e.target.closest('.cvd-toggle')) showMenu(!isOpen());
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { showMenu(false); btn.focus(); } });
+    // Clicking or tapping anywhere outside the panel closes it too.
+    document.addEventListener('pointerdown', e => { if (isOpen() && !e.target.closest('.cvd-wrap')) showMenu(false); });
     document.body.appendChild(wrap);
     showMenu(false);
     apply();
