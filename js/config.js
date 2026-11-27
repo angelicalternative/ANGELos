@@ -235,7 +235,6 @@ window.SITE = {
       // copies of the photos (locked/). Single photos can be released early with unlocked: true + the full-size path.
       // To launch: set locked to false and point the paths back at the full-size images.
       locked: true,
-      pixelReveal: true, // photos sharpen out of chunky pixels as they scroll in (also after launch)
       tag: 'EDITION 03 · ANGELO BY ANGELO STUDIO', role: 'Editor-in-chief · Art director', format: 'Print magazine',
       summary: 'The third edition of Angelo by Angelo Studio asks what it means to be unbound. Cover star Eider Enamorado, a skater who never touches the brakes, spends an afternoon at the skatepark falling and getting back up until the trick finally lands on the sixteenth try, and explains why, for him, freedom means choosing your own rules.',
       favicon: 'assets/icons/tv.svg',
