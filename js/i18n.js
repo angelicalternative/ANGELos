@@ -49,6 +49,9 @@
     'INSTAGRAM & PROMO': 'INSTAGRAM Y PROMO', 'CREDITS': 'CRÉDITOS', 'LINKS': 'ENLACES', 'NEXT:': 'SIGUIENTE:',
     'CLOSE': 'CERRAR', 'OPEN PDF': 'ABRIR PDF', 'PAGES': 'PÁGS.', 'LOADING': 'CARGANDO', 'PREV': 'ANT.', 'NEXT': 'SIG.',
     'IMAGE': 'IMAGEN', 'POST': 'POST', 'GOES HERE': 'VA AQUÍ',
+    // Picture viewer
+    'PICTURE VIEWER': 'VISOR DE IMÁGENES', 'DOWNLOAD HIGH QUALITY': 'DESCARGAR EN ALTA CALIDAD',
+    'Loading…': 'Cargando…', 'Enhancing…': 'Mejorando…', 'Done': 'Listo',
     // Colour-blind setting
     'COLORBLIND MODE': 'MODO DALTONISMO', 'Accessibility': 'Accesibilidad',
   };

@@ -28,7 +28,7 @@
   function place(w) {
     // Kept clear of the right-hand icon column where possible.
     const pos = { about: [493, 171], playlist: [780, 150], resume: [640, 40], contact: [560, 220],
-                  photos: [330, 80], globe: [600, 130], mines: [470, 180], junk: [520, 110] }[w.id.slice(4)] || [200, 120];
+                  photos: [330, 80], globe: [600, 130], mines: [470, 180], junk: [520, 110], viewer: [760, 70] }[w.id.slice(4)] || [200, 120];
     const sx = window.innerWidth / 1512, sy = window.innerHeight / 982;
     const W = w.offsetWidth, H = w.offsetHeight;
     const x = Math.max(8, Math.min(window.innerWidth - W - 8, pos[0] * sx));
@@ -114,7 +114,8 @@
   PhotoGallery(Win.get('photos'), SITE.photos || []);
   GlobeTracker(Win.get('globe'), SITE.countries || [], SITE.territories || []);
   Minesweeper(Win.get('mines'));
-  JunkFolder(Win.get('junk'), SITE.junk || []);
+  const pictureViewer = PictureViewer(Win.get('viewer'), () => Win.open('viewer'));
+  JunkFolder(Win.get('junk'), SITE.junk || [], it => pictureViewer.show(it));
 
   // ── Resume (PDF.js) ───────────────────────────────────────
   const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2];

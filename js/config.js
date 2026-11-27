@@ -64,7 +64,7 @@ window.SITE = {
   // Junk folder: creative odds and ends, just for fun. Put files in assets/junk.
   // Images/GIFs open full size, .mp4/.webm/.mov play, .txt/.md open as notes.
   junk: [
-    { src: 'assets/junk/lux.png', name: 'lux.png' },
+    { src: 'assets/junk/lux.png', name: 'lux.png', hq: 'assets/junk/hq/lux.jpg' }, // hq = the original, for the viewer's download button
     { src: 'assets/junk/skatepark.png', name: 'skatepark.png' },
     { src: 'assets/junk/vision-demo.mp3', name: 'VISION.als', note: 'Ableton project · playing the demo bounce', es: { note: 'Proyecto de Ableton · sonando el demo' } },
     { src: 'assets/junk/emi.m4a', name: 'EMI.aif' },

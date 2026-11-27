@@ -23,7 +23,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/about.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/os.css?v=20261127c" />
+  <link rel="stylesheet" href="css/os.css?v=20261127d" />
   <script>
     // Keep the address clean: angelogibbs.com/index.html shows as angelogibbs.com/.
     if (/\/index\.html$/.test(location.pathname) && location.protocol !== 'file:') {
@@ -190,6 +190,21 @@
       <footer class="junk-status"><span class="junk-count"></span><span data-i18n>just for fun</span></footer>
     </section>
 
+    <!-- Picture viewer (Junk images pop out here) -->
+    <section class="win win-viewer" id="win-viewer" data-win hidden aria-label="Picture viewer">
+      <header class="titlebar">
+        <button class="tb-close" type="button" data-close aria-label="Close"><img src="assets/icons/close.svg" alt="" /></button>
+        <h2 class="pv-title">PICTURE VIEWER</h2>
+      </header>
+      <div class="win-body pv">
+        <div class="pv-stage"><canvas class="pv-canvas" width="320" height="320"></canvas></div>
+        <div class="pv-bar">
+          <span class="pv-status"></span>
+          <a class="px-btn pv-dl" hidden><span data-i18n>DOWNLOAD HIGH QUALITY</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Resume -->
     <section class="win win-resume" id="win-resume" data-win hidden aria-label="Resume">
       <header class="titlebar">
@@ -258,14 +273,14 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-  <script src="js/i18n.js?v=20261127c" defer></script>
-  <script src="js/config.js?v=20261127c" defer></script>
-  <script src="js/pixel.js?v=20261127c" defer></script>
-  <script src="js/player.js?v=20261127c" defer></script>
-  <script src="js/mini.js?v=20261127c" defer></script>
-  <script src="js/playlist.js?v=20261127c" defer></script>
-  <script src="js/apps.js?v=20261127c" defer></script>
-  <script src="js/app.js?v=20261127c" defer></script>
-  <script src="js/boot.js?v=20261127c" defer></script>
+  <script src="js/i18n.js?v=20261127d" defer></script>
+  <script src="js/config.js?v=20261127d" defer></script>
+  <script src="js/pixel.js?v=20261127d" defer></script>
+  <script src="js/player.js?v=20261127d" defer></script>
+  <script src="js/mini.js?v=20261127d" defer></script>
+  <script src="js/playlist.js?v=20261127d" defer></script>
+  <script src="js/apps.js?v=20261127d" defer></script>
+  <script src="js/app.js?v=20261127d" defer></script>
+  <script src="js/boot.js?v=20261127d" defer></script>
 </body>
 </html>

@@ -46,7 +46,7 @@ function PhotoGallery(win, photos) {
 }
 
 // ── Junk folder ─────────────────────────────────────────────
-function JunkFolder(win, items) {
+function JunkFolder(win, items, showImage) {
   const $ = sel => win.querySelector(sel);
   const grid = $('.junk-grid'), view = $('.junk-view'), stage = $('.junk-stage');
   const ext = s => (s.split('?')[0].split('.').pop() || '').toLowerCase();
@@ -80,6 +80,8 @@ function JunkFolder(win, items) {
   async function open(i) {
     const it = items[i], k = kind(it.src), name = it.name || it.src.split('/').pop();
     $('.junk-title').textContent = name;
+    // Pictures pop out into the Picture Viewer window instead of opening in the folder.
+    if (k === 'image' && showImage) return showImage(it);
     if (k === 'image') stage.innerHTML = `<img src="${it.src}" alt="${esc(name)}" />`;
     else if (k === 'video') stage.innerHTML = `<video src="${it.src}" controls autoplay playsinline></video>`;
     else if (k === 'audio') stage.innerHTML =
@@ -100,6 +102,72 @@ function JunkFolder(win, items) {
   grid.addEventListener('click', e => { const b = e.target.closest('.junk-item'); if (b) open(+b.dataset.i); });
   $('.junk-back').addEventListener('click', back);
   win.addEventListener('win:close', back);
+}
+
+// ── Picture viewer ──────────────────────────────────────────
+// Opens a picture like an old dial-up viewer: a loading line draws the pixel version from the
+// top down, then it sharpens in pixel steps to a medium-quality version (from `hq` when there is
+// one) and a Download High Quality button appears. Config: { src, name, hq } in SITE.junk.
+function PictureViewer(win, openWin) {
+  const $ = sel => win.querySelector(sel);
+  const canvas = $('.pv-canvas'), ctx = canvas.getContext('2d'), status = $('.pv-status'), dl = $('.pv-dl'), title = $('.pv-title');
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let run = 0, current = null;
+  win.addEventListener('win:close', () => { run++; });
+  const say = (key, extra = '') => { status.textContent = I18N.t(key) + extra; };
+
+  async function show(it) {
+    const id = ++run, alive = () => id === run;
+    current = it;
+    const name = it.name || it.src.split('/').pop();
+    title.textContent = name;
+    dl.hidden = true;
+    if (it.hq) { dl.href = it.hq; dl.download = name.replace(/\.\w+$/, '') + '-hq.' + it.hq.split('.').pop(); }
+    openWin();
+    win.classList.remove('pv-pop'); void win.offsetWidth; win.classList.add('pv-pop');
+    say('Loading…', ' 0%');
+    const hqP = it.hq ? load(it.hq) : Promise.resolve(null);
+    const px = await load(it.src);
+    if (!alive() || !px) return;
+    // Size the picture to fit the window, keeping its shape.
+    const maxW = Math.min(520, window.innerWidth - 80), maxH = Math.min(440, window.innerHeight - 230);
+    const r = Math.min(maxW / px.naturalWidth, maxH / px.naturalHeight);
+    const W = canvas.width = Math.round(px.naturalWidth * r), H = canvas.height = Math.round(px.naturalHeight * r);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.imageSmoothingEnabled = false;
+    // 1. The loading line: the pixel version appears row by row from the top.
+    const ROWS = still() ? 1 : 28;
+    for (let k = 1; k <= ROWS; k++) {
+      const y = Math.round(H * k / ROWS);
+      ctx.fillStyle = '#1A1A1A'; ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(px, 0, 0, px.naturalWidth, px.naturalHeight * k / ROWS, 0, 0, W, y);
+      if (k < ROWS) { ctx.fillStyle = '#F7D417'; ctx.fillRect(0, y, W, 3); }
+      say('Loading…', ` ${Math.round(k / ROWS * 100)}%`);
+      await wait(45 + Math.random() * 60);
+      if (!alive()) return;
+    }
+    // 2. The pixel fade: sharper and sharper, stopping at a medium quality (2px blocks).
+    const hq = await hqP;
+    if (!alive()) return;
+    if (hq) {
+      say('Enhancing…');
+      const tiny = document.createElement('canvas'), t = tiny.getContext('2d');
+      const steps = still() ? [2] : [12, 9, 7, 5, 4, 3, 2];
+      for (const b of steps) {
+        tiny.width = Math.ceil(W / b); tiny.height = Math.ceil(H / b);
+        t.drawImage(hq, 0, 0, tiny.width, tiny.height);
+        ctx.drawImage(tiny, 0, 0, W, H);
+        await wait(110);
+        if (!alive()) return;
+      }
+    }
+    say('Done');
+    dl.hidden = !it.hq;
+  }
+  I18N.on(() => { if (current && status.textContent) say(dl.hidden && current.hq ? 'Loading…' : 'Done'); });
+  return { show };
 }
 
 // ── Pixel confetti ──────────────────────────────────────────
