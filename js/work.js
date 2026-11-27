@@ -228,7 +228,59 @@
       band.classList.add('is-dropped');
       band.querySelector('[data-close]').focus({ preventScroll: true });
       loadMag(band.querySelector('.mag'));
+      if (projects[k].pixelReveal) pixelReveal(band);
     }, switching ? MOVE * 0.75 : MOVE);
+  }
+
+  // ── Retro reveal: photos start as chunky pixel blocks and sharpen in steps as they scroll in ──
+  const PIXEL_STEPS = [48, 32, 22, 15, 10, 7, 5, 3, 2];
+  let pixelObserver = null;
+  function pixelReveal(band) {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    if (pixelObserver) pixelObserver.disconnect();
+    pixelObserver = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      pixelObserver.unobserve(en.target);
+      const img = en.target;
+      if (img.complete && img.naturalWidth) pixelIn(img); else img.addEventListener('load', () => pixelIn(img), { once: true });
+    }), { threshold: 0.25 });
+    band.querySelectorAll('.pj-gallery figure:not(.is-locked) img, .pj-cover-art:not(.is-locked) img').forEach(img => {
+      if (img.dataset.pixeled) return;
+      img.dataset.pixeled = '1';
+      pixelObserver.observe(img);
+    });
+  }
+  function pixelIn(img) {
+    const W = img.offsetWidth, H = img.offsetHeight;
+    if (!W || !H) return;
+    const c = document.createElement('canvas');
+    c.className = 'px-reveal';
+    c.width = W; c.height = H;
+    Object.assign(c.style, { left: img.offsetLeft + 'px', top: img.offsetTop + 'px', width: W + 'px', height: H + 'px' });
+    img.parentElement.appendChild(c);
+    const ctx = c.getContext('2d'), tiny = document.createElement('canvas'), tctx = tiny.getContext('2d');
+    // Same framing as the photo on the page (object-fit: cover when it's cropped).
+    const r = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const sw = W / r, sh = H / r, sx = (img.naturalWidth - sw) / 2, sy = (img.naturalHeight - sh) / 2;
+    const draw = b => {
+      tiny.width = Math.max(1, Math.ceil(W / b)); tiny.height = Math.max(1, Math.ceil(H / b));
+      tctx.drawImage(img, sx, sy, sw, sh, 0, 0, tiny.width, tiny.height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(tiny, 0, 0, W, H);
+    };
+    draw(PIXEL_STEPS[0]); // the photo fades in as chunky blocks…
+    let i = 1;
+    const step = () => {
+      if (i >= PIXEL_STEPS.length) return c.remove();
+      draw(PIXEL_STEPS[i++]);
+      setTimeout(step, 120);
+    };
+    // …and only starts sharpening once its fade-in has finished (or after 2.5s at most).
+    const holder = img.closest('.reveal') || img.parentElement, t0 = performance.now();
+    (function wait() {
+      if (+getComputedStyle(holder).opacity >= 0.99 || performance.now() - t0 > 2500) setTimeout(step, 300);
+      else requestAnimationFrame(wait);
+    })();
   }
   function close({ push = true } = {}) {
     if (!active) return;
@@ -329,6 +381,7 @@
       pnl.innerHTML = build(projects[k], k);
       pnl.scrollTop = top;
       loadMag(active.querySelector('.mag'));
+      if (projects[k].pixelReveal) pixelReveal(active);
     } else document.title = `${T('My Work')} — Angelo Gibbs`;
   });
   if (I18N.es) document.title = `${T('My Work')} — Angelo Gibbs`;

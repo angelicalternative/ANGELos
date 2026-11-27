@@ -441,3 +441,7 @@ body.work-page { background: var(--maroon); }
 
 /* Inside a project, selected text flips that project's colours: its colour on its ink. */
 .band ::selection { background: var(--ink, #000); color: var(--c, #fff); }
+
+/* Retro reveal: a canvas laid over a photo while it de-pixelates (js/work.js → pixelReveal) */
+.pj-gallery figure, .pj-cover-art { position: relative; }
+.px-reveal { position: absolute; z-index: 1; pointer-events: none; image-rendering: pixelated; }
