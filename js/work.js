@@ -173,7 +173,7 @@
             <h3 class="reveal" style="--d:.5s">${T(isEvent ? 'PHOTOS' : 'BEHIND THE SCENES')}</h3>
             <div class="pj-gallery">${imgs}</div>
           </section>
-          ${locked ? '' : `<section class="pj-section">
+          ${locked || !(p.promo || []).length ? '' : `<section class="pj-section">
             <h3 class="reveal" style="--d:.55s">${esc(T('INSTAGRAM & PROMO'))}</h3>
             <div class="pj-gallery pj-gallery-ig${p.promoRatio === 'auto' ? ' is-natural' : ''}" style="--cols:${p.promoCols || Math.min(3, (p.promo || []).length || 3)}${p.promoRatio && p.promoRatio !== 'auto' ? `;--ar:${esc(p.promoRatio)}` : ''}">${promo}</div>
           </section>`}
