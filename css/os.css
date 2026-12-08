@@ -917,3 +917,94 @@ html[data-cvd] .mw-info a, html[data-cvd] .contact-addr { text-decoration: under
   .mini:active { cursor: default; }
   .mini { right: auto; left: 50%; bottom: 12px; transform: translateX(-50%) scale(.72); transform-origin: bottom center; }
 }
+
+/* ── Taskbar, Start menu, Shut Down, screensaver (js/shell.js) ───────────── */
+:root { --taskbar: 44px; }
+.win { max-height: calc(100vh - 24px - var(--taskbar)); }
+.mini { bottom: calc(40px + var(--taskbar)); }
+.taskbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100000; height: var(--taskbar);
+  display: flex; align-items: center; gap: 6px; padding: 4px 6px; box-sizing: border-box;
+  background: #C0C0C0; border-top: 2px solid #fff; box-shadow: 0 -1px 0 #DFDFDF; font-family: var(--ui);
+}
+/* Win95 bevel: light top-left, dark bottom-right; pressed = inverted */
+.tb-start, .tb-task, .tb-tray {
+  display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; box-sizing: border-box;
+  background: #C0C0C0; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: inset -1px -1px 0 #808080;
+  color: #000; font: 15px/1 var(--ui);
+}
+.tb-start { flex: none; font-weight: 700; letter-spacing: .04em; }
+.tb-start img, .tb-task img { width: 22px; height: 22px; image-rendering: pixelated; flex: none; }
+.tb-start.is-down, .tb-start:active, .tb-task.is-active {
+  border-color: #404040 #fff #fff #404040; box-shadow: inset 1px 1px 0 #808080;
+  background: repeating-conic-gradient(#C0C0C0 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+}
+.tb-start:focus-visible, .tb-task:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+.tb-tasks { flex: 1; min-width: 0; display: flex; gap: 4px; overflow: hidden; }
+.tb-task { flex: 0 1 180px; min-width: 0; }
+.tb-task span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tb-task.is-min { color: #444; }
+.tb-tray { flex: none; gap: 10px; border-color: #808080 #fff #fff #808080; box-shadow: none; padding: 0 10px; }
+.tb-clock { font-size: 15px; white-space: nowrap; }
+/* The EN/ES + accessibility switches live in the tray now */
+.tb-tray .site-prefs { position: static; display: flex; flex-direction: row; align-items: center; gap: 6px; z-index: auto; }
+.tb-tray .lang-toggle, .tb-tray .cvd-toggle { box-shadow: 2px 2px 0 var(--black); }
+.tb-tray .lang-toggle button, .tb-tray .cvd-toggle { padding: 3px 8px 2px; font-size: 12px; }
+.tb-tray .cvd-menu { left: auto; right: 0; bottom: calc(100% + 16px); }
+
+/* Start menu: grey panel with a vertical brand strip, like Windows 95 */
+.start-menu {
+  position: absolute; left: 4px; bottom: calc(100% + 2px); display: flex; min-width: 240px;
+  background: #C0C0C0; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: inset -1px -1px 0 #808080, 4px 4px 0 rgba(0, 0, 0, .35);
+}
+.start-menu[hidden] { display: none; }
+.sm-side { display: flex; align-items: flex-end; width: 30px; background: linear-gradient(var(--blue), #000); }
+.sm-side span { writing-mode: vertical-rl; transform: rotate(180deg); padding: 10px 0; font: 700 20px/30px var(--ui); color: #C0C0C0; letter-spacing: .06em; }
+.sm-side b { color: #fff; font-weight: 400; }
+.sm-list { flex: 1; list-style: none; margin: 0; padding: 4px 0; }
+.sm-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 5px 16px 5px 10px; background: none; border: 0; font: 16px/1.2 var(--ui); color: #000; text-align: left; }
+.sm-item img { width: 32px; height: 32px; image-rendering: pixelated; flex: none; }
+.sm-item:hover, .sm-item:focus-visible { background: var(--blue); color: #fff; outline: none; }
+.sm-sep { height: 0; margin: 4px 4px; border-top: 1px solid #808080; border-bottom: 1px solid #fff; }
+
+/* Shut Down */
+.shutdown { position: fixed; inset: 0; z-index: 200000; display: grid; place-content: center; gap: 18px; padding: 24px; background: rgba(0, 0, 0, .75); text-align: center; animation: sdFade .6s ease both; }
+.shutdown.is-off { background: #000; cursor: pointer; }
+@keyframes sdFade { from { background: rgba(0, 0, 0, 0); } }
+.sd-wait { margin: 0; padding: 14px 22px; background: #C0C0C0; border: 2px solid; border-color: #fff #404040 #404040 #fff; font: 18px/1.3 var(--ui); color: #000; }
+.sd-safe { margin: 0; font: 34px/1.25 'W95FA', var(--ui); color: #F2A341; animation: sdFade .8s ease both; }
+.sd-hint { margin: 0; font: 14px/1.2 var(--ui); color: #777; letter-spacing: .08em; animation: sdHint 2s 1.5s both; }
+@keyframes sdHint { from { opacity: 0; } }
+
+/* Screensaver */
+.saver { position: fixed; inset: 0; z-index: 300000; width: 100vw; height: 100vh; image-rendering: pixelated; background: #000; cursor: none; }
+
+/* Notepad */
+.win-notepad { width: 640px; height: min(480px, calc(100vh - 24px - var(--taskbar))); }
+.np { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.np-menu { display: flex; gap: 18px; padding: 4px 12px; border-bottom: 2px solid #808080; background: #C0C0C0; font: 15px/1.4 var(--ui); }
+.np-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 170px 1fr; }
+.np-files { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--gray-lt); border-right: 2px solid #808080; overflow: auto; }
+.np-file { display: flex; align-items: center; gap: 8px; padding: 4px 6px; background: none; border: 0; font: 14px/1.2 var(--ui); text-align: left; color: #000; }
+.np-file img { width: 20px; height: 20px; image-rendering: pixelated; }
+.np-file.is-on, .np-file:hover { background: var(--blue); color: #fff; }
+.np-text { margin: 0; padding: 14px 16px; overflow: auto; background: #fff; border: 2px solid; border-color: #808080 #fff #fff #808080; font: 17px/1.45 'W95FA', monospace; color: #000; white-space: pre-wrap; outline: none; }
+.np-foot { display: flex; justify-content: space-between; gap: 12px; padding: 6px 12px; border-top: 2px solid #808080; font: 13px/1.3 var(--ui); color: #444; }
+.np-substack { color: var(--blue); }
+
+@media (max-width: 760px) {
+  :root { --taskbar: 44px; }
+  .tb-tasks { display: none; } /* phones show one window at a time; the bar keeps Start + tray */
+  .taskbar { justify-content: space-between; }
+  .tb-start span { font-size: 14px; }
+  .tb-tray { gap: 6px; padding: 0 6px; }
+  .tb-clock { font-size: 13px; }
+  .tb-tray .site-prefs { position: static; right: auto; bottom: auto; flex-direction: row; }
+  .mini { bottom: calc(12px + var(--taskbar)); }
+  .win { max-height: calc(100vh - 24px - var(--taskbar)); }
+  .start-menu { left: 4px; right: 4px; }
+  .np-main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .np-files { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 2px solid #808080; }
+  .np-text { font-size: 15px; }
+  .sd-safe { font-size: 24px; }
+}

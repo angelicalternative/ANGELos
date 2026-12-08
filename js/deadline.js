@@ -2,7 +2,7 @@
 // issue goes to print in 60 seconds: pick the cover photo, the masthead colour and the cover
 // line, then see your cover next to the real one. Content lives in js/deadline-config.js.
 // Everything on screen is pixel art: covers and photos are drawn small and scaled up crisply.
-// The CD-ROM intro, sounds and sun mascot match Angel Records (records.html).
+// The CD-ROM look (shortcut, busy cursor, splash, loading cards) comes from css/cdrom.css.
 (function () {
   const cfg = window.DEADLINE;
   const root = document.getElementById('arp');
@@ -84,7 +84,7 @@
 
   // ── Cute sound effects, made in the browser (no files). Off until the first tap/click. ──
   const SFX = (() => {
-    const KEY_S = 'angel-records-sound';
+    const KEY_S = 'angelos-games-sound';
     let on = true;
     try { on = localStorage.getItem(KEY_S) !== 'off'; } catch (e) {}
     let ctx = null, out = null, pad = null;
@@ -388,7 +388,7 @@
   function publisher() {
     showScreen(`
       <div class="ar-pub">
-        <img class="ar-pub-logo" src="assets/angel-records/angelos-original-games.png" alt="ANGELOS Original Games">
+        <img class="ar-pub-logo" src="assets/games/angelos-original-games.png" alt="ANGELOS Original Games">
         ${sparkle()}
       </div>${skipBtn()}`, 'is-pub ar-crt');
     later(() => SFX.chime(), 700);

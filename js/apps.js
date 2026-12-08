@@ -104,6 +104,30 @@ function JunkFolder(win, items, showImage) {
   win.addEventListener('win:close', back);
 }
 
+// ── Notepad ─────────────────────────────────────────────────
+// Short writings and behind-the-scenes notes, as .txt files. Config: SITE.notes in js/config.js.
+function Notepad(win, notes, substackUrl) {
+  const $ = sel => win.querySelector(sel);
+  const files = $('.np-files'), text = $('.np-text'), title = $('.np-title'), info = $('.np-info'), sub = $('.np-substack');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let at = 0;
+  function paint() {
+    files.innerHTML = notes.map((n, i) =>
+      `<button type="button" class="np-file${i === at ? ' is-on' : ''}" data-i="${i}"><img src="assets/icons/notepad.svg" alt="" />${esc(n.name)}</button>`).join('');
+    const n = notes[at];
+    if (!n) { text.textContent = ''; return; }
+    title.textContent = `${n.name} - ${I18N.t('NOTEPAD')}`;
+    text.textContent = I18N.pick(n, 'text');
+    text.scrollTop = 0;
+    info.textContent = n.date || '';
+    sub.hidden = !substackUrl;
+    if (substackUrl) { sub.href = substackUrl; sub.textContent = I18N.t('Read more on Substack') + ' →'; }
+  }
+  files.addEventListener('click', e => { const b = e.target.closest('.np-file'); if (b) { at = +b.dataset.i; paint(); } });
+  I18N.on(paint);
+  paint();
+}
+
 // ── Picture viewer ──────────────────────────────────────────
 // Opens a picture like an old dial-up viewer: a loading line draws the pixel version from the
 // top down, then it sharpens in pixel steps to a medium-quality version (from `hq` when there is

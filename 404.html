@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ANGELos — Fatal exception</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/about.svg" />
+  <style>
+    /* GitHub Pages shows this page for any address that doesn't exist, so every path is absolute. */
+    @font-face { font-family: 'W95FA'; src: url('/assets/fonts/w95fa/w95f.woff2') format('woff2'), url('/assets/fonts/w95fa/w95f.woff') format('woff'); font-display: swap; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+      background: #0000AA; color: #fff; cursor: pointer;
+      font: 20px/1.5 'W95FA', 'Courier New', monospace; -webkit-font-smoothing: none;
+    }
+    ::selection { background: #fff; color: #0000AA; }
+    .bsod { max-width: 720px; }
+    .bsod h1 { display: table; margin: 0 auto 28px; padding: 0 10px; background: #AAAAAA; color: #0000AA; font: inherit; font-weight: 400; }
+    .bsod p { margin: 0 0 22px; }
+    .bsod .go { margin-top: 34px; text-align: center; }
+    .cursor { display: inline-block; width: .6em; height: 1.05em; margin-left: 4px; vertical-align: -.15em; background: #fff; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+    @media (max-width: 600px) { body { font-size: 16px; } }
+  </style>
+</head>
+<body>
+  <main class="bsod" role="alert">
+    <h1>ANGELos</h1>
+    <p data-en="A fatal exception 404 has occurred at angelogibbs.com. The page you were looking for could not be found. It may have moved, been renamed, or never existed."
+       data-es="Ha ocurrido una excepción fatal 404 en angelogibbs.com. No se encontró la página que buscabas. Puede que se haya movido, cambiado de nombre o que nunca haya existido."></p>
+    <p data-en="* Press any key to return to ANGELos.&#10;* Check the address for typos. Angelo would never."
+       data-es="* Presiona cualquier tecla para volver a ANGELos.&#10;* Revisa la dirección. Angelo jamás se equivocaría." style="white-space: pre-line"></p>
+    <p class="go"><span data-en="Press any key to continue" data-es="Presiona cualquier tecla para continuar"></span><span class="cursor" aria-hidden="true"></span></p>
+  </main>
+  <script>
+    // Same language as the rest of the site (saved by the EN/ES switch), else the browser's.
+    var lang = 'en';
+    try { lang = localStorage.getItem('angelos-lang') || ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang) || el.getAttribute('data-en'); });
+    // Any key, click or tap returns to the desktop.
+    function home() { location.href = '/'; }
+    addEventListener('keydown', home);
+    addEventListener('click', home);
+  </script>
+</body>
+</html>

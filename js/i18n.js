@@ -49,6 +49,10 @@
     'INSTAGRAM & PROMO': 'INSTAGRAM Y PROMO', 'CREDITS': 'CRÉDITOS', 'LINKS': 'ENLACES', 'NEXT:': 'SIGUIENTE:',
     'CLOSE': 'CERRAR', 'OPEN PDF': 'ABRIR PDF', 'PAGES': 'PÁGS.', 'LOADING': 'CARGANDO', 'PREV': 'ANT.', 'NEXT': 'SIG.',
     'IMAGE': 'IMAGEN', 'POST': 'POST', 'GOES HERE': 'VA AQUÍ',
+    // Taskbar, Start menu, Shut Down, Notepad
+    'NOTEPAD': 'BLOC DE NOTAS', 'Shut Down…': 'Apagar…', 'Please wait while ANGELos shuts down…': 'Espera mientras ANGELos se apaga…',
+    'It’s now safe to turn off your computer.': 'Ya puedes apagar tu computador con seguridad.',
+    'Click anywhere to start up again': 'Haz clic en cualquier lugar para encenderlo de nuevo', 'Read more on Substack': 'Lee más en Substack',
     // Picture viewer
     'PICTURE VIEWER': 'VISOR DE IMÁGENES', 'DOWNLOAD HIGH QUALITY': 'DESCARGAR EN ALTA CALIDAD',
     'Loading…': 'Cargando…', 'Enhancing…': 'Mejorando…', 'Done': 'Listo',

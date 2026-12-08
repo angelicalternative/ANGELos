@@ -73,6 +73,14 @@ window.SITE = {
     { src: 'assets/junk/vinyl.png', name: 'vinyl.png' },
   ],
 
+  // Notepad (Start menu → Notepad): short writings and behind-the-scenes notes, newest first.
+  // Each note is a .txt "file": { name, date, text, es: { text } }. Line breaks are kept.
+  notes: [
+    { name: 'readme.txt', date: 'DEC 2026',
+      text: 'ANGELos v1.0\n\nWelcome to my computer. Make yourself at home.\n\nThings to try:\n  - Drag any window by its title bar.\n  - Open My Work to flip through every issue of Angelo.\n  - The Globe Tracker counts every country I’ve been to.\n  - In Minesweeper, hold Ctrl to switch flag mode.\n  - Leave me alone for a minute. Something happens.\n  - When you’re done, Start → Shut Down.\n\nMore notes coming soon.\n\n- Angelo',
+      es: { text: 'ANGELos v1.0\n\nBienvenido a mi computador. Siéntete en casa.\n\nCosas para probar:\n  - Arrastra cualquier ventana desde su barra de título.\n  - Abre Mi Trabajo para ver cada edición de Angelo.\n  - El Globe Tracker cuenta cada país que he visitado.\n  - En Buscaminas, mantén Ctrl para cambiar el modo bandera.\n  - Déjame quieto un minuto. Algo pasa.\n  - Cuando termines, Inicio → Apagar.\n\nMás notas pronto.\n\n- Angelo' } },
+  ],
+
   // Globe tracker: every country you've been to (these count toward the 195).
   // Use a plain name, or { name, places: [...] } to list cities/states under it.
   // territory: true adds a small “(territory)” note under the name.

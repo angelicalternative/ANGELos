@@ -22,17 +22,19 @@
     },
     close(id) { const w = this.get(id); if (w) { w.hidden = true; w.dispatchEvent(new CustomEvent('win:close')); } },
     focus(w) { w.style.zIndex = ++z; },
+    top: () => z,
   };
+  window.ANGELOS_WIN = Win; // the taskbar and Start menu (js/shell.js) open, focus and minimise windows
 
   // Default spots match the Figma frames on a 1512×982 desktop; clamped on smaller screens.
   function place(w) {
     // Kept clear of the right-hand icon column where possible.
     const pos = { about: [493, 171], playlist: [780, 150], resume: [640, 40], contact: [560, 220],
-                  photos: [330, 80], globe: [600, 130], mines: [470, 180], junk: [520, 110], viewer: [760, 70] }[w.id.slice(4)] || [200, 120];
+                  photos: [330, 80], globe: [600, 130], mines: [470, 180], junk: [520, 110], viewer: [760, 70], notepad: [380, 90] }[w.id.slice(4)] || [200, 120];
     const sx = window.innerWidth / 1512, sy = window.innerHeight / 982;
     const W = w.offsetWidth, H = w.offsetHeight;
     const x = Math.max(8, Math.min(window.innerWidth - W - 8, pos[0] * sx));
-    const y = Math.max(8, Math.min(window.innerHeight - H - 8, pos[1] * sy));
+    const y = Math.max(8, Math.min(window.innerHeight - H - 52, pos[1] * sy)); // clear of the taskbar
     w.style.left = x + 'px';
     w.style.top = y + 'px';
   }
@@ -50,7 +52,7 @@
     bar.addEventListener('pointermove', e => {
       if (!d) return;
       const x = Math.max(-w.offsetWidth + 80, Math.min(window.innerWidth - 80, e.clientX - d.dx));
-      const y = Math.max(0, Math.min(window.innerHeight - 40, e.clientY - d.dy));
+      const y = Math.max(0, Math.min(window.innerHeight - 88, e.clientY - d.dy)); // title bar stays above the taskbar
       w.style.left = x + 'px';
       w.style.top = y + 'px';
     });
@@ -114,6 +116,7 @@
   PhotoGallery(Win.get('photos'), SITE.photos || []);
   GlobeTracker(Win.get('globe'), SITE.countries || [], SITE.territories || []);
   Minesweeper(Win.get('mines'));
+  Notepad(Win.get('notepad'), SITE.notes || [], SITE.substackUrl);
   const pictureViewer = PictureViewer(Win.get('viewer'), () => Win.open('viewer'));
   JunkFolder(Win.get('junk'), SITE.junk || [], it => pictureViewer.show(it));
 
