@@ -40,8 +40,8 @@ window.SITE = {
       lcd: { fill: '#A8CB93', gloss: '#C8E0B9', dark: '#10302A', track: '#96BD80', off: '#83AD6D', on: '#10302A', ink: '#10302A' },
       disc: { rim: '#10302A', face: '#2F5A34', ring: '#46703A', hub: '#E0A030', shine: '#9FC48A', bg: '#D6E6CC' } },   // night grass, gold
     { title: 'Golden Age', artist: 'Ethel Cain', src: 'assets/music/ethel-cain-golden-age.mp3',
-      lcd: { fill: '#D9A55B', gloss: '#EBC688', dark: '#4A2A12', sub: '#6B3F1C', track: '#CC9548', off: '#BC8538', on: '#4A2A12', ink: '#2E1A0A' },
-      disc: { rim: '#2E1A0A', face: '#B8792E', ring: '#9A5F22', hub: '#F6E3B4', shine: '#F2CF8C', bg: '#F4E2BE' } },   // late-afternoon amber, faded gold
+      lcd: { fill: '#D8CFC0', gloss: '#ECE6DA', dark: '#3A2A18', sub: '#6B4526', track: '#CCC2B1', off: '#BCB09C', on: '#201303', ink: '#201303' },
+      disc: { rim: '#201303', face: '#31293D', ring: '#463A55', hub: '#F4F0E6', shine: '#D2CED2', bg: '#ECE6DA' } },   // weathered white wall, blackletter, navy floral dress, window light
     { title: 'Fishtail', artist: 'Lana Del Rey', src: 'assets/music/lana-del-rey-fishtail.mp3',
       lcd: { fill: '#C4C4CA', gloss: '#DEDEE2', dark: '#3E3E48', track: '#B3B3BA', off: '#A0A0A9', on: '#3E3E48', ink: '#2A2A33' },
       disc: { rim: '#3E3E48', face: '#8A8A93', ring: '#A9A9B0', hub: '#D9D2C3', shine: '#E8E8E8', bg: '#E6E3DC' } },   // vintage grey photo
