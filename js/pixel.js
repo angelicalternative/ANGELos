@@ -57,6 +57,7 @@
                              rect(x, y + 8, 12, 2, c) + rect(x + 2, y + 10, 8, 2, c) + rect(x + 4, y + 12, 4, 2, c);
   function disc(p = {}) {
     if (p.type === 'sunflower') return sunflower();
+    if (p.type === 'detour') return detour();
     let s = sr(10, 10, 88, 88, 44, p.rim || '#9C9C9C') + sr(14, 14, 80, 80, 40, p.face || '#E6E6E6') +
             sr(30, 30, 48, 48, 24, p.ring || '#CFCFCF') + sr(46, 46, 16, 16, 8, p.hub || '#7A5F00') +
             rect(26, 24, 8, 8, p.shine || '#fff') + rect(34, 20, 8, 4, p.shine || '#fff');
@@ -95,6 +96,25 @@
     return svg(108, 108, s, 'aria-hidden="true"');
   }
 
+  // Pixel DETOUR road sign: hot-pink diamond, black border, up arrow (Kim Petras – Detour).
+  function detour() {
+    const U = 4, N = 27, C = 13;
+    let s = '';
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const d = Math.abs(i - C) + Math.abs(j - C);
+      if (d > 12) continue;
+      let c = d > 10 ? '#14141A' : d > 9 ? '#F6D2D8' : '#EB6075';
+      // a little shine on the top-left edge
+      if (d === 9 && i < C && j < C) c = '#FFE6EA';
+      s += rect(i * U, j * U, U, U, c);
+    }
+    // the arrow: a shaft and a stepped head
+    const k = (i, j, w = 1, h = 1) => { s += rect(i * U, j * U, w * U, h * U, '#14141A'); };
+    k(12, 9, 3, 10);
+    k(13, 5, 1, 1); k(12, 6, 3, 1); k(11, 7, 5, 1); k(10, 8, 7, 1); k(9, 9, 9, 1);
+    return svg(108, 108, s, 'aria-hidden="true"');
+  }
+
   // Draws a stepped-corner background behind any element with class="px-box".
   // data-r: corner radius, data-fill, data-border, data-gloss (optional highlight colour).
   function decorate(el) {
@@ -118,5 +138,5 @@
   // `sub` (small labels) defaults to the dark edge colour; dark screens set their own.
   const lcd = t => { const p = Object.assign({}, LCD, (t && t.lcd) || {}); p.sub = p.sub || p.dark; return p; };
 
-  window.Pixel = { lcd, sr, rect, triL, triR, svg, glyph, closeIcon, cd, disc, sunflower, decorate };
+  window.Pixel = { lcd, sr, rect, triL, triR, svg, glyph, closeIcon, cd, disc, sunflower, detour, decorate };
 })();
