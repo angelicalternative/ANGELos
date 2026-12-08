@@ -108,12 +108,12 @@ function JunkFolder(win, items, showImage) {
 // Short writings and behind-the-scenes notes, as .txt files. Config: SITE.notes in js/config.js.
 function Notepad(win, notes, substackUrl) {
   const $ = sel => win.querySelector(sel);
-  const files = $('.np-files'), text = $('.np-text'), title = $('.np-title'), info = $('.np-info'), sub = $('.np-substack');
+  const files = $('.nt-files'), text = $('.nt-text'), title = $('.nt-title'), info = $('.nt-info'), sub = $('.nt-substack');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let at = 0;
   function paint() {
     files.innerHTML = notes.map((n, i) =>
-      `<button type="button" class="np-file${i === at ? ' is-on' : ''}" data-i="${i}"><img src="assets/icons/notepad.svg" alt="" />${esc(n.name)}</button>`).join('');
+      `<button type="button" class="nt-file${i === at ? ' is-on' : ''}" data-i="${i}"><img src="assets/icons/notepad.svg" alt="" />${esc(n.name)}</button>`).join('');
     const n = notes[at];
     if (!n) { text.textContent = ''; return; }
     title.textContent = `${n.name} - ${I18N.t('NOTEPAD')}`;
@@ -123,7 +123,7 @@ function Notepad(win, notes, substackUrl) {
     sub.hidden = !substackUrl;
     if (substackUrl) { sub.href = substackUrl; sub.textContent = I18N.t('Read more on Substack') + ' →'; }
   }
-  files.addEventListener('click', e => { const b = e.target.closest('.np-file'); if (b) { at = +b.dataset.i; paint(); } });
+  files.addEventListener('click', e => { const b = e.target.closest('.nt-file'); if (b) { at = +b.dataset.i; paint(); } });
   I18N.on(paint);
   paint();
 }

@@ -1,125 +1,10 @@
-// Desktop shell: the taskbar (Start menu, open windows, tray with EN/ES + accessibility and a
-// clock), Shut Down, and the screensaver. Uses the window manager from js/app.js.
+// Desktop extras: the screensaver, and Shut Down (window.ANGELOS_SHUTDOWN, not linked anywhere yet).
 (function () {
-  const Win = window.ANGELOS_WIN;
-  const desktop = document.getElementById('desktop');
-  if (!Win || !desktop) return;
+  if (!document.getElementById('desktop')) return;
   const T = s => I18N.t(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Icons for the taskbar buttons, by window id.
-  const ICON = { about: 'about.svg', contact: 'contact.svg', photos: 'photos.svg', globe: 'globe.svg', mines: 'minesweeper.svg',
-                 junk: 'junk.png', viewer: 'photos.svg', resume: 'folder.svg', playlist: 'music.svg', notepad: 'notepad.svg' };
-  const icon = id => `assets/icons/${ICON[id] || 'folder.svg'}`;
-
-  // ── The bar ──
-  const bar = document.createElement('footer');
-  bar.className = 'taskbar';
-  bar.innerHTML = `
-    <button class="tb-start" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="start-menu">
-      <img src="assets/icons/sun.svg" alt="" /><span>ANGELos</span>
-    </button>
-    <div class="tb-tasks" role="group"></div>
-    <div class="tb-tray"><time class="tb-clock"></time></div>
-    <nav class="start-menu" id="start-menu" role="menu" hidden>
-      <div class="sm-side" aria-hidden="true"><span>ANGEL<b>os</b></span></div>
-      <ul class="sm-list"></ul>
-    </nav>`;
-  document.body.appendChild(bar);
-  const startBtn = bar.querySelector('.tb-start'), menu = bar.querySelector('.start-menu'), list = bar.querySelector('.sm-list');
-  const tasks = bar.querySelector('.tb-tasks'), tray = bar.querySelector('.tb-tray'), clock = bar.querySelector('.tb-clock');
-
-  // ── Start menu: every desktop app, plus Notepad and Shut Down ──
-  function buildMenu() {
-    const apps = [...desktop.querySelectorAll('.icons .icon')].map((el, i) => ({
-      i, label: el.querySelector('span').textContent, img: el.querySelector('img').getAttribute('src'),
-    }));
-    const row = (act, img, label, extra = '') =>
-      `<li role="none"><button type="button" role="menuitem" class="sm-item" data-sm="${act}" ${extra}><img src="${esc(img)}" alt="" /><span>${esc(label)}</span></button></li>`;
-    const junk = apps.findIndex(a => /junk/i.test(a.img));
-    const items = apps.map(a => row('app', a.img, a.label, `data-i="${a.i}"`));
-    items.splice(junk + 1, 0, row('notepad', 'assets/icons/notepad.svg', T('NOTEPAD')));
-    list.innerHTML = items.join('') + '<li class="sm-sep" role="separator"></li>' +
-      row('shutdown', 'assets/icons/about.svg', T('Shut Down…'));
-  }
-  buildMenu();
-  const isOpen = () => !menu.hidden;
-  function showMenu(on) {
-    menu.hidden = !on;
-    startBtn.setAttribute('aria-expanded', String(on));
-    startBtn.classList.toggle('is-down', on);
-    if (on) list.querySelector('.sm-item').focus({ preventScroll: true });
-  }
-  startBtn.addEventListener('click', () => showMenu(!isOpen()));
-  list.addEventListener('click', e => {
-    const b = e.target.closest('.sm-item');
-    if (!b) return;
-    showMenu(false);
-    if (b.dataset.sm === 'app') desktop.querySelectorAll('.icons .icon')[+b.dataset.i].click(); // same as the desktop icon
-    else if (b.dataset.sm === 'notepad') Win.open('notepad');
-    else if (b.dataset.sm === 'shutdown') shutDown();
-  });
-  document.addEventListener('pointerdown', e => { if (isOpen() && !e.target.closest('.start-menu, .tb-start')) showMenu(false); });
-  document.addEventListener('keydown', e => {
-    if (!isOpen()) return;
-    if (e.key === 'Escape') { showMenu(false); startBtn.focus(); }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      const items = [...list.querySelectorAll('.sm-item')], k = items.indexOf(document.activeElement);
-      items[(k + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
-    }
-  });
-
-  // ── Open windows: one button each. Click to bring to front; click the front one to minimise. ──
-  const wins = [...document.querySelectorAll('[data-win]')].filter(w => w.id !== 'win-welcome');
-  let order = [];
-  const idOf = w => w.id.slice(4);
-  const isTop = w => !w.hidden && +w.style.zIndex === Math.max(...wins.filter(x => !x.hidden).map(x => +x.style.zIndex || 0));
-  function renderTasks() {
-    order = order.filter(w => !w.hidden || w.dataset.min);
-    wins.forEach(w => { if (!w.hidden && !order.includes(w)) order.push(w); });
-    tasks.innerHTML = order.map(w => {
-      const title = (w.querySelector('.titlebar h2') || {}).textContent || idOf(w);
-      return `<button type="button" class="tb-task${isTop(w) ? ' is-active' : ''}${w.dataset.min ? ' is-min' : ''}" data-win-id="${idOf(w)}" title="${esc(title)}"><img src="${icon(idOf(w))}" alt="" /><span>${esc(title)}</span></button>`;
-    }).join('');
-  }
-  let queued = false;
-  const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; renderTasks(); }); } };
-  const mo = new MutationObserver(later);
-  wins.forEach(w => {
-    mo.observe(w, { attributes: true, attributeFilter: ['hidden', 'style'] });
-    w.addEventListener('win:open', () => { delete w.dataset.min; later(); });
-    w.addEventListener('win:close', () => { delete w.dataset.min; later(); });
-  });
-  tasks.addEventListener('click', e => {
-    const b = e.target.closest('.tb-task');
-    if (!b) return;
-    const w = Win.get(b.dataset.winId);
-    if (w.dataset.min) { delete w.dataset.min; w.hidden = false; Win.focus(w); }
-    else if (isTop(w)) { w.dataset.min = '1'; w.hidden = true; } // minimise (keeps its place in the bar)
-    else Win.focus(w);
-    later();
-  });
-
-  // ── Tray: the EN/ES + accessibility switches move in here, then the clock ──
-  function movePrefs() {
-    const prefs = document.querySelector('body > .site-prefs');
-    if (prefs) { tray.insertBefore(prefs, clock); return true; }
-  }
-  if (!movePrefs()) {
-    const wait = new MutationObserver(() => { if (movePrefs()) wait.disconnect(); });
-    wait.observe(document.body, { childList: true });
-  }
-  function tick() {
-    const now = new Date(), locale = I18N.es ? 'es-CO' : 'en-US';
-    clock.textContent = now.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
-    clock.dateTime = now.toISOString();
-    clock.title = now.toLocaleDateString(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-  }
-  tick();
-  setInterval(tick, 10000);
-  I18N.on(() => { buildMenu(); renderTasks(); tick(); });
 
   // ── Shut Down: "It's now safe to turn off your computer." Click to boot back up. ──
   let off = false;
@@ -141,6 +26,8 @@
       document.addEventListener('keydown', boot);
     }, still() ? 300 : 2200);
   }
+
+  window.ANGELOS_SHUTDOWN = shutDown;
 
   // ── Screensaver: after a minute without input, the ANGELos logo bounces around in the dark ──
   const IDLE = 60000;

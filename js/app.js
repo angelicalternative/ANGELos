@@ -24,7 +24,6 @@
     focus(w) { w.style.zIndex = ++z; },
     top: () => z,
   };
-  window.ANGELOS_WIN = Win; // the taskbar and Start menu (js/shell.js) open, focus and minimise windows
 
   // Default spots match the Figma frames on a 1512×982 desktop; clamped on smaller screens.
   function place(w) {
@@ -34,7 +33,7 @@
     const sx = window.innerWidth / 1512, sy = window.innerHeight / 982;
     const W = w.offsetWidth, H = w.offsetHeight;
     const x = Math.max(8, Math.min(window.innerWidth - W - 8, pos[0] * sx));
-    const y = Math.max(8, Math.min(window.innerHeight - H - 52, pos[1] * sy)); // clear of the taskbar
+    const y = Math.max(8, Math.min(window.innerHeight - H - 8, pos[1] * sy));
     w.style.left = x + 'px';
     w.style.top = y + 'px';
   }
@@ -52,7 +51,7 @@
     bar.addEventListener('pointermove', e => {
       if (!d) return;
       const x = Math.max(-w.offsetWidth + 80, Math.min(window.innerWidth - 80, e.clientX - d.dx));
-      const y = Math.max(0, Math.min(window.innerHeight - 88, e.clientY - d.dy)); // title bar stays above the taskbar
+      const y = Math.max(0, Math.min(window.innerHeight - 40, e.clientY - d.dy));
       w.style.left = x + 'px';
       w.style.top = y + 'px';
     });
