@@ -41,6 +41,9 @@ window.SITE = {
     { title: 'Fishtail', artist: 'Lana Del Rey', src: 'assets/music/lana-del-rey-fishtail.mp3',
       lcd: { fill: '#C4C4CA', gloss: '#DEDEE2', dark: '#3E3E48', track: '#B3B3BA', off: '#A0A0A9', on: '#3E3E48', ink: '#2A2A33' },
       disc: { rim: '#3E3E48', face: '#8A8A93', ring: '#A9A9B0', hub: '#D9D2C3', shine: '#E8E8E8', bg: '#E6E3DC' } },   // vintage grey photo
+    { title: 'Golden Age', artist: 'Ethel Cain', src: 'assets/music/ethel-cain-golden-age.mp3',
+      lcd: { fill: '#D9A55B', gloss: '#EBC688', dark: '#4A2A12', sub: '#6B3F1C', track: '#CC9548', off: '#BC8538', on: '#4A2A12', ink: '#2E1A0A' },
+      disc: { rim: '#2E1A0A', face: '#B8792E', ring: '#9A5F22', hub: '#F6E3B4', shine: '#F2CF8C', bg: '#F4E2BE' } },   // late-afternoon amber, faded gold
     { title: 'Sun Bleached Flies', artist: 'Ethel Cain', src: 'assets/music/ethel-cain-sun-bleached-flies.mp3',
       lcd: { fill: '#FFD21F', gloss: '#FFE97A', dark: '#5A3210', track: '#F2C200', off: '#DEAF00', on: '#5A3210', ink: '#3B1F08' },
       disc: { type: 'sunflower', bg: '#FFF1B3' } },
