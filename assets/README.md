@@ -19,7 +19,7 @@ it up automatically.
 | `icons/originals/` | `*.png` | Your original icon images (incl. `newspaper.png`) | reference only |
 | `resume/` | `resume.pdf` | Résumé shown in RESUME.PDF + Download | ✅ |
 | `fonts/` | `pixelated-times`, `w95fa`, `seratonin` | Fonts (each with its licence) | ✅ |
-| `music/` | your songs (`.mp3`, `.m4a`, `.wav`) | Music player tracks (Angelo’s Mix — 10 songs) | ✅ |
+| `music/` | your songs (`.mp3`, `.m4a`, `.wav`) | Music player tracks (Angelo’s Mix — 11 songs) | ✅ |
 | `covers/` | square images | Optional album art per song | empty |
 | `photos/` | any `.jpg` / `.png` | Photos app gallery: australia, face-a, sunset (list them under `photos` in `js/config.js`) | ✅ |
 | `junk/` | images, GIFs, videos (`.mp4`/`.webm`/`.mov`), notes (`.txt`/`.md`) | Junk folder — list them under `junk` in `js/config.js` (audio: .mp3/.m4a/.wav) | ✅ 6 items |

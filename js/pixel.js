@@ -58,6 +58,7 @@
   function disc(p = {}) {
     if (p.type === 'sunflower') return sunflower();
     if (p.type === 'detour') return detour();
+    if (p.type === 'pearl') return pearl();
     let s = sr(10, 10, 88, 88, 44, p.rim || '#9C9C9C') + sr(14, 14, 80, 80, 40, p.face || '#E6E6E6') +
             sr(30, 30, 48, 48, 24, p.ring || '#CFCFCF') + sr(46, 46, 16, 16, 8, p.hub || '#7A5F00') +
             rect(26, 24, 8, 8, p.shine || '#fff') + rect(34, 20, 8, 4, p.shine || '#fff');
@@ -115,14 +116,45 @@
     return svg(108, 108, s, 'aria-hidden="true"');
   }
 
+  // Pixel pearl with an opal sheen (Björk & Rosalía – Oral): ivory body, pink and blue lustre, a bright highlight.
+  function pearl() {
+    const U = 4, N = 27, C = 13.5, R = 11.5;
+    let s = '';
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const dx = i + 0.5 - C, dy = j + 0.5 - C, d = Math.hypot(dx, dy);
+      if (d > R) continue;
+      let c;
+      if (d > R - 1) c = '#2A2228';                                   // outline
+      else {
+        const lx = dx + 4, ly = dy + 4, l = Math.hypot(lx, ly);       // light from the top-left
+        c = l < 3 ? '#FFFFFF' : l < 6 ? '#FBF6EC' : '#EDE3D6';
+        if (d > R - 4 && dx + dy > 2) c = '#C9BBB0';                  // shade, bottom-right
+        if (d > R - 3 && dx + dy > 8) c = '#A8998E';
+        if (l > 6 && d < R - 2 && dy < -3 && dx > 0) c = '#F2D6DE';   // pink lustre
+        if (l > 6 && d < R - 2 && dx < -3 && dy > 1) c = '#D2DEF4';   // blue lustre
+      }
+      s += rect(i * U, j * U, U, U, c);
+    }
+    return svg(108, 108, s, 'aria-hidden="true"');
+  }
+
+  // A pixel "gradient": hard colour bands top to bottom, no blending (e.g. Detour's sunset).
+  function bandsGrad(id, colors) {
+    const n = colors.length;
+    const stops = colors.map((c, k) => `<stop offset="${k / n}" stop-color="${c}"/><stop offset="${(k + 1) / n}" stop-color="${c}"/>`).join('');
+    return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient></defs>`;
+  }
+
   // Draws a stepped-corner background behind any element with class="px-box".
   // data-r: corner radius, data-fill, data-border, data-gloss (optional highlight colour).
   function decorate(el) {
     const draw = () => {
       const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
       if (!w || !h) return;
-      const r = +(el.dataset.r || 16), b = el.dataset.border, f = el.dataset.fill || '#fff', g = el.dataset.gloss;
-      let inner = b ? sr(0, 0, w, h, r + 4, b) + sr(4, 4, w - 8, h - 8, r, f) : sr(0, 0, w, h, r, f);
+      const r = +(el.dataset.r || 16), b = el.dataset.border, g = el.dataset.gloss;
+      let f = el.dataset.fill || '#fff', defs = '';
+      if (el.dataset.bands) { el.pxId = el.pxId || 'pxb' + Math.random().toString(36).slice(2, 8); defs = bandsGrad(el.pxId, el.dataset.bands.split(',')); f = `url(#${el.pxId})`; }
+      let inner = defs + (b ? sr(0, 0, w, h, r + 4, b) + sr(4, 4, w - 8, h - 8, r, f) : sr(0, 0, w, h, r, f));
       if (g) inner += sr(12, 8, w - 24, Math.min(24, h / 4), 12, g);
       let bg = el.querySelector(':scope > .px-bg');
       if (!bg) { bg = document.createElement('div'); bg.className = 'px-bg'; el.prepend(bg); }
@@ -138,5 +170,5 @@
   // `sub` (small labels) defaults to the dark edge colour; dark screens set their own.
   const lcd = t => { const p = Object.assign({}, LCD, (t && t.lcd) || {}); p.sub = p.sub || p.dark; return p; };
 
-  window.Pixel = { lcd, sr, rect, triL, triR, svg, glyph, closeIcon, cd, disc, sunflower, detour, decorate };
+  window.Pixel = { lcd, sr, rect, triL, triR, svg, glyph, closeIcon, cd, disc, sunflower, detour, pearl, bandsGrad, decorate };
 })();

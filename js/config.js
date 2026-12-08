@@ -25,14 +25,18 @@ window.SITE = {
       lcd: { fill: '#B9A2EE', gloss: '#D6C8F7', dark: '#3A2470', track: '#A890E6', off: '#9479DA', on: '#3A2470', ink: '#1E0F3A' },
       disc: { rim: '#1E0F3A', face: '#6B3FA8', ring: '#4E2C85', hub: '#E8E2C8', shine: '#C9B6F2', bg: '#E6DCF7' } },   // purple haunted-house night
     { title: 'Detour', artist: 'Kim Petras', src: 'assets/music/kim-petras-detour.mp3',
-      lcd: { fill: '#EDB08E', gloss: '#F8D8C2', dark: '#1F2A55', sub: '#8A3A2A', track: '#E59F7C', off: '#DB8E6A', on: '#1F2A55', ink: '#1F2A55' },
-      disc: { type: 'detour', bg: '#FBE8DA' } },   // peach-salmon sunset (warmer than adore's candy pink), navy star outfit, the pink DETOUR sign
+      lcd: { fill: '#EDB08E', gloss: '#FBEDE4', dark: '#1F2A55', sub: '#7A2E3A', track: '#EBB4AA', off: '#D7979A', on: '#1F2A55', ink: '#1F2A55',
+             bands: ['#F6E4D8', '#F4CFBE', '#F0B9A8', '#E9A2A6', '#D597B1', '#B79CC6'] }, // the cover's sky, top to horizon
+      disc: { type: 'detour', bg: '#FBE8DA' } },   // pixel sunset bands from the cover's sky (not adore's candy pink), navy star outfit, the pink DETOUR sign
     { title: 'Lovefield', artist: 'underscores', src: 'assets/music/underscores-lovefield.mp3',
       lcd: { fill: '#EDEDE8', gloss: '#FFFFFF', dark: '#1E1E1E', track: '#DCDCD4', off: '#C4C4BB', on: '#1E1E1E', ink: '#1E1E1E' },
       disc: { rim: '#1E1E1E', face: '#F2F2EE', ring: '#CFCFC8', hub: '#4E78B8', shine: '#FFFFFF', bg: '#F4F4EE' } },   // ink sketch, blue hat
     { title: 'Maybe', artist: 'KAROL G', src: 'assets/music/karol-g-maybe.mp3',
       lcd: { fill: '#C9D2F0', gloss: '#E4E9FA', dark: '#1A1F3D', track: '#B7C2EA', off: '#A2AFE0', on: '#1A1F3D', ink: '#1A1F3D' },
       disc: { rim: '#1A1F3D', face: '#C9D2F0', ring: '#A9C6E8', hub: '#307090', shine: '#FFFFFF', bg: '#E4E9FA' } },   // powder blue
+    { title: 'Oral', artist: 'Björk & ROSALÍA', src: 'assets/music/bjork-rosalia-oral.mp3',
+      lcd: { fill: '#0F2226', gloss: '#1B3338', dark: '#040A0C', sub: '#9FB4C6', track: '#18303A', off: '#25434C', on: '#F2E8DC', ink: '#F2E8DC' },
+      disc: { type: 'pearl', bg: '#123036' } },   // deep-sea night, ivory coral and pearls, opal shells
     { title: 'I’d Rather Be Alone', artist: 'Tinashe', src: 'assets/music/tinashe-id-rather-be-alone.mp3',
       lcd: { fill: '#2A2226', gloss: '#3A2F34', dark: '#0F0B0D', sub: '#C9A090', track: '#352B30', off: '#4C3E44', on: '#F0B090', ink: '#F6DCCB' },
       disc: { rim: '#0F0B0D', face: '#2A2226', ring: '#3D3236', hub: '#F0B090', shine: '#E7C9D6', bg: '#E9DDE2' } },   // Popstar: night-black, peach, blush

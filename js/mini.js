@@ -57,6 +57,13 @@ function MiniPlayer(root, player, { onExpand }) {
     palFor = t;
     pal = Pixel.lcd(t);
     for (const k of ['dark', 'fill', 'gloss', 'track']) root.querySelector(`.lcd-${k} path`).setAttribute('fill', pal[k]);
+    // Songs with a band "gradient" (Detour's sunset) paint the screen in stepped colour bands.
+    const fillPath = root.querySelector('.lcd-fill path');
+    root.querySelector('#mini-bands')?.closest('defs').remove();
+    if (pal.bands) {
+      fillPath.insertAdjacentHTML('beforebegin', Pixel.bandsGrad('mini-bands', pal.bands));
+      fillPath.setAttribute('fill', 'url(#mini-bands)');
+    }
     $('.mini-lcd').style.color = pal.ink;
   }
 
