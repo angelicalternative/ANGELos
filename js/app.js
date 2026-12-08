@@ -106,7 +106,7 @@
   pl.addEventListener('win:close', () => showMini(true));
 
   document.addEventListener('keydown', e => {
-    if (e.code !== 'Space' || e.target.closest('input, textarea, button, a')) return;
+    if (e.code !== 'Space' || e.repeat || e.target.closest('input, textarea, button, a, [role="button"]')) return;
     e.preventDefault();
     player.toggle();
   });

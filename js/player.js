@@ -14,6 +14,7 @@ class HtmlEngine {
   load(t, autoplay) { this.a.src = t.src; if (autoplay) this.play(); }
   play() { this.a.play().catch(() => {}); }
   pause() { this.a.pause(); }
+  isPlaying() { return !this.a.paused && !this.a.ended; } // the audio's real state, even mid-load
   seek(sec) { this.a.currentTime = sec; }
   setVolume(v) { this.a.volume = v; }
 }
@@ -132,7 +133,12 @@ class Player {
 
   play() { if (this.engine) this.engine.play(); }
   pause() { if (this.engine) this.engine.pause(); }
-  toggle() { this.st.playing ? this.pause() : this.play(); }
+  // Ask the audio itself what it's doing, so a press is never lost to a stale flag (e.g. while loading).
+  toggle() {
+    const on = this.engine && this.engine.isPlaying ? this.engine.isPlaying() : this.st.playing;
+    on ? this.pause() : this.play();
+    if (this.engine && this.engine.isPlaying) this._update({ playing: this.engine.isPlaying() });
+  }
 
   next(auto = false) {
     const n = this.tracks.length;
