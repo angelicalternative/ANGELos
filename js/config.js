@@ -25,8 +25,8 @@ window.SITE = {
       lcd: { fill: '#B9A2EE', gloss: '#D6C8F7', dark: '#3A2470', track: '#A890E6', off: '#9479DA', on: '#3A2470', ink: '#1E0F3A' },
       disc: { rim: '#1E0F3A', face: '#6B3FA8', ring: '#4E2C85', hub: '#E8E2C8', shine: '#C9B6F2', bg: '#E6DCF7' } },   // purple haunted-house night
     { title: 'Detour', artist: 'Kim Petras', src: 'assets/music/kim-petras-detour.mp3',
-      lcd: { fill: '#F2B8C0', gloss: '#FBE3E4', dark: '#1F2A55', sub: '#9A3550', track: '#EDA6B1', off: '#E494A2', on: '#1F2A55', ink: '#1F2A55' },
-      disc: { type: 'detour', bg: '#F6E6E4' } },   // sunset pink, navy star outfit, the pink DETOUR sign
+      lcd: { fill: '#EDB08E', gloss: '#F8D8C2', dark: '#1F2A55', sub: '#8A3A2A', track: '#E59F7C', off: '#DB8E6A', on: '#1F2A55', ink: '#1F2A55' },
+      disc: { type: 'detour', bg: '#FBE8DA' } },   // peach-salmon sunset (warmer than adore's candy pink), navy star outfit, the pink DETOUR sign
     { title: 'Lovefield', artist: 'underscores', src: 'assets/music/underscores-lovefield.mp3',
       lcd: { fill: '#EDEDE8', gloss: '#FFFFFF', dark: '#1E1E1E', track: '#DCDCD4', off: '#C4C4BB', on: '#1E1E1E', ink: '#1E1E1E' },
       disc: { rim: '#1E1E1E', face: '#F2F2EE', ring: '#CFCFC8', hub: '#4E78B8', shine: '#FFFFFF', bg: '#F4F4EE' } },   // ink sketch, blue hat
