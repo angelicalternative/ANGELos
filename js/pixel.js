@@ -139,7 +139,17 @@
   }
 
   // A pixel "gradient": hard colour bands top to bottom, no blending (e.g. Detour's sunset).
-  function bandsGrad(id, colors) {
+  // With `steps`, the key colours are blended into that many thinner bands (smoother, still stepped).
+  function bandsGrad(id, colors, steps) {
+    if (steps && steps > colors.length) {
+      const hex = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16));
+      const keys = colors.map(hex), out = [];
+      for (let s = 0; s < steps; s++) {
+        const t = s / (steps - 1) * (keys.length - 1), k = Math.min(keys.length - 2, Math.floor(t)), f = t - k;
+        out.push('#' + keys[k].map((v, j) => Math.round(v + (keys[k + 1][j] - v) * f).toString(16).padStart(2, '0')).join(''));
+      }
+      colors = out;
+    }
     const n = colors.length;
     const stops = colors.map((c, k) => `<stop offset="${k / n}" stop-color="${c}"/><stop offset="${(k + 1) / n}" stop-color="${c}"/>`).join('');
     return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient></defs>`;
@@ -153,7 +163,7 @@
       if (!w || !h) return;
       const r = +(el.dataset.r || 16), b = el.dataset.border, g = el.dataset.gloss;
       let f = el.dataset.fill || '#fff', defs = '';
-      if (el.dataset.bands) { el.pxId = el.pxId || 'pxb' + Math.random().toString(36).slice(2, 8); defs = bandsGrad(el.pxId, el.dataset.bands.split(',')); f = `url(#${el.pxId})`; }
+      if (el.dataset.bands) { el.pxId = el.pxId || 'pxb' + Math.random().toString(36).slice(2, 8); defs = bandsGrad(el.pxId, el.dataset.bands.split(','), +el.dataset.steps || 0); f = `url(#${el.pxId})`; }
       let inner = defs + (b ? sr(0, 0, w, h, r + 4, b) + sr(4, 4, w - 8, h - 8, r, f) : sr(0, 0, w, h, r, f));
       if (g) inner += sr(12, 8, w - 24, Math.min(24, h / 4), 12, g);
       let bg = el.querySelector(':scope > .px-bg');

@@ -61,7 +61,7 @@ function MiniPlayer(root, player, { onExpand }) {
     const fillPath = root.querySelector('.lcd-fill path');
     root.querySelector('#mini-bands')?.closest('defs').remove();
     if (pal.bands) {
-      fillPath.insertAdjacentHTML('beforebegin', Pixel.bandsGrad('mini-bands', pal.bands));
+      fillPath.insertAdjacentHTML('beforebegin', Pixel.bandsGrad('mini-bands', pal.bands, pal.bandSteps));
       fillPath.setAttribute('fill', 'url(#mini-bands)');
     }
     $('.mini-lcd').style.color = pal.ink;
