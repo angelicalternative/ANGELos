@@ -19,7 +19,8 @@ window.SITE = {
   // `disc` is the little pixel CD shown while the song plays — colours taken from
   // each song's album cover. `bg` tints the box behind it.
   tracks: [
-    // Bright and quick → peak energy → slow down → the long goodbye.
+    // Curated to flow: bright and quick → peak energy → slow down → the long goodbye.
+    // Rule: the same artist is never twice in a row. New songs get placed where they blend.
     { title: 'Pain', artist: 'PinkPantheress', src: 'assets/music/pinkpantheress-pain.mp3',
       lcd: { fill: '#B9A2EE', gloss: '#D6C8F7', dark: '#3A2470', track: '#A890E6', off: '#9479DA', on: '#3A2470', ink: '#1E0F3A' },
       disc: { rim: '#1E0F3A', face: '#6B3FA8', ring: '#4E2C85', hub: '#E8E2C8', shine: '#C9B6F2', bg: '#E6DCF7' } },   // purple haunted-house night
@@ -38,12 +39,12 @@ window.SITE = {
     { title: 'No More Hiding', artist: 'SZA', src: 'assets/music/sza-no-more-hiding.mp3',
       lcd: { fill: '#A8CB93', gloss: '#C8E0B9', dark: '#10302A', track: '#96BD80', off: '#83AD6D', on: '#10302A', ink: '#10302A' },
       disc: { rim: '#10302A', face: '#2F5A34', ring: '#46703A', hub: '#E0A030', shine: '#9FC48A', bg: '#D6E6CC' } },   // night grass, gold
-    { title: 'Fishtail', artist: 'Lana Del Rey', src: 'assets/music/lana-del-rey-fishtail.mp3',
-      lcd: { fill: '#C4C4CA', gloss: '#DEDEE2', dark: '#3E3E48', track: '#B3B3BA', off: '#A0A0A9', on: '#3E3E48', ink: '#2A2A33' },
-      disc: { rim: '#3E3E48', face: '#8A8A93', ring: '#A9A9B0', hub: '#D9D2C3', shine: '#E8E8E8', bg: '#E6E3DC' } },   // vintage grey photo
     { title: 'Golden Age', artist: 'Ethel Cain', src: 'assets/music/ethel-cain-golden-age.mp3',
       lcd: { fill: '#D9A55B', gloss: '#EBC688', dark: '#4A2A12', sub: '#6B3F1C', track: '#CC9548', off: '#BC8538', on: '#4A2A12', ink: '#2E1A0A' },
       disc: { rim: '#2E1A0A', face: '#B8792E', ring: '#9A5F22', hub: '#F6E3B4', shine: '#F2CF8C', bg: '#F4E2BE' } },   // late-afternoon amber, faded gold
+    { title: 'Fishtail', artist: 'Lana Del Rey', src: 'assets/music/lana-del-rey-fishtail.mp3',
+      lcd: { fill: '#C4C4CA', gloss: '#DEDEE2', dark: '#3E3E48', track: '#B3B3BA', off: '#A0A0A9', on: '#3E3E48', ink: '#2A2A33' },
+      disc: { rim: '#3E3E48', face: '#8A8A93', ring: '#A9A9B0', hub: '#D9D2C3', shine: '#E8E8E8', bg: '#E6E3DC' } },   // vintage grey photo
     { title: 'Sun Bleached Flies', artist: 'Ethel Cain', src: 'assets/music/ethel-cain-sun-bleached-flies.mp3',
       lcd: { fill: '#FFD21F', gloss: '#FFE97A', dark: '#5A3210', track: '#F2C200', off: '#DEAF00', on: '#5A3210', ink: '#3B1F08' },
       disc: { type: 'sunflower', bg: '#FFF1B3' } },
