@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // Keep the address clean: angelogibbs.com/work.html shows as angelogibbs.com/work.
+    if (/\/work\.html$/.test(location.pathname) && location.protocol !== 'file:') {
+      history.replaceState(null, '', location.pathname.replace(/\.html$/, '') + location.search + location.hash);
+    }
+  </script>
   <title>My Work — Angelo Gibbs</title>
   <meta name="description" content="Selected work by Angelo Gibbs: Angelo by Angelo Studio magazine editions and FACE A: Record Night." />
   <!-- Link previews (iMessage, WhatsApp, Instagram, X…) -->
@@ -10,7 +16,7 @@
   <meta property="og:site_name" content="Angelo Gibbs" />
   <meta property="og:title" content="My Work · Angelo Gibbs" />
   <meta property="og:description" content="Angelo by Angelo Studio magazine editions and FACE A: Record Night." />
-  <meta property="og:url" content="https://angelogibbs.com/work.html" />
+  <meta property="og:url" content="https://angelogibbs.com/work" />
   <meta property="og:image" content="https://angelogibbs.com/assets/images/social-preview.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
