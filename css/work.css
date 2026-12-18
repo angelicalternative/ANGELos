@@ -187,7 +187,7 @@ body.work-page { background: var(--maroon); }
 .band-thumb { display: none; }
 .band-sub { display: flex; align-items: baseline; gap: calc(18 * var(--u)); }
 /* "View project →" shows on the band whose cover is up (FACE A at first), so the bands read as buttons. */
-.band-go { font-family: var(--ui); font-size: calc(17 * var(--u)); letter-spacing: .08em; line-height: 1; padding: calc(3 * var(--u)) calc(7 * var(--u)) calc(2 * var(--u)); background: var(--ink); color: var(--c); opacity: 0; transform: translateX(calc(-8 * var(--u))); transition: opacity .2s steps(2), transform .25s var(--soft); }
+.band-go { font-family: var(--serif); font-size: calc(22 * var(--u)); letter-spacing: 0; line-height: 1; padding: calc(4 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)); background: var(--ink); color: var(--c); opacity: 0; transform: translateX(calc(-8 * var(--u))); transition: opacity .2s steps(2), transform .25s var(--soft); }
 .band-go i { display: inline-block; font-style: normal; transition: transform .25s var(--soft); }
 .mw:not(.is-open) .band.is-shown .band-go { opacity: 1; transform: none; }
 .mw:not(.is-open) .band:hover .band-go i, .band-hit:focus-visible .band-go i { transform: translateX(calc(5 * var(--u))); }
@@ -257,7 +257,7 @@ body.work-page { background: var(--maroon); }
   background: transparent;
   border: 3px solid var(--ink);
   color: var(--ink);
-  font-family: var(--ui);
+  font-family: var(--serif);
   font-size: 14px;
   letter-spacing: .06em;
   text-decoration: none;
@@ -513,7 +513,7 @@ body.work-page { background: var(--maroon); }
   .band-title { grid-area: title; white-space: normal; line-height: 1.05; gap: 6px; }
   .band-label { font-size: 13px; }
   .band-sub { flex-wrap: wrap; gap: 6px 10px; }
-  .band-go { font-size: 12px; padding: 3px 6px 2px; opacity: 1; transform: none; }
+  .band-go { font-size: 15px; padding: 3px 8px 4px; opacity: 1; transform: none; }
   .band-date { grid-area: date; font-size: 15px; opacity: .85; }
   .band-thumb { grid-area: thumb; display: block; width: 58px; height: 74px; object-fit: cover; box-shadow: 4px 4px 0 rgba(0, 0, 0, .3); }
   .mw.is-open .mw-cover, .mw.is-open .mw-header, .mw.is-open .band:not(.is-active) { display: none; }
