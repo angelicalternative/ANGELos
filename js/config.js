@@ -25,35 +25,35 @@ window.SITE = {
   tracks: [
     // Curated to flow: bright and quick → peak energy → slow down → the long goodbye.
     // Rule: the same artist is never twice in a row. New songs get placed where they blend.
-    { title: 'Pain', artist: 'PinkPantheress', src: 'assets/music/pinkpantheress-pain.mp3',
+    { title: 'Pain', artist: 'PinkPantheress', year: 2021, label: 'Parlophone Records / Elektra Records', src: 'assets/music/pinkpantheress-pain.mp3',
       lcd: { fill: '#B9A2EE', gloss: '#D6C8F7', dark: '#3A2470', track: '#A890E6', off: '#9479DA', on: '#3A2470', ink: '#1E0F3A' },
       disc: { rim: '#1E0F3A', face: '#6B3FA8', ring: '#4E2C85', hub: '#E8E2C8', shine: '#C9B6F2', bg: '#E6DCF7' } },   // purple haunted-house night
-    { title: 'Detour', artist: 'Kim Petras', src: 'assets/music/kim-petras-detour-v2.mp3',
+    { title: 'Detour', artist: 'Kim Petras', year: 2026, label: 'Amigo / BunHead Records', src: 'assets/music/kim-petras-detour-v2.mp3',
       lcd: { fill: '#EDB08E', gloss: '#FBEDE4', dark: '#1F2A55', sub: '#7A2E3A', track: '#EBB4AA', off: '#D7979A', on: '#1F2A55', ink: '#1F2A55',
              bands: ['#F6E4D8', '#F4CFBE', '#F0B9A8', '#E9A2A6', '#D597B1', '#B79CC6'], bandSteps: 18 }, // the cover's sky, top to horizon, in 18 thin bands
       disc: { type: 'detour', bg: '#FBE8DA' } },   // pixel sunset bands from the cover's sky (not adore's candy pink), navy star outfit, the pink DETOUR sign
-    { title: 'Lovefield', artist: 'underscores', src: 'assets/music/underscores-lovefield.mp3',
+    { title: 'Lovefield', artist: 'underscores', year: 2026, label: 'Mom+Pop / Corporate Rockmusic', src: 'assets/music/underscores-lovefield.mp3',
       lcd: { fill: '#EDEDE8', gloss: '#FFFFFF', dark: '#1E1E1E', track: '#DCDCD4', off: '#C4C4BB', on: '#1E1E1E', ink: '#1E1E1E' },
       disc: { rim: '#1E1E1E', face: '#F2F2EE', ring: '#CFCFC8', hub: '#4E78B8', shine: '#FFFFFF', bg: '#F4F4EE' } },   // ink sketch, blue hat
-    { title: 'Maybe', artist: 'KAROL G', src: 'assets/music/karol-g-maybe.mp3',
+    { title: 'Maybe', artist: 'KAROL G', year: 2026, label: 'Bichota Records / Interscope Records', src: 'assets/music/karol-g-maybe.mp3',
       lcd: { fill: '#C9D2F0', gloss: '#E4E9FA', dark: '#1A1F3D', track: '#B7C2EA', off: '#A2AFE0', on: '#1A1F3D', ink: '#1A1F3D' },
       disc: { rim: '#1A1F3D', face: '#C9D2F0', ring: '#A9C6E8', hub: '#307090', shine: '#FFFFFF', bg: '#E4E9FA' } },   // powder blue
-    { title: 'I’d Rather Be Alone', artist: 'Tinashe', src: 'assets/music/tinashe-id-rather-be-alone.mp3',
+    { title: 'I’d Rather Be Alone', artist: 'Tinashe', year: 2026, label: 'Nice Life Recording Co. / Atlantic Records', src: 'assets/music/tinashe-id-rather-be-alone.mp3',
       lcd: { fill: '#2A2226', gloss: '#3A2F34', dark: '#0F0B0D', sub: '#C9A090', track: '#352B30', off: '#4C3E44', on: '#F0B090', ink: '#F6DCCB' },
       disc: { rim: '#0F0B0D', face: '#2A2226', ring: '#3D3236', hub: '#F0B090', shine: '#E7C9D6', bg: '#E9DDE2' } },   // Popstar: night-black, peach, blush
-    { title: 'did i tell u that i miss u', artist: 'adore', src: 'assets/music/adore-did-i-tell-u-that-i-miss-u.mp3',
+    { title: 'did i tell u that i miss u', artist: 'adore', year: 2024, label: 'broke', src: 'assets/music/adore-did-i-tell-u-that-i-miss-u.mp3',
       lcd: { fill: '#F7C4D2', gloss: '#FDE6EE', dark: '#8E4A5E', track: '#F0B0C2', off: '#E69CB1', on: '#8E4A5E', ink: '#5A2233' },
       disc: { rim: '#C77F95', face: '#F7C4D2', ring: '#F2A9BE', hub: '#90B0D0', shine: '#FFFFFF', stickers: '#E8506E', bg: '#FDE6EE' } }, // stickered pink CD
-    { title: 'No More Hiding', artist: 'SZA', src: 'assets/music/sza-no-more-hiding.mp3',
+    { title: 'No More Hiding', artist: 'SZA', year: 2024, label: 'Top Dawg Entertainment / RCA Records', src: 'assets/music/sza-no-more-hiding.mp3',
       lcd: { fill: '#A8CB93', gloss: '#C8E0B9', dark: '#10302A', track: '#96BD80', off: '#83AD6D', on: '#10302A', ink: '#10302A' },
       disc: { rim: '#10302A', face: '#2F5A34', ring: '#46703A', hub: '#E0A030', shine: '#9FC48A', bg: '#D6E6CC' } },   // night grass, gold
-    { title: 'Golden Age', artist: 'Ethel Cain', src: 'assets/music/ethel-cain-golden-age.mp3',
+    { title: 'Golden Age', artist: 'Ethel Cain', year: 2019, label: '', src: 'assets/music/ethel-cain-golden-age.mp3',
       lcd: { fill: '#D8CFC0', gloss: '#ECE6DA', dark: '#3A2A18', sub: '#6B4526', track: '#CCC2B1', off: '#BCB09C', on: '#201303', ink: '#201303' },
       disc: { rim: '#201303', face: '#31293D', ring: '#463A55', hub: '#F4F0E6', shine: '#D2CED2', bg: '#ECE6DA' } },   // weathered white wall, blackletter, navy floral dress, window light
-    { title: 'Fishtail', artist: 'Lana Del Rey', src: 'assets/music/lana-del-rey-fishtail.mp3',
+    { title: 'Fishtail', artist: 'Lana Del Rey', year: 2023, label: 'Interscope Records / Polydor Records', src: 'assets/music/lana-del-rey-fishtail.mp3',
       lcd: { fill: '#C4C4CA', gloss: '#DEDEE2', dark: '#3E3E48', track: '#B3B3BA', off: '#A0A0A9', on: '#3E3E48', ink: '#2A2A33' },
       disc: { rim: '#3E3E48', face: '#8A8A93', ring: '#A9A9B0', hub: '#D9D2C3', shine: '#E8E8E8', bg: '#E6E3DC' } },   // vintage grey photo
-    { title: 'Sun Bleached Flies', artist: 'Ethel Cain', src: 'assets/music/ethel-cain-sun-bleached-flies.mp3',
+    { title: 'Sun Bleached Flies', artist: 'Ethel Cain', year: 2022, label: 'Daughters of Cain Records', src: 'assets/music/ethel-cain-sun-bleached-flies.mp3',
       lcd: { fill: '#FFD21F', gloss: '#FFE97A', dark: '#5A3210', track: '#F2C200', off: '#DEAF00', on: '#5A3210', ink: '#3B1F08' },
       disc: { type: 'sunflower', bg: '#FFF1B3' } },
   ],

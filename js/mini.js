@@ -77,7 +77,7 @@ function MiniPlayer(root, player, { onExpand }) {
     dots.forEach(d => d.setAttribute('fill', +d.dataset.c < played ? pal.on : pal.off));
     timeEl.textContent = player.spotifyOnly ? 'Spotify ↗' : Player.fmt(st.time);
     if (!flashTimer) setTitle(st.track ? `${st.track.title} — ${st.track.artist}` : 'No tracks');
-    Pixel.legal($('.mini-legal'), st.track ? I18N.t('© {artist}. All rights reserved.').replace('{artist}', st.track.artist || '') : '');
+    Pixel.legal($('.mini-legal'), trackRights(st.track, false));
   }
 
   function flashVolume() {

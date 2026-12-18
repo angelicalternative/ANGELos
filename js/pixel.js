@@ -180,12 +180,16 @@
   // `sub` (small labels) defaults to the dark edge colour; dark screens set their own.
   const lcd = t => { const p = Object.assign({}, LCD, (t && t.lcd) || {}); p.sub = p.sub || p.dark; return p; };
 
-  // Writes a copyright line, drawing the © as a pixel mark (the pixel font has no © glyph).
+  // Writes a copyright line, drawing © and ℗ as pixel marks (the pixel font has neither).
   function legal(el, text) {
     el.textContent = '';
-    text.split('©').forEach((part, i) => {
-      if (i) { const c = document.createElement('i'); c.className = 'px-copy'; c.setAttribute('aria-label', '©'); el.append(c); }
-      el.append(part);
+    text.split(/([©℗])/).forEach(part => {
+      if (part === '©' || part === '℗') {
+        const c = document.createElement('i');
+        c.className = part === '℗' ? 'px-copy px-pcopy' : 'px-copy';
+        c.setAttribute('role', 'img'); c.setAttribute('aria-label', part);
+        el.append(c);
+      } else el.append(part);
     });
     el.title = text;
   }

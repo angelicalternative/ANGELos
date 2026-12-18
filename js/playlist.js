@@ -56,7 +56,7 @@ function PlaylistWindow(win, player) {
   const cover = $('.np-cover img'), legal = $('.np-legal'), sp = $('.sp-btn');
   // Opening Spotify pauses the song here so the two never play over each other.
   sp.addEventListener('click', () => player.pause());
-  const legalText = t => t ? I18N.t('© {artist} and their label. All rights reserved. Not owned by Angelo Gibbs.').replace('{artist}', t.artist || '') : '';
+  const legalText = t => trackRights(t, true);
   I18N.on(() => { Pixel.legal(legal, legalText(player.state().track)); });
   let lastIndex = -1, lastPlaying = null;
   player.on(st => {

@@ -80,6 +80,18 @@ class SoundCloudEngine {
 // Spotify mode (SITE.spotifyOnly): no audio is hosted on the site; pressing play on a song
 // opens it in Spotify in a new tab. A track can give its own `spotify` link; otherwise it opens
 // a Spotify search for "artist title".
+// The rights line shown under each song: ℗ year + record label (from SITE.tracks), or © artist when no label is set.
+// long: the full line for the playlist window; short: the mini player (label only, to fit).
+function trackRights(t, long) {
+  if (!t) return '';
+  const year = t.year ? t.year + ' ' : '';
+  // The mini player drops "Records" so the line fits: ℗ 2024 Top Dawg Entertainment / RCA
+  if (!long) return t.label ? `℗ ${year}${t.label.replace(/ Records| Recording Co\./g, '')}` : `© ${year}${t.artist || ''}. ${I18N.t('All rights reserved.')}`;
+  const owner = t.label ? `℗ ${year}${t.label}` : `© ${year}${t.artist || ''}`;
+  return owner + '. ' + I18N.t('All rights reserved. Not owned by Angelo Gibbs.');
+}
+window.trackRights = trackRights;
+
 class SpotifyEngine {
   constructor(p) { this.p = p; this.t = null; }
   static url(t) { return t.spotify || 'https://open.spotify.com/search/' + encodeURIComponent(`${t.artist || ''} ${t.title || ''}`.trim()); }
