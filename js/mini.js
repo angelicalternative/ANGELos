@@ -33,7 +33,8 @@ function MiniPlayer(root, player, { onExpand }) {
   s += '</g>';
 
   root.innerHTML = svg(440, 168, s, 'class="mini-art"') +
-    '<div class="mini-lcd"><div class="mini-title"><span></span></div><div class="mini-time">0:00</div></div>';
+    '<div class="mini-lcd"><div class="mini-title"><span></span></div><div class="mini-time">0:00</div></div>' +
+    '<p class="mini-legal"></p>';
   const $ = sel => root.querySelector(sel);
   const dots = [...root.querySelectorAll('.m-dot')];
   const titleBox = $('.mini-title'), titleEl = $('.mini-title span'), timeEl = $('.mini-time');
@@ -65,6 +66,7 @@ function MiniPlayer(root, player, { onExpand }) {
       fillPath.setAttribute('fill', 'url(#mini-bands)');
     }
     $('.mini-lcd').style.color = pal.ink;
+    $('.mini-legal').style.color = pal.ink;
   }
 
   function render(st) {
@@ -75,6 +77,7 @@ function MiniPlayer(root, player, { onExpand }) {
     dots.forEach(d => d.setAttribute('fill', +d.dataset.c < played ? pal.on : pal.off));
     timeEl.textContent = player.spotifyOnly ? 'Spotify ↗' : Player.fmt(st.time);
     if (!flashTimer) setTitle(st.track ? `${st.track.title} — ${st.track.artist}` : 'No tracks');
+    $('.mini-legal').textContent = st.track ? I18N.t('© {artist}. All rights reserved.').replace('{artist}', st.track.artist || '') : '';
   }
 
   function flashVolume() {
@@ -126,4 +129,5 @@ function MiniPlayer(root, player, { onExpand }) {
   $('.mini-lcd').addEventListener('dblclick', () => onExpand());
 
   player.on(render);
+  I18N.on(() => render(player.state()));
 }

@@ -578,6 +578,22 @@ img { image-rendering: pixelated; }
   touch-action: none;
 }
 .np-dots i { aspect-ratio: 1; background: var(--lcd-off, #D6B000); }
+/* Copyright line + a little pixel "Play on Spotify" button under the progress dots. */
+.np-legal-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 7px; }
+.np-legal { margin: 0; min-width: 0; font-size: 11px; line-height: 1.25; color: var(--lcd-sub, var(--yellow-dk)); }
+.sp-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 8px 4px 6px; background: #1ED760; color: #000; border: 2px solid #000;
+  box-shadow: 3px 3px 0 #000; font-size: 12px; line-height: 1; letter-spacing: .03em; text-decoration: none; white-space: nowrap;
+}
+.sp-btn:hover { background: #3BE477; }
+.sp-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+.sp-btn:focus-visible { outline: 2px dashed #000; outline-offset: 2px; }
+.sp-btn[hidden] { display: none; }
+.sp-waves { display: grid; gap: 2px; justify-items: center; width: 12px; padding: 2px 0; background: #000; border-radius: 0; }
+.sp-waves { width: 14px; height: 14px; align-content: center; }
+.sp-waves i { display: block; height: 2px; background: #1ED760; }
+.sp-waves i:nth-child(1) { width: 10px; } .sp-waves i:nth-child(2) { width: 8px; } .sp-waves i:nth-child(3) { width: 6px; }
 .np-dots i.on { background: var(--lcd-on, var(--yellow-dk)); }
 
 .pl-controls { display: flex; align-items: center; gap: 12px; }
@@ -711,6 +727,7 @@ img { image-rendering: pixelated; }
   color: var(--yellow-ink);
   pointer-events: auto;
 }
+.mini-legal { position: absolute; left: 156px; top: 80px; width: 240px; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10.5px; line-height: 1; color: var(--yellow-ink); opacity: .72; pointer-events: none; }
 .mini-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 19px; }
 .mini-title span { display: inline-block; }
 .mini-title.scroll span { animation: marquee 9s steps(60) infinite; }

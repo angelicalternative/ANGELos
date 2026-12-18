@@ -18,10 +18,10 @@ window.SITE = {
   //
   // `disc` is the little pixel CD shown while the song plays — colours taken from
   // each song's album cover. `bg` tints the box behind it.
-  // SPOTIFY MODE (on while applications are being reviewed): the song files are not hosted on the
-  // site; pressing play opens the song on Spotify. To go back to playing the songs on the site,
-  // set this to false and run: git checkout 17d3bd0^ -- assets/music  (Oral stays out.)
-  spotifyOnly: true,
+  // Every song shows a copyright line (© artist) in the mini player and the playlist window, and the
+  // playlist window has a "Play on Spotify" button (track.spotify, or a Spotify search for it).
+  // spotifyOnly: true switches to links only: nothing plays on the site, play opens Spotify.
+  spotifyOnly: false,
   tracks: [
     // Curated to flow: bright and quick → peak energy → slow down → the long goodbye.
     // Rule: the same artist is never twice in a row. New songs get placed where they blend.
