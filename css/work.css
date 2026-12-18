@@ -43,8 +43,8 @@ body.work-page { background: var(--maroon); }
 .mw-cover-stack img {
   position: absolute;
   left: 50%;
-  top: 50%;
-  height: calc((511 - 2 * 52) / 511 * 100%);
+  top: calc(227 / 511 * 100%);
+  height: calc(375 / 511 * 100%);
   max-width: 86%;
   width: auto;
   object-fit: contain;
@@ -193,7 +193,7 @@ body.work-page { background: var(--maroon); }
 .mw:not(.is-open) .band:hover .band-go i, .band-hit:focus-visible .band-go i { transform: translateX(calc(5 * var(--u))); }
 .mw.is-open .band-go { display: none; }
 .band-hit { cursor: pointer; }
-.mw-cover-hint { position: absolute; left: 0; right: 0; bottom: calc(14 * var(--u)); margin: 0; text-align: center; font-family: var(--ui); font-size: calc(18 * var(--u)); letter-spacing: .1em; color: #fff; opacity: .75; pointer-events: none; }
+.mw-cover-hint { position: absolute; left: 0; right: 0; bottom: calc(26 * var(--u)); margin: 0; text-align: center; font-family: var(--serif); font-size: calc(24 * var(--u)); line-height: 1.2; color: #fff; opacity: .9; pointer-events: none; transform: translate(var(--cx, 0px), var(--cy, 0px)); transition: transform .45s var(--soft); }
 .band-date {
   left: var(--date-x);
   top: var(--date-y);

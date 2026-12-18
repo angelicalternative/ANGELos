@@ -29,12 +29,12 @@
   document.querySelectorAll('[data-arrow]').forEach(el => { el.outerHTML = arrow(el.dataset.arrow); });
 
   // ── Build the bands (geometry from the Figma frame, 1512×982) ──
-  // Five nested bands share the space between the cover (bottom at 511) and the page bottom (982),
-  // so the outermost one still meets the maroon contact field at x = 982.
-  const nm = n, STEP = (982 - 511) / nm;
-  const edges = projects.map((_, k) => Math.round(511 + (k + 1) * STEP));
+  // Four nested bands, as in the Figma frame: 109 units apart, the outermost one meeting the
+  // maroon contact field at x = 982.
+  const nm = n;
+  const edges = projects.map((_, k) => (k === nm - 1 ? 624 + (nm - 2) * 109 + 140 : 624 + k * 109));
   const tops = [511, ...edges.slice(0, -1)];
-  const titleX = [38, 48, 84, 150, 226];
+  const titleX = [38, 50, 116, 286];
   const bands = projects.map((p, idx) => {
     const k = idx;
     const left = k ? edges[k - 1] : 506;
