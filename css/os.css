@@ -849,6 +849,7 @@ img { image-rendering: pixelated; }
 .lang-toggle button, .cvd-toggle {
   padding: 4px 10px 3px;
   background: #fff;
+  color: var(--black);
   border: 0;
   font-size: 13px;
   letter-spacing: .08em;
