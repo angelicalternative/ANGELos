@@ -258,6 +258,8 @@ window.SITE = {
           es: { caption: 'Dos boletas: trae un vinilo y pagas menos, o entra con la estándar.' } },
         { src: 'assets/work/face-a/web-04.jpg', caption: 'The details, including the vinyl trivia and the raffle.',
           es: { caption: 'Los detalles, con la trivia de vinilo y la rifa.' } },
+        { src: 'assets/work/face-a/web-05b.jpg', caption: 'The code entry on faceainvite.lat: the password field, the hint button with its three clues, and a password typed in.',
+          es: { caption: 'La entrada del código en faceainvite.lat: el campo de contraseña, el botón de pista con sus tres claves, y una contraseña escrita.' } },
         { src: 'assets/work/face-a/web-06.jpg', caption: 'faceainvite.lat, the private invitation. Guests got in with a password, and a hint button gave clues to the secret code.',
           es: { caption: 'faceainvite.lat, la invitación privada. Los invitados entraban con una contraseña, y un botón de pista daba claves del código secreto.' } },
         { src: 'assets/work/face-a/web-07.jpg', caption: 'The rules: your vinyl is your ticket.',
