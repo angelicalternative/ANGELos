@@ -209,10 +209,10 @@ window.SITE = {
       tag: 'LIVE EVENT · NOCHE DE VINILO', role: 'Creator · Co-chair · Co-director', format: 'Vinyl-culture live event', kind: 'event',
       favicon: 'assets/icons/face-a-mascot.png',
       cover: 'assets/work/face-a/poster.jpg',
-      summary: 'A vinyl-culture live event I conceived and co-chaired with Samantha Zuluaga Cuartas for Angelo by Angelo Studio, overseeing production, sponsorships and on-site direction, with Casa del Ángel as main sponsor. The marketing ran on a code game: whoever cracked the code won a free ticket.',
+      summary: 'A vinyl-culture live event I conceived and co-chaired with Samantha Zuluaga Cuartas for Angelo by Angelo Studio, overseeing production, sponsorships and on-site direction, with Casa del Ángel as main sponsor. The marketing ran on a code game: we hid clues across our Instagram posts, and anyone who cracked the code won a free ticket.',
       es: {
         tag: 'EVENTO EN VIVO · NOCHE DE VINILO', role: 'Creador · Codirector general', format: 'Evento en vivo de cultura vinilo',
-        summary: 'Un evento en vivo de cultura vinilo que ideé y codirigí con Samantha Zuluaga Cuartas para Angelo by Angelo Studio, a cargo de la producción, los patrocinios y la dirección en el lugar, con Casa del Ángel como patrocinador principal. El marketing fue un juego de códigos: quien descifrara el código ganaba una entrada gratis.',
+        summary: 'Un evento en vivo de cultura vinilo que ideé y codirigí con Samantha Zuluaga Cuartas para Angelo by Angelo Studio, a cargo de la producción, los patrocinios y la dirección en el lugar, con Casa del Ángel como patrocinador principal. El marketing fue un juego de códigos: escondimos pistas en nuestras publicaciones de Instagram, y quien descifrara el código ganaba una entrada gratis.',
         credits: ['Creador y codirector general', 'Codirectora general y jefa de logística', 'Vendedor principal', 'Promo / audiovisual', 'Equipo de sonido', 'Coordinadora de producción', 'Seguridad / control de entrada', 'Asistentes de operaciones', 'Patrocinio principal'],
       },
       credits: [
