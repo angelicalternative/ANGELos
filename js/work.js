@@ -69,6 +69,27 @@
   fwin.setAttribute('role', 'dialog');
   fwin.setAttribute('aria-labelledby', 'mw-folder-title');
   document.body.appendChild(fwin);
+  // Drag the window around by its title bar, like on the desktop.
+  let drag = null;
+  fwin.addEventListener('pointerdown', e => {
+    const bar = e.target.closest('.titlebar');
+    if (!bar || e.target.closest('button') || e.button > 0) return;
+    const r = fwin.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, bar };
+    bar.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  fwin.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const x = Math.max(0, Math.min(innerWidth - fwin.offsetWidth - 10, e.clientX - drag.dx));
+    const y = Math.max(0, Math.min(innerHeight - 58, e.clientY - drag.dy));
+    fwin.classList.add('is-moved');
+    fwin.style.setProperty('left', x + 'px', 'important');
+    fwin.style.setProperty('top', y + 'px', 'important');
+  });
+  const endDrag = () => { drag = null; };
+  fwin.addEventListener('pointerup', endDrag);
+  fwin.addEventListener('pointercancel', endDrag);
   function drawInfo() {
     info.querySelector('.mw-info-role').innerHTML = `${esc(I18N.es ? T('siteRole') : SITE.role)}<br>${esc(I18N.es ? T('studio') : SITE.studio)}`;
     const rows = [
@@ -105,6 +126,7 @@
     if (!btn) return;
     const was = !win.hidden;
     btn.setAttribute('aria-expanded', String(open));
+    if (open && !was) { win.classList.remove('is-moved'); win.style.removeProperty('left'); win.style.removeProperty('top'); }
     win.hidden = !open;
     if (open && !was) win.querySelector('.mw-folder-item, .tb-close').focus({ preventScroll: true });
     else if (!open && was && win.contains(document.activeElement)) btn.focus({ preventScroll: true });

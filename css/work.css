@@ -115,21 +115,22 @@ body.work-page { background: var(--maroon); }
 @keyframes mwPop { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mw-folder.win { animation: none; } }
 .win.mw-folder { left: 50% !important; top: 50% !important; }
-.mw-folder .titlebar { cursor: default; background: var(--gray); }
+.win.mw-folder.is-moved { transform: none; animation: none; }
+.mw-folder .titlebar { background: var(--gray); }
 .mw-folder .titlebar h2 { display: flex; align-items: center; gap: 12px; color: var(--blue); font-family: var(--ui); }
 .mw-folder .titlebar h2 img { width: 32px; height: auto; image-rendering: pixelated; }
-.mw-folder-body { background: #fff; min-height: 220px; max-height: min(60vh, 520px); padding: 22px; }
-.mw-folder-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 10px; }
+.mw-folder-body { background: #fff; min-height: 180px; max-height: min(60vh, 520px); padding: 22px; }
+.mw-folder-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px 8px; }
 .mw-folder-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 8px 4px; background: none; border: 0; color: var(--black); font-family: var(--ui); cursor: pointer; text-align: center; }
-.mw-folder-ico { position: relative; width: 96px; height: 81px; }
+.mw-folder-ico { position: relative; width: 64px; height: 54px; }
 .mw-folder-ico img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 .mw-folder-ico .f-open { visibility: hidden; }
 .mw-folder-item:hover .f-open, .mw-folder-item:focus-visible .f-open { visibility: visible; }
 .mw-folder-item:hover .f-closed, .mw-folder-item:focus-visible .f-closed { visibility: hidden; }
-.mw-folder-name { padding: 2px 8px; border: 1px dotted transparent; font-size: 17px; line-height: 1.2; }
+.mw-folder-name { padding: 2px 6px; border: 1px dotted transparent; font-size: 15px; line-height: 1.2; }
 .mw-folder-item:hover .mw-folder-name, .mw-folder-item:focus-visible .mw-folder-name { background: var(--blue); color: #fff; border-color: var(--black); }
 .mw-folder-item:focus-visible { outline: none; }
-.mw-folder-date { font-size: 13px; letter-spacing: .06em; color: #555; }
+.mw-folder-date { font-size: 12px; letter-spacing: .06em; color: #555; }
 .mw-folder-status { padding: 6px 14px; border-top: 4px solid var(--blue); font-size: 15px; color: var(--blue); }
 /* Extra projects have no band until a project is open; then they join the tabs. */
 .mw:not(.is-open) .band.is-more { visibility: hidden; pointer-events: none; }
@@ -439,21 +440,26 @@ body.work-page { background: var(--maroon); }
 @media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
   body.work-page { overflow: auto; }
   .mw { position: static; min-width: 0; min-height: 100vh; overflow: visible; container-type: normal; display: flex; flex-direction: column; }
-  .mw-cover { position: static; width: 100%; height: auto; aspect-ratio: 1; order: -2; }
-  .mw-cover img { transform: none; }
+  .mw-cover { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; order: -1; overflow: hidden; }
+  .mw-cover img { transform: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .band::before, .band.is-outer::before { inset: 0; }
-  .mw-info { position: static; order: 99; padding: 32px 20px 48px; }
-  .mw-info-icon img { width: 96px; height: 96px; }
-  .mw-info-icon { margin-bottom: 18px; }
-  .mw-info-name { font-size: 38px; }
-  .mw-info-role { font-size: 18px; margin: 8px 0 24px; }
-  .mw-info-list { gap: 12px; margin-bottom: 24px; }
-  .mw-info-list dt { font-size: 13px; }
-  .mw-info-list dd { font-size: 20px; }
-  .mw-info .mw-info-btn { font-size: 18px; padding: 8px 14px; }
+  /* phones: a compact contact card right under the header, so it's seen without scrolling */
+  .mw-info { position: static; order: -2; display: grid; grid-template-columns: 64px 1fr; grid-template-areas: "icon name" "icon role" "list list" "resume resume" "more more"; column-gap: 14px; align-items: end; padding: 18px 16px 20px; }
+  .mw-info-icon { grid-area: icon; margin: 0; align-self: center; }
+  .mw-info-icon img { width: 64px; height: 64px; }
+  .mw-info-name { grid-area: name; font-size: 30px; }
+  .mw-info-role { grid-area: role; align-self: start; font-size: 15px; margin: 4px 0 0; }
+  .mw-info-list { grid-area: list; gap: 0; margin: 14px 0 14px; }
+  .mw-info-list div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; }
+  .mw-info-list dt { flex: none; font-size: 12px; }
+  .mw-info-list dd { margin: 0; font-size: 16px; text-align: right; }
+  .mw-info-resume { grid-area: resume; gap: 8px; }
+  .mw-more { grid-area: more; margin-top: 8px; }
+  .mw-info .mw-info-btn { font-size: 16px; padding: 6px 12px; }
+  .mw-more-btn img { width: 26px; }
   .mw.is-open .mw-info { display: none; }
   .mw:not(.is-open) .band.is-more { display: none; }
-  .mw-header { position: relative; left: 0; height: 64px; order: -1; }
+  .mw-header { position: relative; left: 0; height: 64px; order: -3; }
   .mw-header h1 { font-size: 34px; }
   .mw-home { font-size: 12px; right: 12px; }
   .band { position: relative; left: 0; top: 0; width: 100%; height: auto; min-height: 104px; transform: none; transition: filter .2s; }
