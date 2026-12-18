@@ -413,6 +413,17 @@ body.work-page { background: var(--maroon); }
   transition: opacity .25s ease;
 }
 .lb.is-open { opacity: 1; }
+.lb { overflow: hidden; }
+.lb-btn { position: relative; z-index: 3; }
+.lb-close { z-index: 3; }
+.lb-view { display: flex; justify-content: center; min-height: 0; max-width: 100%; }
+.lb-stage img { touch-action: none; user-select: none; -webkit-user-select: none; transform-origin: 0 0; cursor: url('../assets/icons/magnify-32.png') 10 10, zoom-in; }
+.lb.is-zoomed .lb-stage img { cursor: grab; box-shadow: none; }
+.lb.is-zoomed.is-dragging .lb-stage img { cursor: grabbing; transition: none; }
+.lb.is-zoomed .lb-stage figcaption { opacity: .25; }
+.lb-zoom-hint { font-family: var(--ui); font-size: 12px; letter-spacing: .08em; opacity: .6; align-self: center; white-space: nowrap; }
+/* Photos are real photos: smooth scaling, not the pixel-art rendering the icons use. */
+.pj img, .lb img, .mw-cover img, .band-thumb { image-rendering: auto; }
 .lb-stage { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 0; margin: 0; }
 .lb-stage img {
   max-width: 100%;
@@ -529,3 +540,4 @@ body.work-page { background: var(--maroon); }
 
 /* Inside a project, selected text flips that project's colours: its colour on its ink. */
 .band ::selection { background: var(--ink, #000); color: var(--c, #fff); }
+.lb.is-zoomed .lb-btn { background: var(--maroon); color: #F2EEE3; box-shadow: 3px 3px 0 rgba(0, 0, 0, .5); }

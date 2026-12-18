@@ -154,7 +154,7 @@
         ? `<div class="pj-note reveal" style="--d:${base + i * 0.1}s"><p>${esc(P(im, 'note'))}</p></div>`
         : locked && !im.unlocked
         ? `<figure class="reveal is-locked" style="--d:${base + i * 0.1}s"><img src="${esc(im.src)}" alt="" loading="lazy" /><span class="lock-badge">${LOCK}</span></figure>`
-        : `<figure class="reveal" style="--d:${base + i * 0.1}s" tabindex="0" role="button" aria-label="${esc(T('View larger'))}: ${esc(altOf(im, p))}"><img src="${esc(im.src)}" alt="${esc(altOf(im, p))}" loading="lazy" decoding="async"${im.focus ? ` style="object-position:${esc(im.focus)}"` : ''} />${P(im, 'caption') ? `<figcaption>${esc(P(im, 'caption'))}</figcaption>` : ''}</figure>`).join('')
+        : `<figure class="reveal" style="--d:${base + i * 0.1}s" tabindex="0" role="button" aria-label="${esc(T('View larger'))}: ${esc(altOf(im, p))}"><img src="${esc(im.src)}"${im.hq ? ` data-hq="${esc(im.hq)}"` : ''} alt="${esc(altOf(im, p))}" loading="lazy" decoding="async"${im.focus ? ` style="object-position:${esc(im.focus)}"` : ''} />${P(im, 'caption') ? `<figcaption>${esc(P(im, 'caption'))}</figcaption>` : ''}</figure>`).join('')
       : Array.from({ length: count }, (_, i) => `<div class="placeholder reveal" style="--d:${base + i * 0.1}s">${T(label)} 0${i + 1}<small>assets/work/${esc(p.id)}/</small></div>`).join('');
     const next = projects[(k + 1) % n];
     const edition = p.edition || p.pdf;
@@ -333,12 +333,12 @@
   lb.innerHTML = `
     <button class="lb-btn lb-close" type="button" aria-label="Close">${T('CLOSE')}</button>
     <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">${arrow('left')}</button>
-    <figure class="lb-stage"><img alt="" /><figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>
+    <figure class="lb-stage"><div class="lb-view"><img alt="" draggable="false" /></div><figcaption><span class="lb-cap"></span><span class="lb-count"></span><span class="lb-zoom-hint"></span></figcaption></figure>
     <button class="lb-btn lb-next" type="button" aria-label="Next photo">${arrow('right')}</button>`;
   document.body.appendChild(lb);
   let lbItems = [], lbAt = 0, lbReturn = null;
   function openLightbox(figs, fig) {
-    lbItems = figs.map(f => ({ src: f.querySelector('img').src, alt: f.querySelector('img').alt, cap: f.querySelector('figcaption')?.textContent || '' }));
+    lbItems = figs.map(f => ({ src: f.querySelector('img').dataset.hq || f.querySelector('img').src, alt: f.querySelector('img').alt, cap: f.querySelector('figcaption')?.textContent || '' }));
     lbReturn = fig;
     lb.style.setProperty('--lb-ink', active ? getComputedStyle(active).getPropertyValue('--c') : '#F2EEE3');
     showLightbox(figs.indexOf(fig));
@@ -349,6 +349,7 @@
   function showLightbox(i) {
     lbAt = (i + lbItems.length) % lbItems.length;
     const it = lbItems[lbAt], img = lb.querySelector('.lb-stage img');
+    zoomReset();
     img.classList.remove('is-in');
     img.onload = () => img.classList.add('is-in');
     img.src = it.src;
@@ -356,7 +357,68 @@
     if (img.complete) img.classList.add('is-in');
     lb.querySelector('.lb-cap').textContent = it.cap;
     lb.querySelector('.lb-count').textContent = `${String(lbAt + 1).padStart(2, '0')} / ${String(lbItems.length).padStart(2, '0')}`;
+    lb.querySelector('.lb-zoom-hint').textContent = T(matchMedia('(hover: none)').matches ? 'Pinch to zoom' : 'Click or scroll to zoom');
   }
+
+  // Zoom: click (or tap) to zoom in where you point, scroll or pinch to zoom, drag to look around.
+  const lbImg = lb.querySelector('.lb-stage img');
+  const Z = { s: 1, x: 0, y: 0, MAX: 5 };
+  const ptrs = new Map();
+  let drag = null, pinch = null, moved = false;
+  function zoomApply() {
+    lb.classList.toggle('is-zoomed', Z.s > 1.01);
+    lbImg.style.transform = Z.s > 1.01 ? `translate(${Z.x}px, ${Z.y}px) scale(${Z.s})` : '';
+  }
+  function zoomReset() { Z.s = 1; Z.x = 0; Z.y = 0; zoomApply(); }
+  function zoomAt(cx, cy, ns) {
+    ns = Math.min(Z.MAX, Math.max(1, ns));
+    if (ns <= 1.01) return zoomReset();
+    // Keep the point under the cursor still: work in the image's own (unscaled) coordinates.
+    const r = lbImg.getBoundingClientRect();
+    const lx = (cx - r.left) / Z.s, ly = (cy - r.top) / Z.s;
+    Z.x += lx * (Z.s - ns); Z.y += ly * (Z.s - ns); Z.s = ns;
+    zoomApply();
+  }
+  lbImg.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, Z.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)));
+  }, { passive: false });
+  lbImg.addEventListener('pointerdown', e => {
+    lbImg.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = false;
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: Z.s };
+      drag = null;
+    } else drag = { x: e.clientX, y: e.clientY };
+    lb.classList.add('is-dragging');
+  });
+  lbImg.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d);
+      moved = true;
+    } else if (drag && Z.s > 1.01) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      Z.x += dx; Z.y += dy; drag = { x: e.clientX, y: e.clientY };
+      zoomApply();
+    }
+  });
+  const lbUp = e => {
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch = null;
+    if (!ptrs.size) { drag = null; lb.classList.remove('is-dragging'); }
+  };
+  lbImg.addEventListener('pointerup', lbUp);
+  lbImg.addEventListener('pointercancel', lbUp);
+  lbImg.addEventListener('click', e => {
+    if (moved) return;
+    if (Z.s > 1.01) zoomReset(); else zoomAt(e.clientX, e.clientY, 2.5);
+  });
   function closeLightbox() {
     lb.classList.remove('is-open');
     setTimeout(() => { lb.hidden = true; }, reduce ? 0 : 250);
@@ -370,7 +432,9 @@
 
   document.addEventListener('keydown', e => {
     if (!lb.hidden) {
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') { if (Z.s > 1.01) zoomReset(); else closeLightbox(); }
+      else if (e.key === '+' || e.key === '=') { const r = lbImg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, Z.s * 1.5); }
+      else if (e.key === '-') { const r = lbImg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, Z.s / 1.5); }
       else if (e.key === 'ArrowRight') showLightbox(lbAt + 1);
       else if (e.key === 'ArrowLeft') showLightbox(lbAt - 1);
       return;
