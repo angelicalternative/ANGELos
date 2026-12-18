@@ -59,6 +59,7 @@ window.SITE = {
 
   // Photo gallery, in order (newest first). Put images in assets/photos.
   // Add location: 'Country' to show a little location tag under the caption.
+  // Photos: add hq: 'assets/photos/hq/NAME.jpg' (the original) to a photo and it sharpens with a loading line.
   photos: [
     { src: 'assets/photos/cooking.png', caption: 'Cooking', location: 'Thailand', es: { caption: 'Cocinando' } },
     { src: 'assets/photos/music.png', caption: 'Music', location: 'Indonesia', es: { caption: 'Música' } },

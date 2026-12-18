@@ -15,13 +15,61 @@ function PhotoGallery(win, photos) {
     $('.gal-view').innerHTML = '<p class="gal-empty">No photos yet — add some in js/config.js</p>';
     return;
   }
+  // Photos with an `hq` original get the Picture Viewer treatment: once the pixel version is up,
+  // a yellow loading line sweeps down it and leaves a sharper (still slightly pixel) version behind.
+  const fx = document.createElement('canvas');
+  fx.className = 'gal-hq';
+  img.insertAdjacentElement('afterend', fx);
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hqCache = {};
+  const loadHq = src => hqCache[src] || (hqCache[src] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
+  let fxRun = 0;
+  async function enhance(p) {
+    const id = ++fxRun;
+    fx.hidden = true;
+    if (!p.hq) return;
+    const hq = await loadHq(p.hq);
+    if (id !== fxRun || !hq) return;
+    // Fit the original inside the frame the same way the <img> does (object-fit: contain).
+    const bw = img.clientWidth, bh = img.clientHeight;
+    if (!bw || !bh) return; // window still hidden; runs again on open
+    const r = Math.min(bw / hq.naturalWidth, bh / hq.naturalHeight);
+    const w = Math.round(hq.naturalWidth * r), h = Math.round(hq.naturalHeight * r);
+    const B = 2; // block size: sharper, but still a touch of pixel
+    const tiny = document.createElement('canvas');
+    tiny.width = Math.ceil(w / B); tiny.height = Math.ceil(h / B);
+    tiny.getContext('2d').drawImage(hq, 0, 0, tiny.width, tiny.height);
+    fx.width = w; fx.height = h;
+    fx.style.width = w + 'px'; fx.style.height = h + 'px';
+    fx.style.left = (img.offsetLeft + (bw - w) / 2) + 'px';
+    fx.style.top = (img.offsetTop + (bh - h) / 2) + 'px';
+    const c = fx.getContext('2d');
+    c.imageSmoothingEnabled = false;
+    c.clearRect(0, 0, w, h);
+    fx.hidden = false;
+    const ROWS = still() ? 1 : 22;
+    for (let k = 1; k <= ROWS; k++) {
+      const y = Math.round(h * k / ROWS);
+      c.clearRect(0, 0, w, h);
+      c.drawImage(tiny, 0, 0, tiny.width, tiny.height * k / ROWS, 0, 0, w, y);
+      if (k < ROWS) { c.fillStyle = '#F7D417'; c.fillRect(0, y, w, 3); }
+      await new Promise(r2 => setTimeout(r2, 35));
+      if (id !== fxRun) return;
+    }
+  }
+  img.addEventListener('load', () => enhance(photos[i]));
+  window.addEventListener('resize', () => { if (!fx.hidden) enhance(photos[i]); });
+  win.addEventListener('win:open', () => enhance(photos[i]));
+
   strip.innerHTML = photos.map((p, k) =>
     `<button type="button" class="gal-thumb" data-i="${k}" aria-label="Photo ${k + 1}"><img src="${p.src}" alt="" loading="lazy" /></button>`).join('');
 
   function show(k) {
     i = (k + photos.length) % photos.length;
     const p = photos[i];
-    img.src = p.src;
+    fxRun++; fx.hidden = true;
+    if (img.getAttribute('src') !== p.src) img.src = p.src;
+    else if (img.complete) enhance(p);
     img.alt = I18N.pick(p, 'caption') || `Photo ${i + 1}`;
     cap.textContent = I18N.pick(p, 'caption') || '';
     // Location tag: only for photos that have a location in config.js.
