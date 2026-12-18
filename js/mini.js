@@ -73,7 +73,7 @@ function MiniPlayer(root, player, { onExpand }) {
     $('.m-play').style.display = st.playing ? 'none' : '';
     const played = st.duration ? Math.round((st.time / st.duration) * COLS) : 0;
     dots.forEach(d => d.setAttribute('fill', +d.dataset.c < played ? pal.on : pal.off));
-    timeEl.textContent = Player.fmt(st.time);
+    timeEl.textContent = player.spotifyOnly ? 'Spotify ↗' : Player.fmt(st.time);
     if (!flashTimer) setTitle(st.track ? `${st.track.title} — ${st.track.artist}` : 'No tracks');
   }
 

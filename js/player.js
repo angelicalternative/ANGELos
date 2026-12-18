@@ -77,6 +77,20 @@ class SoundCloudEngine {
   setVolume(v) { this.run(() => this.w.setVolume(Math.round(v * 100))); }
 }
 
+// Spotify mode (SITE.spotifyOnly): no audio is hosted on the site; pressing play on a song
+// opens it in Spotify in a new tab. A track can give its own `spotify` link; otherwise it opens
+// a Spotify search for "artist title".
+class SpotifyEngine {
+  constructor(p) { this.p = p; this.t = null; }
+  static url(t) { return t.spotify || 'https://open.spotify.com/search/' + encodeURIComponent(`${t.artist || ''} ${t.title || ''}`.trim()); }
+  load(t) { this.t = t; }
+  play() { if (this.t) window.open(SpotifyEngine.url(this.t), '_blank', 'noopener'); }
+  pause() {}
+  isPlaying() { return false; }
+  seek() {}
+  setVolume() {}
+}
+
 class Player {
   constructor(tracks) {
     this.tracks = tracks || [];
@@ -89,9 +103,10 @@ class Player {
     try { const v = parseFloat(localStorage.getItem('player-volume')); if (!isNaN(v)) this.vol = v; } catch (e) {}
     this.html = new HtmlEngine(this);
     this.sc = new SoundCloudEngine(this);
+    this.spotifyOnly = !!(window.SITE && SITE.spotifyOnly);
+    this.spotify = new SpotifyEngine(this);
     this.engine = null;
-    this.setupMediaSession();
-    this.prefetchMeta();
+    if (!this.spotifyOnly) { this.setupMediaSession(); this.prefetchMeta(); }
     if (this.tracks.length) this.load(0, false);
   }
 
@@ -122,7 +137,8 @@ class Player {
     if (this.engine) this.engine.pause();
     this.i = ((i % n) + n) % n;
     const t = this.tracks[this.i];
-    this.engine = t.soundcloud ? this.sc : this.html;
+    this.engine = this.spotifyOnly ? this.spotify : t.soundcloud ? this.sc : this.html;
+    if (this.spotifyOnly) autoplay = false; // skipping songs never opens Spotify by itself
     this._isCurrent = true;
     this.st = { time: 0, duration: t.duration || 0, playing: false, error: '' };
     this.engine.setVolume(this.vol);

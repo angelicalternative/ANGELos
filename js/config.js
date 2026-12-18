@@ -18,6 +18,10 @@ window.SITE = {
   //
   // `disc` is the little pixel CD shown while the song plays — colours taken from
   // each song's album cover. `bg` tints the box behind it.
+  // SPOTIFY MODE (on while applications are being reviewed): the song files are not hosted on the
+  // site; pressing play opens the song on Spotify. To go back to playing the songs on the site,
+  // set this to false and restore assets/music from git history (see the commit that removed them).
+  spotifyOnly: true,
   tracks: [
     // Curated to flow: bright and quick → peak energy → slow down → the long goodbye.
     // Rule: the same artist is never twice in a row. New songs get placed where they blend.
@@ -34,9 +38,6 @@ window.SITE = {
     { title: 'Maybe', artist: 'KAROL G', src: 'assets/music/karol-g-maybe.mp3',
       lcd: { fill: '#C9D2F0', gloss: '#E4E9FA', dark: '#1A1F3D', track: '#B7C2EA', off: '#A2AFE0', on: '#1A1F3D', ink: '#1A1F3D' },
       disc: { rim: '#1A1F3D', face: '#C9D2F0', ring: '#A9C6E8', hub: '#307090', shine: '#FFFFFF', bg: '#E4E9FA' } },   // powder blue
-    { title: 'Oral', artist: 'Björk & ROSALÍA', src: 'assets/music/bjork-rosalia-oral.mp3',
-      lcd: { fill: '#0F2226', gloss: '#1B3338', dark: '#040A0C', sub: '#9FB4C6', track: '#18303A', off: '#25434C', on: '#F2E8DC', ink: '#F2E8DC' },
-      disc: { type: 'pearl', bg: '#123036' } },   // deep-sea night, ivory coral and pearls, opal shells
     { title: 'I’d Rather Be Alone', artist: 'Tinashe', src: 'assets/music/tinashe-id-rather-be-alone.mp3',
       lcd: { fill: '#2A2226', gloss: '#3A2F34', dark: '#0F0B0D', sub: '#C9A090', track: '#352B30', off: '#4C3E44', on: '#F0B090', ink: '#F6DCCB' },
       disc: { rim: '#0F0B0D', face: '#2A2226', ring: '#3D3236', hub: '#F0B090', shine: '#E7C9D6', bg: '#E9DDE2' } },   // Popstar: night-black, peach, blush

@@ -15,12 +15,12 @@ function PlaylistWindow(win, player) {
       <span class="tl-no">${String(i + 1).padStart(2, '0')}</span>
       <span class="tl-title">${esc(t.title)}</span>
       <span class="tl-artist">${esc(t.artist || '')}</span>
-      <span class="tl-time" data-dur="${i}">–:––</span>
+      <span class="tl-time" data-dur="${i}">${player.spotifyOnly ? '↗' : '–:––'}</span>
     </button></li>`).join('');
 
   // Read each track's length up front so the list shows real durations.
   player.tracks.forEach((t, i) => {
-    if (!t.src) return; // SoundCloud tracks get their length when they load
+    if (!t.src || player.spotifyOnly) return; // SoundCloud tracks get their length when they load
     const a = new Audio();
     a.preload = 'metadata';
     a.src = t.src;
@@ -34,6 +34,7 @@ function PlaylistWindow(win, player) {
     const row = e.target.closest('.tl-row');
     if (!row) return;
     const i = +row.dataset.i;
+    if (player.spotifyOnly) { player.load(i, false); player.play(); return; } // opens that song in Spotify
     if (i === player.i) player.toggle(); else player.load(i, true);
   });
 
@@ -84,12 +85,12 @@ function PlaylistWindow(win, player) {
         else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
       }
     }
-    $('.np-time').textContent = `${Player.fmt(st.time)} / ${Player.fmt(st.duration)}`;
+    $('.np-time').textContent = player.spotifyOnly ? I18N.t('Press play to listen on Spotify ↗') : `${Player.fmt(st.time)} / ${Player.fmt(st.duration)}`;
     const played = st.duration ? Math.round((st.time / st.duration) * DOTS) : 0;
     dots.forEach((d, i) => d.classList.toggle('on', i % DOTS < played));
     const tog = $('[data-act="toggle"]');
     tog.innerHTML = Pixel.glyph(st.playing ? 'pause' : 'play');
-    tog.setAttribute('aria-label', st.playing ? 'Pause' : 'Play');
+    tog.setAttribute('aria-label', player.spotifyOnly ? 'Listen on Spotify' : st.playing ? 'Pause' : 'Play');
     win.classList.toggle('is-playing', st.playing);
     $('[data-act="shuffle"]').setAttribute('aria-pressed', st.shuffle);
     const rep = $('[data-act="repeat"]');

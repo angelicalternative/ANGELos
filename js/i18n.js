@@ -46,7 +46,7 @@
     'THE ISSUE': 'LA EDICIÓN', 'POSTER & RECAP': 'PÓSTER Y RESUMEN',
     'SEE FULL EDITION': 'VER EDICIÓN COMPLETA', 'FULL EDITION COMING SOON': 'EDICIÓN COMPLETA MUY PRONTO', 'COMING SOON': 'MUY PRONTO', 'LOCKED': 'BLOQUEADO',
     'THE NIGHT': 'LA NOCHE', 'MOTION': 'VIDEO', 'BEHIND THE SCENES': 'DETRÁS DE CÁMARAS',
-    'INSTAGRAM & PROMO': 'INSTAGRAM Y PROMO', 'See more projects': 'Ver más proyectos', 'More Projects': 'Más proyectos', 'more project': 'proyecto más', 'more projects': 'proyectos más', 'Close': 'Cerrar', 'object': 'objeto', 'objects': 'objetos', 'THE CAMPAIGN': 'LA CAMPAÑA', 'THE SHOOT': 'LA SESIÓN', 'THE WEBSITES': 'LAS PÁGINAS WEB', 'CREDITS': 'CRÉDITOS', 'LINKS': 'ENLACES', 'NEXT:': 'SIGUIENTE:',
+    'INSTAGRAM & PROMO': 'INSTAGRAM Y PROMO', 'See more projects': 'Ver más proyectos', 'Press play to listen on Spotify ↗': 'Dale play para escuchar en Spotify ↗', 'More Projects': 'Más proyectos', 'more project': 'proyecto más', 'more projects': 'proyectos más', 'Close': 'Cerrar', 'object': 'objeto', 'objects': 'objetos', 'THE CAMPAIGN': 'LA CAMPAÑA', 'THE SHOOT': 'LA SESIÓN', 'THE WEBSITES': 'LAS PÁGINAS WEB', 'CREDITS': 'CRÉDITOS', 'LINKS': 'ENLACES', 'NEXT:': 'SIGUIENTE:',
     'CLOSE': 'CERRAR', 'OPEN PDF': 'ABRIR PDF', 'PAGES': 'PÁGS.', 'LOADING': 'CARGANDO', 'PREV': 'ANT.', 'NEXT': 'SIG.',
     'IMAGE': 'IMAGEN', 'POST': 'POST', 'GOES HERE': 'VA AQUÍ',
     // Taskbar, Start menu, Shut Down, Notepad
