@@ -155,6 +155,27 @@
     return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient></defs>`;
   }
 
+  // A halftone dither laid over a screen: a diagonal lattice of square dots whose size swells and fades
+  // in soft drifting patches, like a printed gradient. clipD is the screen's outline path (dots stay inside it).
+  // opts: { color, opacity, cell } from the song's lcd.halftone.
+  function halftone(id, x, y, w, h, clipD, opts) {
+    const cell = opts.cell || 4, half = cell / 2;
+    let d = '';
+    for (let j = 0, yy = y; yy < y + h; j++, yy += half) {
+      for (let xx = x + (j % 2 ? half : 0); xx < x + w; xx += cell) {
+        const u = (xx - x) / w, v = (yy - y) / h;
+        // Soft patches + a gentle drift from sparse top-left to dense bottom-right.
+        const f = 0.32 + 0.38 * (u * 0.45 + v * 0.55)
+          + 0.16 * Math.sin(u * 7.1 + v * 3.3 + 0.6) + 0.14 * Math.sin(v * 9.4 - u * 4.2 + 2.1);
+        const s = Math.max(0, Math.min(cell - 2, Math.round(f * (cell - 1) - 0.4)));
+        if (s > 0) d += `M${xx + (half - s / 2)} ${yy + (half - s / 2)}h${s}v${s}h${-s}z`;
+      }
+    }
+    return `<defs><clipPath id="${id}"><path d="${clipD}"/></clipPath></defs>` +
+      `<path class="px-halftone" d="${d}" fill="${opts.color || '#fff'}" fill-opacity="${opts.opacity || 0.5}" clip-path="url(#${id})" shape-rendering="crispEdges"/>`;
+  }
+  const pathD = html => (html.match(/ d="([^"]+)"/) || [])[1] || '';
+
   // Draws a stepped-corner background behind any element with class="px-box".
   // data-r: corner radius, data-fill, data-border, data-gloss (optional highlight colour).
   function decorate(el) {
@@ -165,6 +186,11 @@
       let f = el.dataset.fill || '#fff', defs = '';
       if (el.dataset.bands) { el.pxId = el.pxId || 'pxb' + Math.random().toString(36).slice(2, 8); defs = bandsGrad(el.pxId, el.dataset.bands.split(','), +el.dataset.steps || 0); f = `url(#${el.pxId})`; }
       let inner = defs + (b ? sr(0, 0, w, h, r + 4, b) + sr(4, 4, w - 8, h - 8, r, f) : sr(0, 0, w, h, r, f));
+      if (el.dataset.halftone) {
+        const ht = JSON.parse(el.dataset.halftone), o = b ? 4 : 0;
+        el.pxHt = el.pxHt || 'pxh' + Math.random().toString(36).slice(2, 8);
+        inner += halftone(el.pxHt, o, o, w - 2 * o, h - 2 * o, pathD(sr(o, o, w - 2 * o, h - 2 * o, r, '#000')), ht);
+      }
       if (g) inner += sr(12, 8, w - 24, Math.min(24, h / 4), 12, g);
       let bg = el.querySelector(':scope > .px-bg');
       if (!bg) { bg = document.createElement('div'); bg.className = 'px-bg'; el.prepend(bg); }
@@ -194,5 +220,5 @@
     el.title = text;
   }
 
-  window.Pixel = { legal, lcd, sr, rect, triL, triR, svg, glyph, closeIcon, cd, disc, sunflower, detour, pearl, bandsGrad, decorate };
+  window.Pixel = { legal, halftone, lcd, sr, rect, triL, triR, svg, glyph, closeIcon, cd, disc, sunflower, detour, pearl, bandsGrad, decorate };
 })();

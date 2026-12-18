@@ -82,6 +82,7 @@ function PlaylistWindow(win, player) {
       const np = $('.np'), pal = Pixel.lcd(t);
       Object.assign(np.dataset, { fill: pal.fill, border: pal.dark, gloss: pal.gloss });
       if (pal.bands) { np.dataset.bands = pal.bands.join(','); np.dataset.steps = pal.bandSteps || ''; } else { delete np.dataset.bands; delete np.dataset.steps; }
+      if (pal.halftone) np.dataset.halftone = JSON.stringify(pal.halftone); else delete np.dataset.halftone;
       if (np.pxRedraw) np.pxRedraw();
       for (const k of ['ink', 'dark', 'sub', 'track', 'off', 'on']) np.style.setProperty(`--lcd-${k}`, pal[k]);
       list.querySelectorAll('.tl-row').forEach(r => r.classList.toggle('is-current', +r.dataset.i === st.index));

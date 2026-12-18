@@ -65,6 +65,14 @@ function MiniPlayer(root, player, { onExpand }) {
       fillPath.insertAdjacentHTML('beforebegin', Pixel.bandsGrad('mini-bands', pal.bands, pal.bandSteps));
       fillPath.setAttribute('fill', 'url(#mini-bands)');
     }
+    // Songs with lcd.halftone (Detour) get a dither texture over the screen.
+    root.querySelectorAll('.mini-ht').forEach(n => n.remove());
+    if (pal.halftone) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'mini-ht');
+      g.innerHTML = Pixel.halftone('mini-ht-clip', 136, 18, 280, 92, fillPath.getAttribute('d'), pal.halftone);
+      fillPath.parentNode.after(g);
+    }
     $('.mini-lcd').style.color = pal.ink;
     $('.mini-legal').style.color = pal.ink;
   }

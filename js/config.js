@@ -30,7 +30,8 @@ window.SITE = {
       disc: { rim: '#1E0F3A', face: '#6B3FA8', ring: '#4E2C85', hub: '#E8E2C8', shine: '#C9B6F2', bg: '#E6DCF7' } },   // purple haunted-house night
     { title: 'Detour', artist: 'Kim Petras', year: 2026, label: 'Amigo / BunHead Records', src: 'assets/music/kim-petras-detour-v2.mp3',
       lcd: { fill: '#EDB08E', gloss: '#FBEDE4', dark: '#1F2A55', sub: '#7A2E3A', track: '#EBB4AA', off: '#D7979A', on: '#1F2A55', ink: '#1F2A55',
-             bands: ['#F6E4D8', '#F4CFBE', '#F0B9A8', '#E9A2A6', '#D597B1', '#B79CC6'], bandSteps: 18 }, // the cover's sky, top to horizon, in 18 thin bands
+             bands: ['#F6E4D8', '#F4CFBE', '#F0B9A8', '#E9A2A6', '#D597B1', '#B79CC6'], bandSteps: 18,
+             halftone: { color: '#FFF3EA', opacity: 0.6, cell: 6 } }, // the cover's sky, top to horizon, in 18 thin bands
       disc: { type: 'detour', bg: '#FBE8DA' } },   // pixel sunset bands from the cover's sky (not adore's candy pink), navy star outfit, the pink DETOUR sign
     { title: 'Lovefield', artist: 'underscores', year: 2026, label: 'Mom+Pop / Corporate Rockmusic', src: 'assets/music/underscores-lovefield.mp3',
       lcd: { fill: '#EDEDE8', gloss: '#FFFFFF', dark: '#1E1E1E', track: '#DCDCD4', off: '#C4C4BB', on: '#1E1E1E', ink: '#1E1E1E' },
