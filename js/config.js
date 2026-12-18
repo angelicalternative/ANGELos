@@ -314,7 +314,7 @@ window.SITE = {
       ], promo: [], video: '', links: [] },
     { id: 'tote', title: "Your Favorite's Favorite", date: 'NOV 2026', color: '#f4ead2', ink: '#14140f', kind: 'merch', more: true, // under "See more projects", not a band
       tag: 'MERCH · ANGELO STUDIO TOTE BAG', role: 'Designer · Photoshoot planning', format: 'Canvas tote bag · Merch',
-      favicon: 'assets/icons/tote.svg',
+      favicon: 'assets/icons/briefcase.png',
       cover: 'assets/work/tote/cover.jpg',
       summary: "Angelo Studio's first piece of merch: a natural canvas tote printed with the studio's name under the line \u201cYour favorite's favorite.\u201d I designed the bag and planned the photoshoots, styling it for everyday life around town (feeding pigeons in the plaza, carrying books, bringing home groceries) so it would read as something you'd actually reach for every day, not just a logo. The tote was sold as Angelo Studio merch.",
       es: {
@@ -339,6 +339,7 @@ window.SITE = {
         { src: 'assets/work/tote/cover.jpg', caption: 'Launch post', es: { caption: 'Post de lanzamiento' } },
         { src: 'assets/work/tote/tote-preventa.jpg', caption: 'Pre-sale announcement · 28.11', es: { caption: 'Anuncio de preventa · 28.11' } },
       ], video: '', links: [
+        { label: 'tote.angelostudio.art', url: 'https://tote.angelostudio.art/' },
         { label: 'angelostudio.art', url: 'https://angelostudio.art/' },
       ] },
   ],

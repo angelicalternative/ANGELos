@@ -70,7 +70,7 @@
       fadeOut() {
         cancelAnimationFrame(raf);
         cv.classList.add('is-fading');
-        setTimeout(() => cv.remove(), 450);
+        setTimeout(() => cv.remove(), 300);
       },
     };
   }

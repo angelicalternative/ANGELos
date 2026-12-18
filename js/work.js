@@ -156,8 +156,10 @@
       pouring = false;
       setMore(false);
       go.classList.remove('is-pouring');
-      open(id);
-      setTimeout(() => sand.fadeOut(), MOVE + 250);
+      // Under the sand everything jumps straight into place, so the project is already there when it clears.
+      mw.classList.add('is-instant');
+      open(id, { instant: true });
+      setTimeout(() => { sand.fadeOut(); mw.classList.remove('is-instant'); }, 120);
     });
   });
   document.addEventListener('click', e => { if (!e.target.closest('.mw-more, .mw-more-bar, .mw-folder')) setMore(false); });
@@ -299,7 +301,7 @@
 
   // ── Open / close ──
   let active = null, dropTimer = 0;
-  function open(id, { push = true } = {}) {
+  function open(id, { push = true, instant = false } = {}) {
     const k = projects.findIndex(p => p.id === id);
     if (k < 0) return close({ push });
     const band = bands[k];
@@ -327,7 +329,7 @@
       band.classList.add('is-dropped');
       band.querySelector('[data-close]').focus({ preventScroll: true });
       loadMag(band.querySelector('.mag'));
-    }, switching ? MOVE * 0.75 : MOVE);
+    }, instant ? 30 : switching ? MOVE * 0.75 : MOVE);
   }
   function close({ push = true } = {}) {
     if (!active) return;

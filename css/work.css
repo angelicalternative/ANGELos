@@ -113,7 +113,7 @@ body.work-page { background: var(--maroon); }
 .mw-more-chip img { width: 30px; height: auto; image-rendering: pixelated; margin: -6px 0; }
 .mw-more-bar { display: none; }
 /* sand that pours out of a folder / falls out of the frame */
-.sand-layer { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; image-rendering: pixelated; transition: opacity .4s; }
+.sand-layer { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; image-rendering: pixelated; transition: opacity .25s; }
 .sand-layer.is-fading { opacity: 0; pointer-events: none; }
 .mw-folder-item.is-pouring .f-open { visibility: visible; }
 .mw-folder-item.is-pouring .f-closed { visibility: hidden; }
@@ -248,6 +248,7 @@ body.work-page { background: var(--maroon); }
 .pj-drop > div { min-height: 0; overflow: hidden; }
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease var(--d, 0s), transform .8s var(--soft) var(--d, 0s); }
 .band.is-dropped .reveal { opacity: 1; transform: none; }
+.mw.is-instant .band, .mw.is-instant .band-title, .mw.is-instant .band-date, .mw.is-instant .pj-drop, .mw.is-instant .reveal, .mw.is-instant .mw-cover, .mw.is-instant .mw-header, .mw.is-instant .mw-info { transition-duration: 0s !important; transition-delay: 0s !important; }
 
 .pj-head { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 8px 24px; padding-bottom: 28px; border-bottom: 4px solid var(--ink); }
 .pj-tag { grid-column: 1 / -1; margin: 0; font-family: var(--ui); font-size: 14px; letter-spacing: .1em; }
