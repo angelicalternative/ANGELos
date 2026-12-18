@@ -104,6 +104,17 @@ body.work-page { background: var(--maroon); }
   transition: background-color .2s, color .2s;
 }
 .mw-info .mw-info-btn:hover, .mw-info .mw-info-btn:focus-visible { background: #F2EEE3; color: var(--maroon); }
+/* "See more projects": a button under the résumé ones; the list pops up above it. */
+.mw-more { position: relative; margin-top: calc(14 * var(--u)); }
+.mw-more[hidden] { display: none; }
+.mw-info .mw-more-btn { display: inline-flex; align-items: center; color: inherit; font-family: inherit; cursor: pointer; }
+.mw-more-list { position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 5; min-width: 100%; margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mw-more-list[hidden] { display: none; }
+.mw-more-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; width: 100%; padding: calc(14 * var(--u)) calc(18 * var(--u)); border: 3px solid var(--ink); background: var(--c); color: var(--ink); font-family: var(--serif); font-size: calc(26 * var(--u)); text-align: left; cursor: pointer; box-shadow: 6px 6px 0 rgba(0, 0, 0, .45); white-space: nowrap; }
+.mw-more-list button:hover, .mw-more-list button:focus-visible { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0, 0, 0, .45); outline: none; }
+.mw-more-date { font-size: .7em; opacity: .75; }
+/* Extra projects have no band until a project is open; then they join the tabs. */
+.mw:not(.is-open) .band.is-more { visibility: hidden; pointer-events: none; }
 .mw.is-open .mw-info { opacity: 0; transform: translateX(40px); pointer-events: none; }
 
 /* Pixel arrows inside buttons and links */
@@ -423,6 +434,8 @@ body.work-page { background: var(--maroon); }
   .mw-info-list dd { font-size: 20px; }
   .mw-info .mw-info-btn { font-size: 18px; padding: 8px 14px; }
   .mw.is-open .mw-info { display: none; }
+  .mw:not(.is-open) .band.is-more { display: none; }
+  .mw-more-list button { font-size: 20px; padding: 12px 14px; }
   .mw-header { position: relative; left: 0; height: 64px; order: -1; }
   .mw-header h1 { font-size: 34px; }
   .mw-home { font-size: 12px; right: 12px; }

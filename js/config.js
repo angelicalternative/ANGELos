@@ -312,7 +312,7 @@ window.SITE = {
         { src: 'assets/work/unbound/unbound-09.jpg' },
         { src: 'assets/work/unbound/unbound-10.jpg' },
       ], promo: [], video: '', links: [] },
-    { id: 'tote', title: "Your Favorite's Favorite", date: 'NOV 2026', color: '#f4ead2', ink: '#14140f', kind: 'merch',
+    { id: 'tote', title: "Your Favorite's Favorite", date: 'NOV 2026', color: '#f4ead2', ink: '#14140f', kind: 'merch', more: true, // under "See more projects", not a band
       tag: 'MERCH · ANGELO STUDIO TOTE BAG', role: 'Designer · Photoshoot planning', format: 'Canvas tote bag · Merch',
       favicon: 'assets/icons/tote.svg',
       cover: 'assets/work/tote/cover.jpg',

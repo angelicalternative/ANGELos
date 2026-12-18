@@ -16,6 +16,7 @@
     left: [[0, 3, 7, 1], [1, 2, 1, 1], [2, 1, 1, 1], [3, 0, 1, 1], [1, 4, 1, 1], [2, 5, 1, 1], [3, 6, 1, 1]],
     right: [[0, 3, 7, 1], [5, 2, 1, 1], [4, 1, 1, 1], [3, 0, 1, 1], [5, 4, 1, 1], [4, 5, 1, 1], [3, 6, 1, 1]],
     down: [[3, 0, 1, 7], [0, 3, 1, 1], [1, 4, 1, 1], [2, 5, 1, 1], [6, 3, 1, 1], [5, 4, 1, 1], [4, 5, 1, 1]],
+    up: [[3, 0, 1, 7], [0, 3, 1, 1], [1, 2, 1, 1], [2, 1, 1, 1], [6, 3, 1, 1], [5, 2, 1, 1], [4, 1, 1, 1]],
     ne: [[2, 0, 5, 1], [6, 0, 1, 5], [5, 1, 1, 1], [4, 2, 1, 1], [3, 3, 1, 1], [2, 4, 1, 1], [1, 5, 1, 1], [0, 6, 1, 1]],
   };
   const arrow = dir =>
@@ -28,18 +29,23 @@
   document.querySelectorAll('[data-arrow]').forEach(el => { el.outerHTML = arrow(el.dataset.arrow); });
 
   // ── Build the bands (geometry from the Figma frame, 1512×982) ──
-  const edges = projects.map((_, k) => (k === n - 1 ? 624 + (n - 2) * 109 + 140 : 624 + k * 109));
+  // Only the main projects get a band (the Figma frame fits four). Projects marked `more: true`
+  // sit behind the "See more projects" button and only appear once a project is open.
+  const main = projects.filter(p => !p.more), nm = main.length;
+  const edges = main.map((_, k) => (k === nm - 1 ? 624 + (nm - 2) * 109 + 140 : 624 + k * 109));
   const tops = [511, ...edges.slice(0, -1)];
   const titleX = [38, 50, 116, 286];
-  const bands = projects.map((p, k) => {
+  const bands = projects.map((p, idx) => {
+    const more = !!p.more, k = more ? nm - 1 : main.indexOf(p);
     const left = k ? edges[k - 1] : 506;
     const el = document.createElement('section');
     el.className = 'band';
     el.dataset.id = p.id;
-    el.style.order = k; // phones stack the bands oldest → newest, like the desktop reads
-    if (k === n - 1) el.classList.add('is-outer'); // the only band touching the page bottom
+    el.style.order = idx; // phones stack the bands oldest → newest, like the desktop reads
+    if (more) el.classList.add('is-more', 'is-outer');
+    else if (k === nm - 1) el.classList.add('is-outer'); // the only band touching the page bottom
     const vars = {
-      '--c': p.color, '--ink': p.ink, '--z': 10 + (n - k),
+      '--c': p.color, '--ink': p.ink, '--z': more ? 9 : 10 + (nm - k),
       '--l': '0%', '--t': (84 / 982) * 100 + '%', '--w': (edges[k] / 1512) * 100 + '%', '--h': ((edges[k] - 84) / 982) * 100 + '%',
       '--title-x': ((titleX[k] ?? 40) / edges[k]) * 100 + '%',
       '--title-y': (((tops[k] + edges[k]) / 2 - 84) / (edges[k] - 84)) * 100 + '%',
@@ -68,7 +74,27 @@
       SITE.location && ['Based in', esc(SITE.location)],
     ].filter(Boolean);
     info.querySelector('.mw-info-list').innerHTML = rows.map(([t, v]) => `<div><dt>${T(t)}</dt><dd>${v}</dd></div>`).join('');
+    // "See more projects": the projects that don't get a band, in a small pop-up list.
+    const extra = projects.filter(p => p.more), box = info.querySelector('.mw-more');
+    box.hidden = !extra.length;
+    box.innerHTML = `
+      <button class="mw-info-btn mw-more-btn" type="button" aria-expanded="false" aria-controls="mw-more-list"><span>${T('See more projects')}</span>${arrow('up')}</button>
+      <ul class="mw-more-list" id="mw-more-list" hidden>${extra.map(p => `
+        <li><button type="button" data-goto="${esc(p.id)}" style="--c:${esc(p.color)};--ink:${esc(p.ink)}"><span class="mw-more-title">${esc(p.title)}</span><span class="mw-more-date">${esc(p.date)}</span></button></li>`).join('')}
+      </ul>`;
   }
+  function setMore(open) {
+    const btn = info.querySelector('.mw-more-btn'), list = info.querySelector('.mw-more-list');
+    if (!btn) return;
+    btn.setAttribute('aria-expanded', String(open));
+    list.hidden = !open;
+  }
+  info.addEventListener('click', e => {
+    if (e.target.closest('.mw-more-btn')) setMore(info.querySelector('.mw-more-list').hidden);
+    else if (e.target.closest('[data-goto]')) setMore(false);
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.mw-more')) setMore(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMore(false); });
   const handle = (SITE.instagramUrl.match(/instagram\.com\/([^/?#]+)/) || [])[1];
   drawInfo();
   const cover = mw.querySelector('.mw-cover');
@@ -246,7 +272,7 @@
       mw.classList.remove('is-open');
       band.classList.remove('is-active');
       band.querySelector('.band-hit').setAttribute('aria-expanded', 'false');
-      band.querySelector('.band-hit').focus({ preventScroll: true });
+      (band.classList.contains('is-more') ? info.querySelector('.mw-more-btn') : band.querySelector('.band-hit')).focus({ preventScroll: true });
     }, reduce ? 0 : 280);
     active = null;
     document.title = `${T('My Work')} — Angelo Gibbs`;
