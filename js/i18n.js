@@ -41,7 +41,7 @@
     // My Work page
     'My Work': 'Mi Trabajo', 'Email': 'Correo', 'Based in': 'Ubicación',
     'View Resume': 'Ver hoja de vida', 'Download Resume': 'Descargar hoja de vida',
-    siteRole: 'Director de Arte y Diseñador Gráfico', studio: 'Fundador, Angelo Studio',
+    siteRole: 'Director Creativo y Diseñador Gráfico', studio: 'Fundador, Angelo Studio',
     'ALL WORK': 'PROYECTOS', 'ROLE': 'ROL', 'DATE': 'FECHA', 'FORMAT': 'FORMATO',
     'THE ISSUE': 'LA EDICIÓN', 'POSTER & RECAP': 'PÓSTER Y RESUMEN',
     'SEE FULL EDITION': 'VER EDICIÓN COMPLETA', 'FULL EDITION COMING SOON': 'EDICIÓN COMPLETA MUY PRONTO', 'COMING SOON': 'MUY PRONTO', 'LOCKED': 'BLOQUEADO',

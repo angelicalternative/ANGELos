@@ -27,18 +27,23 @@
   .side .b { font-weight: 500; }
   .muted { color: #6e6d6b; }
   .side .contact { line-height: 13pt; }
-  .main { font-size: 9.4pt; line-height: 13.4pt; font-weight: 300; }
-  .main h2 { margin: 0 0 9pt; color: #1e6fa8; font-weight: 500; font-size: 16pt; line-height: 1.2; }
-  .main p { margin: 0 0 7pt; }
+  .main { font-size: 9.2pt; line-height: 13pt; font-weight: 300; }
+  .main h2 { margin: 0 0 4pt; color: #1e6fa8; font-weight: 500; font-size: 16pt; line-height: 1.2; }
+  .job { padding-top: 10pt; margin-top: 10pt; border-top: 1px solid #dad6d1; }
+  .job:first-of-type { border-top: 0; margin-top: 0; padding-top: 4pt; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
   .main h3 { margin: 0; font-weight: 500; font-size: 10.5pt; line-height: 13.5pt; }
-  .main .org { font-weight: 400; line-height: 12.5pt; }
-  .main .when { color: #6e6d6b; font-size: 8.4pt; line-height: 12.5pt; margin-bottom: 4pt; }
-  .job { margin-top: 10pt; }
+  .main .when { flex: none; color: #6e6d6b; font-size: 8.4pt; }
+  .main .org { margin-bottom: 5pt; color: #5c5c5c; font-weight: 400; line-height: 12.5pt; }
+  .main ul { margin: 0; padding: 0; list-style: none; }
+  .main li { position: relative; padding-left: 11pt; margin-bottom: 4pt; }
+  .main li::before { content: ''; position: absolute; left: 0; top: 4.6pt; width: 4pt; height: 4pt; background: #1e6fa8; }
+  .main li b { font-weight: 500; }
 </style>
 </head>
 <body>
   <h1>ANGELO GIBBS</h1>
-  <p class="tagline">Founder, Art Director &amp; Graphic Designer, Angelo Studio</p>
+  <p class="tagline">Founder, Creative Director &amp; Graphic Designer, Angelo Studio</p>
   <div class="cols">
     <aside class="side">
       <p class="contact">angelicalternative@gmail.com<br>instagram.com/angelic_alternative<br>angelicalternative.substack.com<br>Miami Beach, FL</p>
@@ -56,7 +61,7 @@
       </div>
 
       <h2>Skills</h2>
-      <p>Editorial direction<br>Art direction<br>Editorial layout design<br>Photo editing &amp; retouching<br>Social media strategy<br>UI design (Figma)<br>Brand strategy<br>Photography<br>Event production<br>Team leadership<br>English &amp; Spanish, fluent</p>
+      <p>Creative &amp; art direction<br>Editorial layout design<br>Photo editing &amp; retouching<br>UI design (Figma)<br>Social media strategy<br>Brand strategy<br>Photography<br>Event production<br>Team leadership<br>English &amp; Spanish, fluent</p>
 
       <h2>Leadership</h2>
       <p class="b">Florida American Legion Boys<br>State</p>
@@ -64,43 +69,39 @@
       <p class="muted">City Attorney, Trooperville</p>
 
       <h2>Beyond the Studio</h2>
-      <p>40+ countries traveled<br>Former professional model<br>Surfer, self-taught pianist<br>Self-taught music producer<br>(Hyperpop, experimental<br>electronica)<br>NAUI-certified scuba diver<br>Jiu-Jitsu competitor</p>
+      <p>50+ countries traveled<br>Former professional model<br>Surfer, self-taught pianist<br>Self-taught music producer<br>(Hyperpop, experimental<br>electronica)<br>NAUI-certified scuba diver<br>Jiu-Jitsu competitor</p>
     </aside>
 
     <main class="main">
       <h2>Experience</h2>
-      <p>I run Angelo Studio, a Spanish-language creative agency I founded to produce editorial photography, an independent magazine, audiovisual work, and live events. Alongside the studio, I write personal essays and cultural criticism.</p>
 
-      <div class="job">
-        <h3>Founder, Art Director &amp; Graphic Designer</h3>
-        <div class="org">Angelo Studio</div>
-        <div class="when">2025 – Present</div>
-        <p>Founded and direct a creative agency spanning an editorial magazine, editorial photography, audiovisual content, and live events. Write, edit, and art-direct Angelo by Angelo Studio, with three editions published to date, “Pedro contra Pedro,” “Dama de la Primavera,” and “UNBOUND,” and wrote the magazine’s first cover story. Lead a rotating creative team across photography, audiovisual direction, composition, audio, and styling.</p>
-        <p>On every edition, lead art direction, photo editing and retouching, and editorial layout design, and plan and run the social media rollout, from content calendar to posting.</p>
-        <p>Conceived and produced FACE A (Noche de Vinilo), a vinyl-culture live event, overseeing production, sponsorships, and on-site direction. Advanced to the final round of Prodepaz/EPM’s Estímulos Juveniles Sentipensar la Paz program, Comunica la Paz category.</p>
-        <p>Designed the studio’s first merchandise, a canvas tote bag, and planned its campaign photoshoots and pre-sale launch.</p>
-      </div>
+      <section class="job">
+        <div class="head"><h3>Founder, Creative Director &amp; Graphic Designer</h3><span class="when">2025 – Present</span></div>
+        <div class="org">Angelo Studio · Spanish-language creative agency</div>
+        <ul>
+          <li>Founded and run a creative agency producing an independent magazine, editorial photography, audiovisual work, live events, and merch; lead a rotating team across photography, audio, and styling.</li>
+          <li><b>Angelo by Angelo Studio:</b> editor-in-chief of three print editions, “Pedro contra Pedro,” “Dama de la Primavera,” and “UNBOUND”; wrote the first cover story.</li>
+          <li>On every edition, lead creative and art direction, editorial layout design, and photo editing and retouching, and plan and run the social media rollout.</li>
+          <li><b>FACE A (Noche de Vinilo):</b> conceived and co-directed a vinyl-culture live event, overseeing production, sponsorships, and on-site direction; designed the UI for its event and invitation websites in Figma. Finalist, Prodepaz/EPM Estímulos Juveniles Sentipensar la Paz (Comunica la Paz).</li>
+          <li><b>Studio merch:</b> designed the first product, a canvas tote bag; designed the UI for its product site in Figma and planned the campaign photoshoots and pre-sale launch.</li>
+        </ul>
+      </section>
 
-      <div class="job">
-        <h3>Web &amp; UI Designer</h3>
-        <div class="org">angelogibbs.com — Personal portfolio</div>
-        <div class="when">2026</div>
-        <p>Designed the user interface for my portfolio website in Figma, a pixel-art desktop inspired by Windows 95, and oversaw its development.</p>
-      </div>
+      <section class="job">
+        <div class="head"><h3>English–Spanish Interpreter</h3><span class="when">2026</span></div>
+        <div class="org">Karl Bushby · Goliath Expedition</div>
+        <ul>
+          <li>Provided live interpreting in Colombia for British explorer Karl Bushby during his round-the-world walk.</li>
+        </ul>
+      </section>
 
-      <div class="job">
-        <h3>English–Spanish Interpreter</h3>
-        <div class="org">Karl Bushby, Goliath Expedition</div>
-        <div class="when">2026</div>
-        <p>Provided live English–Spanish interpreting in Colombia for British explorer Karl Bushby during his round-the-world walk.</p>
-      </div>
-
-      <div class="job">
-        <h3>Writer</h3>
-        <div class="org">Angelooo — Independent Substack</div>
-        <div class="when">2025 – Present</div>
-        <p>Publish personal essays on culture, identity, and creative process, including “I’m in Love with Heartbreak” and “The Eyes of Fame.”</p>
-      </div>
+      <section class="job">
+        <div class="head"><h3>Writer</h3><span class="when">2025 – Present</span></div>
+        <div class="org">Angelooo · Independent Substack</div>
+        <ul>
+          <li>Publish personal essays on culture, identity, and creative process, including “I’m in Love with Heartbreak” and “The Eyes of Fame.”</li>
+        </ul>
+      </section>
     </main>
   </div>
 </body>
