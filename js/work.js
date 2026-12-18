@@ -69,15 +69,11 @@
   fwin.setAttribute('role', 'dialog');
   fwin.setAttribute('aria-labelledby', 'mw-folder-title');
   document.body.appendChild(fwin);
-  // On phones "See more projects" is its own striped bar right under the project bars.
+  // On phones "See more projects" is its own bar right under the project bars.
   const moreBar = Object.assign(document.createElement('button'), { type: 'button', className: 'mw-more-bar' });
   moreBar.setAttribute('aria-haspopup', 'dialog');
   moreBar.setAttribute('aria-controls', 'mw-folder');
   mw.insertBefore(moreBar, scan);
-  // Stripes in every project's color, for the "more" button and bar.
-  const STRIPE = 14;
-  mw.style.setProperty('--more-grad', `repeating-linear-gradient(90deg, ${projects.map((p, i) => `${p.color} ${i * STRIPE}px ${(i + 1) * STRIPE}px`).join(', ')})`);
-  mw.style.setProperty('--more-period', `${projects.length * STRIPE}px`);
   // Drag the window around by its title bar, like on the desktop.
   let drag = null;
   fwin.addEventListener('pointerdown', e => {
@@ -114,7 +110,7 @@
     box.hidden = !extra.length;
     const n = extra.length;
     moreBar.hidden = !extra.length;
-    moreBar.innerHTML = `<span class="mw-more-chip"><img src="assets/icons/folder95-open.png" alt="" width="32" height="27" />${T('See more projects')}<i>${n}</i></span>`;
+    moreBar.innerHTML = `<span class="mw-more-bar-text"><span class="mw-more-bar-title">${T('See more projects')}</span><span class="mw-more-bar-sub">${n} ${T(n === 1 ? 'more project' : 'more projects')}</span></span><img src="assets/icons/folder95-closed.png" alt="" width="64" height="54" />`;
     box.innerHTML = `<button class="mw-info-btn mw-more-btn" type="button" aria-haspopup="dialog" aria-expanded="${!fwin.hidden}" aria-controls="mw-folder"><span class="mw-more-chip"><img src="assets/icons/folder95-open.png" alt="" width="32" height="27" />${T('See more projects')}</span></button>`;
     fwin.innerHTML = `
         <div class="titlebar">
