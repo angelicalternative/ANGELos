@@ -57,7 +57,7 @@ function PlaylistWindow(win, player) {
   // Opening Spotify pauses the song here so the two never play over each other.
   sp.addEventListener('click', () => player.pause());
   const legalText = t => t ? I18N.t('© {artist} and their label. All rights reserved. Not owned by Angelo Gibbs.').replace('{artist}', t.artist || '') : '';
-  I18N.on(() => { legal.textContent = legalText(player.state().track); });
+  I18N.on(() => { Pixel.legal(legal, legalText(player.state().track)); });
   let lastIndex = -1, lastPlaying = null;
   player.on(st => {
     const t = st.track;
@@ -73,7 +73,7 @@ function PlaylistWindow(win, player) {
       lastIndex = st.index;
       $('.np-title').textContent = t ? t.title : 'No tracks yet';
       $('.np-artist').textContent = t ? t.artist || '' : 'Add songs in js/config.js';
-      legal.textContent = legalText(t);
+      Pixel.legal(legal, legalText(t));
       sp.hidden = !t;
       if (t) { sp.href = SpotifyEngine.url(t); sp.setAttribute('aria-label', `${I18N.t('Play on Spotify')}: ${t.title}, ${t.artist || ''}`); }
       if (t && t.cover) { cover.src = t.cover; cover.hidden = false; $('.np-cd').hidden = true; }

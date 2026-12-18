@@ -322,7 +322,7 @@ body.work-page { background: var(--maroon); }
 .pj-gallery { columns: 3 260px; column-gap: 18px; }
 .pj-gallery figure, .pj-gallery .placeholder { margin: 0 0 18px; break-inside: avoid; }
 .pj-gallery img { display: block; width: 100%; height: auto; box-shadow: 8px 8px 0 rgba(0, 0, 0, .3); }
-.pj-gallery figure { cursor: zoom-in; }
+.pj-gallery figure { cursor: url('../assets/icons/magnify-32.png') 10 10, zoom-in; }
 /* Website screenshots: wide tiles, two across on desktop, captions shown */
 .pj-gallery.pj-gallery-site { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 22px 18px; align-items: start; }
 .pj-gallery-site figure { margin: 0; }

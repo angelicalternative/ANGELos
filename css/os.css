@@ -566,6 +566,7 @@ img { image-rendering: pixelated; }
 .np-info small { font-size: 13px; color: var(--lcd-sub, var(--yellow-dk)); }
 .np-title { font-size: 30px; font-weight: 400; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; color: var(--lcd-sub, var(--yellow-dk)); }
+.np-meta { flex-wrap: wrap; row-gap: 0; }
 .np-time { color: var(--lcd-ink, var(--yellow-ink)); white-space: nowrap; }
 .np-dots {
   display: grid;
@@ -578,22 +579,33 @@ img { image-rendering: pixelated; }
   touch-action: none;
 }
 .np-dots i { aspect-ratio: 1; background: var(--lcd-off, #D6B000); }
-/* Copyright line + a little pixel "Play on Spotify" button under the progress dots. */
-.np-legal-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 7px; }
-.np-legal { margin: 0; min-width: 0; font-size: 11px; line-height: 1.25; color: var(--lcd-sub, var(--yellow-dk)); }
+/* "Play on Spotify" chip under the artist; copyright line as a footer across the whole box. */
+.np { flex-wrap: wrap; row-gap: 10px; }
 .sp-btn {
-  flex: none; display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 8px 4px 6px; background: #1ED760; color: #000; border: 2px solid #000;
-  box-shadow: 3px 3px 0 #000; font-size: 12px; line-height: 1; letter-spacing: .03em; text-decoration: none; white-space: nowrap;
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 7px;
+  margin: 7px 0 8px; padding: 4px 9px 4px 5px;
+  background: var(--lcd-ink, var(--yellow-ink)); color: var(--lcd-fill, #F7D417);
+  box-shadow: 0 -2px 0 0 var(--lcd-ink, var(--yellow-ink)) inset, 0 2px 0 0 var(--lcd-ink, var(--yellow-ink)) inset;
+  font-size: 12px; line-height: 1; letter-spacing: .04em; text-decoration: none; white-space: nowrap;
+  clip-path: polygon(0 2px, 2px 2px, 2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px));
 }
-.sp-btn:hover { background: #3BE477; }
-.sp-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
-.sp-btn:focus-visible { outline: 2px dashed #000; outline-offset: 2px; }
+.sp-btn:hover { background: #1ED760; color: #000; }
+.sp-btn:hover .sp-ico { background: #000; } .sp-btn:hover .sp-ico i { background: #1ED760; }
+.sp-btn:active { transform: translateY(1px); }
+.sp-btn:focus-visible { outline: 2px dashed var(--lcd-ink, var(--yellow-ink)); outline-offset: 2px; }
 .sp-btn[hidden] { display: none; }
-.sp-waves { display: grid; gap: 2px; justify-items: center; width: 12px; padding: 2px 0; background: #000; border-radius: 0; }
-.sp-waves { width: 14px; height: 14px; align-content: center; }
-.sp-waves i { display: block; height: 2px; background: #1ED760; }
-.sp-waves i:nth-child(1) { width: 10px; } .sp-waves i:nth-child(2) { width: 8px; } .sp-waves i:nth-child(3) { width: 6px; }
+/* 12x12 pixel Spotify mark: green square, three stepped black bars. */
+.sp-ico { display: grid; align-content: center; justify-items: center; gap: 2px; width: 14px; height: 14px; background: #1ED760; }
+.sp-ico i { display: block; height: 2px; background: #000; }
+.sp-ico i:nth-child(1) { width: 10px; } .sp-ico i:nth-child(2) { width: 8px; } .sp-ico i:nth-child(3) { width: 6px; }
+.px-copy { display: inline-block; width: 7px; height: 7px; margin-right: .3em; vertical-align: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%207%207%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20d%3D%27M2%200h3v1H2zM1%201h1v1H1zM5%201h1v1H5zM0%202h1v3H0zM6%202h1v3H6zM1%205h1v1H1zM5%205h1v1H5zM2%206h3v1H2zM3%202h2v1H3zM2%203h1v1H2zM3%204h2v1H3z%27/%3E%3C/svg%3E") no-repeat center / contain; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%207%207%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20d%3D%27M2%200h3v1H2zM1%201h1v1H1zM5%201h1v1H5zM0%202h1v3H0zM6%202h1v3H6zM1%205h1v1H1zM5%205h1v1H5zM2%206h3v1H2zM3%202h2v1H3zM2%203h1v1H2zM3%204h2v1H3z%27/%3E%3C/svg%3E") no-repeat center / contain; }
+.mini-legal .px-copy { width: 6px; height: 6px; }
+.np-legal {
+  flex: 1 0 100%; margin: 0; padding-top: 8px;
+  border-top: 2px dotted var(--lcd-sub, var(--yellow-dk));
+  font-size: 11px; line-height: 1.2; text-align: center; color: var(--lcd-sub, var(--yellow-dk));
+  text-wrap: balance;
+}
 .np-dots i.on { background: var(--lcd-on, var(--yellow-dk)); }
 
 .pl-controls { display: flex; align-items: center; gap: 12px; }
