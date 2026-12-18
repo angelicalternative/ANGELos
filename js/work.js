@@ -55,7 +55,7 @@
     el.innerHTML = `
       <button class="band-hit" type="button" aria-expanded="false" aria-controls="pj-${p.id}">
         <img class="band-thumb" src="${esc(p.thumb || p.cover)}" alt="" loading="lazy" />
-        <span class="band-title"><span class="band-name">${esc(p.title)}</span><span class="band-label">${esc(P(p, 'label'))}</span></span><span class="band-date">${esc(p.date)}</span>
+        <span class="band-title"><span class="band-name">${esc(p.title)}</span><span class="band-sub"><span class="band-label">${esc(P(p, 'label'))}</span><span class="band-go" aria-hidden="true">${esc(T('View project'))} <i>→</i></span></span></span><span class="band-date">${esc(p.date)}</span>
       </button>
       <div class="band-panel" id="pj-${p.id}" role="region" aria-label="${esc(p.title)}"></div>`;
     return el;
@@ -84,7 +84,8 @@
   const DEFAULT_COVER = projects.some(p => p.id === 'face-a') ? 'face-a' : projects[0].id;
   let shown = null;
   cover.innerHTML = `<button class="mw-cover-btn" type="button"><span class="mw-cover-stack">${projects.map(p =>
-    `<img src="${esc(p.thumb || p.cover)}" alt="" data-id="${esc(p.id)}" />`).join('')}</span></button>`;
+    `<img src="${esc(p.thumb || p.cover)}" alt="" data-id="${esc(p.id)}" />`).join('')}</span></button>
+    <p class="mw-cover-hint" aria-hidden="true">${esc(T('Click a project to open it'))}</p>`;
   const coverBtn = cover.querySelector('.mw-cover-btn');
   function showCover(id) {
     const p = projects.find(x => x.id === id);
@@ -92,6 +93,7 @@
     shown = id;
     cover.style.setProperty('--cc', p.color);
     cover.querySelectorAll('img').forEach(im => im.classList.toggle('is-on', im.dataset.id === id));
+    bands.forEach(b => b.classList.toggle('is-shown', b.dataset.id === id)); // its band says "View project →"
     coverBtn.setAttribute('aria-label', `${T('Open')} ${p.title}, ${P(p, 'label')}`);
   }
   showCover(DEFAULT_COVER);
@@ -384,7 +386,8 @@
   I18N.on(() => {
     drawInfo();
     dockPrefs(null);
-    bands.forEach((b, k) => { b.querySelector('.band-label').textContent = P(projects[k], 'label'); });
+    bands.forEach((b, k) => { b.querySelector('.band-label').textContent = P(projects[k], 'label'); b.querySelector('.band-go').firstChild.textContent = T('View project') + ' '; });
+    cover.querySelector('.mw-cover-hint').textContent = T('Click a project to open it');
     { const id = shown; shown = null; showCover(id); }
     lb.querySelector('.lb-close').textContent = T('CLOSE');
     bands.forEach(b => { const pnl = b.querySelector('.band-panel'); if (b !== active) { delete pnl.dataset.built; pnl.innerHTML = ''; } });
