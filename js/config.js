@@ -146,17 +146,17 @@ window.SITE = {
       summary: 'The inaugural edition of Angelo by Angelo Studio, the independent Spanish-language magazine I founded. Cover star Pedro Restrepo Botero, the face of the Libertad Guarceña party, sits down with Guadalupe Campuzano and me in a neon-lit back room as organisers prepare the CMJ youth council election, and we try to find the person behind the campaign.',
       favicon: 'assets/icons/folder.svg',
       label: 'Magazine, Issue 1', pages: 20, pdfSize: '2.7 MB', shootCredit: 'Libni Ospina', process: [],
-      did: 'I set the creative and art direction, designed the layout, typography and graphic overlays, edited the photos and the text, and planned and ran the social media rollout. Literary production shared with Guadalupe Campuzano. Photography by Libni Ospina.',
+      did: 'I set the creative and art direction, designed the layout and graphic overlays, chose the typefaces, edited the photos and the text, and planned and ran the social media rollout. Literary production shared with Guadalupe Campuzano. Photography by Libni Ospina.',
       cover: 'assets/work/pedro/cover.jpg', edition: 'assets/work/pedro/pedro-contra-pedro-full-edition.pdf',
       es: {
-        label: 'Revista, edición 1', did: 'Definí la dirección creativa y de arte, diseñé la diagramación, la tipografía y los overlays gráficos, edité las fotos y los textos, y planeé y ejecuté el lanzamiento en redes sociales. Producción literaria compartida con Guadalupe Campuzano. Fotografía de Libni Ospina.',
+        label: 'Revista, edición 1', did: 'Definí la dirección creativa y de arte, diseñé la diagramación y los overlays gráficos, elegí las tipografías, edité las fotos y los textos, y planeé y ejecuté el lanzamiento en redes sociales. Producción literaria compartida con Guadalupe Campuzano. Fotografía de Libni Ospina.',
         role: 'Fundador · Director creativo y de arte · Diagramador · Editor de fotografía', format: 'Revista impresa gratuita · 20 páginas',
         summary: 'La edición inaugural de Angelo by Angelo Studio, la revista independiente en español que fundé. El protagonista de portada, Pedro Restrepo Botero, la cara del partido Libertad Guarceña, se sienta con Guadalupe Campuzano y conmigo en un cuarto con luz de neón mientras los organizadores preparan la elección del CMJ, y tratamos de encontrar a la persona detrás de la campaña.',
-        credits: ['Dirección creativa y de arte', 'Diagramación editorial, tipografía y diseño de overlays gráficos, edición fotográfica y corrección de textos', 'Lanzamiento en redes sociales', 'Producción literaria', 'Modelo de portada', 'Producción editorial', 'Fotografía', 'Iluminación', 'Ilustración y maquillaje', 'Asistencia visual'],
+        credits: ['Dirección creativa y de arte', 'Diagramación editorial y diseño de overlays gráficos, selección tipográfica, edición fotográfica y corrección de textos', 'Lanzamiento en redes sociales', 'Producción literaria', 'Modelo de portada', 'Producción editorial', 'Fotografía', 'Iluminación', 'Ilustración y maquillaje', 'Asistencia visual'],
       },
       credits: [
         ['Creative & art direction', 'Angelo Gibbs'],
-        ['Editorial layout, typography & graphic overlay design, photo editing & copy editing', 'Angelo Gibbs'],
+        ['Editorial layout & graphic overlay design, type selection, photo editing & copy editing', 'Angelo Gibbs'],
         ['Social media rollout', 'Angelo Gibbs'],
         ['Literary production', 'Angelo Gibbs & Guadalupe Campuzano'],
         ['Cover star', 'Pedro Restrepo Botero'],
@@ -194,14 +194,14 @@ window.SITE = {
       tag: '2ND EDITION · ANGELO BY ANGELO STUDIO', role: 'Editor-in-chief · Creative & art director · Layout designer · Photo editor', format: 'Free print magazine · 24 pages',
       summary: 'The second edition of Angelo by Angelo Studio, and the debut of our “Damas de las Temporadas” series. Spring has always been at the heart of Antioquia, “the land of eternal spring,” and this issue follows it through cover star Guadalupe Campuzano Toro, alongside stories on the region’s new subcultures and the lie of looksmaxxing.',
       es: {
-        label: 'Revista, edición 2', did: 'Definí la dirección creativa y de arte, diseñé la diagramación, la tipografía y los overlays gráficos, edité las fotos y los textos, y planeé y ejecuté el lanzamiento en redes sociales. Contenido literario de Guadalupe Campuzano Toro. Fotografía de Libni Ospina.',
+        label: 'Revista, edición 2', did: 'Definí la dirección creativa y de arte, diseñé la diagramación y los overlays gráficos, elegí las tipografías, edité las fotos y los textos, y planeé y ejecuté el lanzamiento en redes sociales. Contenido literario de Guadalupe Campuzano Toro. Fotografía de Libni Ospina.',
         tag: 'SEGUNDA EDICIÓN · ANGELO BY ANGELO STUDIO', role: 'Editor en jefe · Director creativo y de arte · Diagramador · Editor de fotografía', format: 'Revista impresa gratuita · 24 páginas',
         summary: 'La segunda edición de Angelo by Angelo Studio y el debut de nuestra serie “Damas de las Temporadas”. La primavera siempre ha estado en el corazón de Antioquia, “la tierra de la eterna primavera”, y esta edición la sigue a través de la protagonista de portada, Guadalupe Campuzano Toro, junto a historias sobre las nuevas subculturas de la región y la mentira del looksmaxxing.',
-        credits: ['Editor en jefe, dirección creativa y de arte', 'Diagramación editorial, tipografía y diseño de overlays gráficos, edición fotográfica y corrección de textos', 'Lanzamiento en redes sociales', 'Portada', 'Producción editorial y contenido literario', 'Director audiovisual', 'Fotografía', 'Maquillaje y utilería', 'Ilustración', 'Director de audio', 'Composición'],
+        credits: ['Editor en jefe, dirección creativa y de arte', 'Diagramación editorial y diseño de overlays gráficos, selección tipográfica, edición fotográfica y corrección de textos', 'Lanzamiento en redes sociales', 'Portada', 'Producción editorial y contenido literario', 'Director audiovisual', 'Fotografía', 'Maquillaje y utilería', 'Ilustración', 'Director de audio', 'Composición'],
       },
       credits: [
         ['Editor-in-chief, creative & art direction', 'Angelo Gibbs'],
-        ['Editorial layout, typography & graphic overlay design, photo editing & copy editing', 'Angelo Gibbs'],
+        ['Editorial layout & graphic overlay design, type selection, photo editing & copy editing', 'Angelo Gibbs'],
         ['Social media rollout', 'Angelo Gibbs'],
         ['Cover', 'Guadalupe Campuzano Toro'],
         ['Editorial production & literary content', 'Guadalupe Campuzano Toro'],
@@ -214,7 +214,7 @@ window.SITE = {
       ],
       favicon: 'assets/icons/umbrella.svg',
       label: 'Magazine, Issue 2', pages: 24, pdfSize: '6.1 MB', shootCredit: 'Libni Ospina', process: [],
-      did: 'I set the creative and art direction, designed the layout, typography and graphic overlays, edited the photos and the text, and planned and ran the social media rollout. Literary content by Guadalupe Campuzano Toro. Photography by Libni Ospina.',                              // tab icon while this project is open
+      did: 'I set the creative and art direction, designed the layout and graphic overlays, chose the typefaces, edited the photos and the text, and planned and ran the social media rollout. Literary content by Guadalupe Campuzano Toro. Photography by Libni Ospina.',                              // tab icon while this project is open
       cover: 'assets/work/dama/cover.jpg',                               // shown on the page
       edition: 'assets/work/dama/dama-de-la-primavera-full-edition.pdf', // opens from “See full edition”
       pdf: '',
@@ -334,17 +334,17 @@ window.SITE = {
       summary: 'The third edition of Angelo by Angelo Studio asks what it means to be unbound. Cover star Eider Enamorado, a skater who never touches the brakes, spends an afternoon at the skatepark falling and getting back up until the trick finally lands on the sixteenth try, and explains why, for him, freedom means choosing your own rules.',
       favicon: 'assets/icons/tv.svg',
       label: 'Magazine, Issue 3', pages: 24, pdfSize: '3.5 MB', shootCredit: 'Libni Ospina', process: [],
-      did: 'I set the creative and art direction, designed the layout, typography and graphic overlays, edited the photos and the text, and planned and ran the social media rollout. Literary content directed by Guadalupe Campuzano Toro. Photography by Libni Ospina.',
+      did: 'I set the creative and art direction, designed the layout and graphic overlays, chose the typefaces, edited the photos and the text, and planned and ran the social media rollout. Literary content directed by Guadalupe Campuzano Toro. Photography by Libni Ospina.',
       cover: 'assets/work/unbound/cover.jpg?v=gratuita', edition: 'assets/work/unbound/unbound-full-edition.pdf',
       es: {
-        label: 'Revista, edición 3', did: 'Definí la dirección creativa y de arte, diseñé la diagramación, la tipografía y los overlays gráficos, edité las fotos y los textos, y planeé y ejecuté el lanzamiento en redes sociales. Contenido literario dirigido por Guadalupe Campuzano Toro. Fotografía de Libni Ospina.',
+        label: 'Revista, edición 3', did: 'Definí la dirección creativa y de arte, diseñé la diagramación y los overlays gráficos, elegí las tipografías, edité las fotos y los textos, y planeé y ejecuté el lanzamiento en redes sociales. Contenido literario dirigido por Guadalupe Campuzano Toro. Fotografía de Libni Ospina.',
         tag: 'TERCERA EDICIÓN · ANGELO BY ANGELO STUDIO', role: 'Editor en jefe · Director creativo y de arte · Diagramador · Editor de fotografía', format: 'Revista impresa gratuita · 24 páginas',
         summary: 'La tercera edición de Angelo by Angelo Studio se pregunta qué significa ser unbound. El protagonista de portada, Eider Enamorado, un skater que no conoce el freno, pasa una tarde en el skatepark cayéndose y levantándose hasta que el truco por fin sale en el intento dieciséis, y explica por qué, para él, la libertad es elegir tus propias reglas.',
-        credits: ['Editor en jefe, dirección creativa y de arte', 'Diagramación editorial, tipografía y diseño de overlays gráficos, edición fotográfica y corrección de textos', 'Lanzamiento en redes sociales', 'Directora de contenido literario', 'Producción editorial', 'Director audiovisual y utilería', 'Fotografía', 'Maquillaje', 'Director de audio y composición', 'Modelo de portada'],
+        credits: ['Editor en jefe, dirección creativa y de arte', 'Diagramación editorial y diseño de overlays gráficos, selección tipográfica, edición fotográfica y corrección de textos', 'Lanzamiento en redes sociales', 'Directora de contenido literario', 'Producción editorial', 'Director audiovisual y utilería', 'Fotografía', 'Maquillaje', 'Director de audio y composición', 'Modelo de portada'],
       },
       credits: [
         ['Editor-in-chief, creative & art direction', 'Angelo Gibbs'],
-        ['Editorial layout, typography & graphic overlay design, photo editing & copy editing', 'Angelo Gibbs'],
+        ['Editorial layout & graphic overlay design, type selection, photo editing & copy editing', 'Angelo Gibbs'],
         ['Social media rollout', 'Angelo Gibbs'],
         ['Literary content director', 'Guadalupe Campuzano Toro'],
         ['Editorial production', 'Samantha Zuluaga Cuartas'],
