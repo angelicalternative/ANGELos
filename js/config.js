@@ -247,6 +247,11 @@ window.SITE = {
         { src: 'assets/work/face-a/promo-07.jpg', caption: 'Juan: Debí Tirar Más Fotos, Bad Bunny' },
         { src: 'assets/work/face-a/promo-08.jpg', caption: 'Gaia: Closer to Closure, Lexi Jayde' },
         { src: 'assets/work/face-a/promo-09.jpg', caption: 'Libni: 111xpantia, Fuerza Regida' },
+      ],
+      // Screenshots of the FACE A invitation website (the password portal + code game).
+      site: [
+        { src: 'assets/work/face-a/site-01.jpg', caption: 'The invitation portal: guests typed a password to get in, and the secret code won the prize.',
+          es: { caption: 'El portal de invitación: los invitados entraban con una contraseña, y el código secreto ganaba el premio.' } },
       ], video: '', links: [] },
     { id: 'unbound', title: 'UNBOUND', date: 'OCT 2026', color: '#44d95f', ink: '#000000',
       tag: 'EDITION 03 · ANGELO BY ANGELO STUDIO', role: 'Editor-in-chief · Art director', format: 'Print magazine',
