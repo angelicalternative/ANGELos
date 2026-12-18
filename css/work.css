@@ -285,8 +285,9 @@ body.work-page { background: var(--maroon); }
 .pj-gallery img { display: block; width: 100%; height: auto; box-shadow: 8px 8px 0 rgba(0, 0, 0, .3); }
 .pj-gallery figure { cursor: zoom-in; }
 /* Website screenshots: wide tiles, two across on desktop, captions shown */
-.pj-gallery.pj-gallery-site { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; }
+.pj-gallery.pj-gallery-site { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 22px 18px; align-items: start; }
 .pj-gallery-site figure { margin: 0; }
+.pj-gallery-site figure img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 /* Locked (unreleased) project: blurred photos with a padlock, nothing opens. */
 .is-locked { position: relative; overflow: hidden; cursor: not-allowed; }
 .pj-gallery figure.is-locked { cursor: not-allowed; }

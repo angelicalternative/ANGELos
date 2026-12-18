@@ -178,7 +178,7 @@
             <div class="pj-gallery pj-gallery-ig${p.promoRatio === 'auto' ? ' is-natural' : ''}" style="--cols:${p.promoCols || Math.min(3, (p.promo || []).length || 3)}${p.promoRatio && p.promoRatio !== 'auto' ? `;--ar:${esc(p.promoRatio)}` : ''}">${promo}</div>
           </section>`}
           ${locked || !(p.site || []).length ? '' : `<section class="pj-section">
-            <h3 class="reveal" style="--d:.55s">${esc(T('INVITATION WEBSITE'))}</h3>
+            <h3 class="reveal" style="--d:.55s">${esc(T('THE WEBSITES'))}</h3>
             <div class="pj-gallery pj-gallery-site">${tiles(p.site, 'SCREEN', 1, 0.6)}</div>
           </section>`}
           ${(p.credits || []).length && !locked ? `<section class="pj-section reveal" style="--d:.6s"><h3>${T('CREDITS')}</h3><dl class="pj-credits">${p.credits.map(([r, nme], i) => `<div><dt>${esc((I18N.es && p.es && p.es.credits && p.es.credits[i]) || r)}</dt><dd>${esc(nme)}</dd></div>`).join('')}</dl></section>` : ''}
