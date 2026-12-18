@@ -6,7 +6,7 @@
   const mw = document.getElementById('mw');
   const scan = mw.querySelector('.mw-scan');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const compact = () => matchMedia('(max-width: 760px), (max-aspect-ratio: 4 / 5)').matches;
+  const compact = () => matchMedia('(max-width: 899px), (max-aspect-ratio: 4 / 5)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MOVE = reduce ? 0 : 820; // how long the bands take to rearrange (ms)
   const T = I18N.t, P = I18N.pick; // English / Spanish (js/i18n.js)
@@ -243,13 +243,13 @@
   // On the first screen they float in the corner; inside a project they move into its top row
   // (next to "All work") so they never cover the project's text.
   const prefsHome = () => document.querySelector('.site-prefs');
-  const PHONE = matchMedia('(max-width: 760px), (max-aspect-ratio: 4 / 5)');
+  const PHONE = matchMedia('(max-width: 899px), (max-aspect-ratio: 4 / 5)');
   PHONE.addEventListener('change', () => { if (!active) dockPrefs(null); });
   function dockPrefs(panel) {
     const prefs = prefsHome();
     if (!prefs) return;
     const slot = panel ? panel.querySelector('.pj-prefs-slot')
-      : (PHONE.matches ? mw.querySelector('.mw-info') : null); // on phones, sit under the resume buttons
+      : mw.querySelector(PHONE.matches ? '.mw-info' : '.mw-header'); // phones: under the resume buttons; desktop: in the header bar
     if (slot) { slot.appendChild(prefs); prefs.classList.add('is-docked'); }
     else if (prefs.parentElement !== document.body) { document.body.appendChild(prefs); prefs.classList.remove('is-docked'); }
   }
