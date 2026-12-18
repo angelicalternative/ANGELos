@@ -107,12 +107,30 @@ body.work-page { background: var(--maroon); }
 /* "See more projects": a button under the résumé ones; the list pops up above it. */
 .mw-more { position: relative; margin-top: calc(14 * var(--u)); }
 .mw-more[hidden] { display: none; }
-.mw-info .mw-more-btn { display: inline-flex; align-items: center; color: inherit; font-family: inherit; cursor: pointer; }
-.mw-more-list { position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 5; min-width: 100%; margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.mw-more-list[hidden] { display: none; }
-.mw-more-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; width: 100%; padding: calc(14 * var(--u)) calc(18 * var(--u)); border: 3px solid var(--ink); background: var(--c); color: var(--ink); font-family: var(--serif); font-size: calc(26 * var(--u)); text-align: left; cursor: pointer; box-shadow: 6px 6px 0 rgba(0, 0, 0, .45); white-space: nowrap; }
-.mw-more-list button:hover, .mw-more-list button:focus-visible { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0, 0, 0, .45); outline: none; }
-.mw-more-date { font-size: .7em; opacity: .75; }
+.mw-info .mw-more-btn { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-family: inherit; cursor: pointer; }
+.mw-more-btn img { width: 32px; height: auto; image-rendering: pixelated; margin: -4px 0; }
+/* the folder window: a little Windows 95 explorer that pops up over the page */
+.mw-folder.win { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 200; width: min(560px, calc(100vw - 24px)); color: var(--black); font-family: var(--ui); animation: mwPop .24s steps(4); }
+.mw-folder[hidden] { display: none; }
+@keyframes mwPop { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mw-folder.win { animation: none; } }
+.win.mw-folder { left: 50% !important; top: 50% !important; }
+.mw-folder .titlebar { cursor: default; background: var(--gray); }
+.mw-folder .titlebar h2 { display: flex; align-items: center; gap: 12px; color: var(--blue); font-family: var(--ui); }
+.mw-folder .titlebar h2 img { width: 32px; height: auto; image-rendering: pixelated; }
+.mw-folder-body { background: #fff; min-height: 220px; max-height: min(60vh, 520px); padding: 22px; }
+.mw-folder-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 10px; }
+.mw-folder-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 8px 4px; background: none; border: 0; color: var(--black); font-family: var(--ui); cursor: pointer; text-align: center; }
+.mw-folder-ico { position: relative; width: 96px; height: 81px; }
+.mw-folder-ico img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.mw-folder-ico .f-open { visibility: hidden; }
+.mw-folder-item:hover .f-open, .mw-folder-item:focus-visible .f-open { visibility: visible; }
+.mw-folder-item:hover .f-closed, .mw-folder-item:focus-visible .f-closed { visibility: hidden; }
+.mw-folder-name { padding: 2px 8px; border: 1px dotted transparent; font-size: 17px; line-height: 1.2; }
+.mw-folder-item:hover .mw-folder-name, .mw-folder-item:focus-visible .mw-folder-name { background: var(--blue); color: #fff; border-color: var(--black); }
+.mw-folder-item:focus-visible { outline: none; }
+.mw-folder-date { font-size: 13px; letter-spacing: .06em; color: #555; }
+.mw-folder-status { padding: 6px 14px; border-top: 4px solid var(--blue); font-size: 15px; color: var(--blue); }
 /* Extra projects have no band until a project is open; then they join the tabs. */
 .mw:not(.is-open) .band.is-more { visibility: hidden; pointer-events: none; }
 .mw.is-open .mw-info { opacity: 0; transform: translateX(40px); pointer-events: none; }
@@ -435,7 +453,6 @@ body.work-page { background: var(--maroon); }
   .mw-info .mw-info-btn { font-size: 18px; padding: 8px 14px; }
   .mw.is-open .mw-info { display: none; }
   .mw:not(.is-open) .band.is-more { display: none; }
-  .mw-more-list button { font-size: 20px; padding: 12px 14px; }
   .mw-header { position: relative; left: 0; height: 64px; order: -1; }
   .mw-header h1 { font-size: 34px; }
   .mw-home { font-size: 12px; right: 12px; }

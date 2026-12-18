@@ -65,6 +65,10 @@
 
   // ── Contact + resume on the maroon field ──
   const info = mw.querySelector('.mw-info');
+  const fwin = Object.assign(document.createElement('section'), { className: 'win mw-folder', id: 'mw-folder', hidden: true });
+  fwin.setAttribute('role', 'dialog');
+  fwin.setAttribute('aria-labelledby', 'mw-folder-title');
+  document.body.appendChild(fwin);
   function drawInfo() {
     info.querySelector('.mw-info-role').innerHTML = `${esc(I18N.es ? T('siteRole') : SITE.role)}<br>${esc(I18N.es ? T('studio') : SITE.studio)}`;
     const rows = [
@@ -74,26 +78,44 @@
       SITE.location && ['Based in', esc(SITE.location)],
     ].filter(Boolean);
     info.querySelector('.mw-info-list').innerHTML = rows.map(([t, v]) => `<div><dt>${T(t)}</dt><dd>${v}</dd></div>`).join('');
-    // "See more projects": the projects that don't get a band, in a small pop-up list.
+    // "See more projects": the projects that don't get a band live in a little folder window
+    // (kept on <body> so it sits above the bands).
     const extra = projects.filter(p => p.more), box = info.querySelector('.mw-more');
     box.hidden = !extra.length;
-    box.innerHTML = `
-      <button class="mw-info-btn mw-more-btn" type="button" aria-expanded="false" aria-controls="mw-more-list"><span>${T('See more projects')}</span>${arrow('up')}</button>
-      <ul class="mw-more-list" id="mw-more-list" hidden>${extra.map(p => `
-        <li><button type="button" data-goto="${esc(p.id)}" style="--c:${esc(p.color)};--ink:${esc(p.ink)}"><span class="mw-more-title">${esc(p.title)}</span><span class="mw-more-date">${esc(p.date)}</span></button></li>`).join('')}
-      </ul>`;
+    const n = extra.length;
+    box.innerHTML = `<button class="mw-info-btn mw-more-btn" type="button" aria-haspopup="dialog" aria-expanded="${!fwin.hidden}" aria-controls="mw-folder"><img src="assets/icons/folder95-open.png" alt="" width="32" height="27" /><span>${T('See more projects')}</span></button>`;
+    fwin.innerHTML = `
+        <div class="titlebar">
+          <button class="tb-close" type="button" aria-label="${T('Close')}"><img src="assets/icons/close.svg" alt="" /></button>
+          <h2 id="mw-folder-title"><img src="assets/icons/folder95-open.png" alt="" width="32" height="27" />${T('More Projects')}</h2>
+        </div>
+        <div class="win-body mw-folder-body">
+          <ul class="mw-folder-grid">${extra.map(p => `
+            <li><button type="button" class="mw-folder-item" data-goto="${esc(p.id)}">
+              <span class="mw-folder-ico"><img class="f-closed" src="assets/icons/folder95-closed.png" alt="" /><img class="f-open" src="assets/icons/folder95-open.png" alt="" /></span>
+              <span class="mw-folder-name">${esc(p.title)}</span>
+              <span class="mw-folder-date">${esc(p.date)}</span>
+            </button></li>`).join('')}
+          </ul>
+        </div>
+        <div class="mw-folder-status">${n} ${T(n === 1 ? 'object' : 'objects')}</div>`;
   }
   function setMore(open) {
-    const btn = info.querySelector('.mw-more-btn'), list = info.querySelector('.mw-more-list');
+    const btn = info.querySelector('.mw-more-btn'), win = fwin;
     if (!btn) return;
+    const was = !win.hidden;
     btn.setAttribute('aria-expanded', String(open));
-    list.hidden = !open;
+    win.hidden = !open;
+    if (open && !was) win.querySelector('.mw-folder-item, .tb-close').focus({ preventScroll: true });
+    else if (!open && was && win.contains(document.activeElement)) btn.focus({ preventScroll: true });
   }
-  info.addEventListener('click', e => {
-    if (e.target.closest('.mw-more-btn')) setMore(info.querySelector('.mw-more-list').hidden);
-    else if (e.target.closest('[data-goto]')) setMore(false);
+  info.addEventListener('click', e => { if (e.target.closest('.mw-more-btn')) setMore(fwin.hidden); });
+  fwin.addEventListener('click', e => {
+    if (e.target.closest('.tb-close')) return setMore(false);
+    const go = e.target.closest('[data-goto]');
+    if (go) { setMore(false); open(go.dataset.goto); }
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.mw-more')) setMore(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('.mw-more, .mw-folder')) setMore(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMore(false); });
   const handle = (SITE.instagramUrl.match(/instagram\.com\/([^/?#]+)/) || [])[1];
   drawInfo();
