@@ -292,7 +292,7 @@ window.SITE = {
       tag: 'EDITION 03 · ANGELO BY ANGELO STUDIO', role: 'Editor-in-chief · Creative & art director · Layout designer · Photo editor', format: 'Print magazine',
       summary: 'The third edition of Angelo by Angelo Studio asks what it means to be unbound. Cover star Eider Enamorado, a skater who never touches the brakes, spends an afternoon at the skatepark falling and getting back up until the trick finally lands on the sixteenth try, and explains why, for him, freedom means choosing your own rules.',
       favicon: 'assets/icons/tv.svg',
-      cover: 'assets/work/unbound/cover.jpg', edition: 'assets/work/unbound/unbound-full-edition.pdf',
+      cover: 'assets/work/unbound/cover.jpg?v=gratuita', edition: 'assets/work/unbound/unbound-full-edition.pdf',
       es: {
         tag: 'TERCERA EDICIÓN · ANGELO BY ANGELO STUDIO', role: 'Editor en jefe · Director creativo y de arte · Diagramador · Editor de fotografía', format: 'Revista impresa',
         summary: 'La tercera edición de Angelo by Angelo Studio se pregunta qué significa ser unbound. El protagonista de portada, Eider Enamorado, un skater que no conoce el freno, pasa una tarde en el skatepark cayéndose y levantándose hasta que el truco por fin sale en el intento dieciséis, y explica por qué, para él, la libertad es elegir tus propias reglas.',
