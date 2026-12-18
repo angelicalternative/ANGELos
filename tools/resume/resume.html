@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Source for assets/resume/resume.pdf. To update: edit this file, then run
+     node tools/resume/build.js   (prints it to assets/resume/resume.pdf with Chromium). -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 612pt; height: 792pt; overflow: hidden;
+    padding: 40pt 54pt 0;
+    background: #faf6f0; color: #1a1a1a;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 400;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  h1 { margin: 0; color: #1e6fa8; font-weight: 700; font-size: 40pt; line-height: 1.05; letter-spacing: -.2pt; }
+  .tagline { margin: 6pt 0 0; color: #5c5c5c; font-weight: 300; font-size: 10.5pt; }
+  .cols { display: grid; grid-template-columns: 170.5pt 1fr; margin-top: 18pt; }
+  .side { font-size: 8.4pt; line-height: 11.4pt; }
+  .side h2 { margin: 14pt 0 5pt; color: #1e6fa8; font-weight: 500; font-size: 12pt; line-height: 1.2; }
+  .side p { margin: 0; }
+  .side .group { margin-bottom: 3.5pt; }
+  .side .b { font-weight: 500; }
+  .muted { color: #6e6d6b; }
+  .side .contact { line-height: 13pt; }
+  .main { font-size: 9.4pt; line-height: 13.4pt; font-weight: 300; }
+  .main h2 { margin: 0 0 9pt; color: #1e6fa8; font-weight: 500; font-size: 16pt; line-height: 1.2; }
+  .main p { margin: 0 0 7pt; }
+  .main h3 { margin: 0; font-weight: 500; font-size: 10.5pt; line-height: 13.5pt; }
+  .main .org { font-weight: 400; line-height: 12.5pt; }
+  .main .when { color: #6e6d6b; font-size: 8.4pt; line-height: 12.5pt; margin-bottom: 4pt; }
+  .job { margin-top: 10pt; }
+</style>
+</head>
+<body>
+  <h1>ANGELO GIBBS</h1>
+  <p class="tagline">Founder, Art Director &amp; Graphic Designer, Angelo Studio</p>
+  <div class="cols">
+    <aside class="side">
+      <p class="contact">angelicalternative@gmail.com<br>instagram.com/angelic_alternative<br>angelicalternative.substack.com<br>Miami Beach, FL</p>
+
+      <h2>Education</h2>
+      <div class="group">
+        <p class="b">Associate in Arts</p>
+        <p>Miami Dade College</p>
+        <p class="muted">Expected 2027</p>
+        <p class="muted" style="margin-top:3pt">Cumulative GPA: 3.67<br>SAT: 1260 (670 R&amp;W / 590 Math)</p>
+      </div>
+      <div class="group" style="margin-top:3pt">
+        <p class="b">Homeschool</p>
+        <p class="muted">Unweighted GPA: 3.92</p>
+      </div>
+
+      <h2>Skills</h2>
+      <p>Editorial direction<br>Art direction<br>Editorial layout design<br>Photo editing &amp; retouching<br>Social media strategy<br>UI design (Figma)<br>Brand strategy<br>Photography<br>Event production<br>Team leadership<br>English &amp; Spanish, fluent</p>
+
+      <h2>Leadership</h2>
+      <p class="b">Florida American Legion Boys<br>State</p>
+      <p>Elected, House of<br>Representatives</p>
+      <p class="muted">City Attorney, Trooperville</p>
+
+      <h2>Beyond the Studio</h2>
+      <p>40+ countries traveled<br>Former professional model<br>Surfer, self-taught pianist<br>Self-taught music producer<br>(Hyperpop, experimental<br>electronica)<br>NAUI-certified scuba diver<br>Jiu-Jitsu competitor</p>
+    </aside>
+
+    <main class="main">
+      <h2>Experience</h2>
+      <p>I run Angelo Studio, a Spanish-language creative agency I founded to produce editorial photography, an independent magazine, audiovisual work, and live events. Alongside the studio, I write personal essays and cultural criticism.</p>
+
+      <div class="job">
+        <h3>Founder, Art Director &amp; Graphic Designer</h3>
+        <div class="org">Angelo Studio</div>
+        <div class="when">2025 – Present</div>
+        <p>Founded and direct a creative agency spanning an editorial magazine, editorial photography, audiovisual content, and live events. Write, edit, and art-direct Angelo by Angelo Studio, with three editions published to date, “Pedro contra Pedro,” “Dama de la Primavera,” and “UNBOUND,” and wrote the magazine’s first cover story. Lead a rotating creative team across photography, audiovisual direction, composition, audio, and styling.</p>
+        <p>On every edition, lead art direction, photo editing and retouching, and editorial layout design, and plan and run the social media rollout, from content calendar to posting.</p>
+        <p>Conceived and produced FACE A (Noche de Vinilo), a vinyl-culture live event, overseeing production, sponsorships, and on-site direction. Advanced to the final round of Prodepaz/EPM’s Estímulos Juveniles Sentipensar la Paz program, Comunica la Paz category.</p>
+        <p>Designed the studio’s first merchandise, a canvas tote bag, and planned its campaign photoshoots and pre-sale launch.</p>
+      </div>
+
+      <div class="job">
+        <h3>Web &amp; UI Designer</h3>
+        <div class="org">angelogibbs.com — Personal portfolio</div>
+        <div class="when">2026</div>
+        <p>Designed the user interface for my portfolio website in Figma, a pixel-art desktop inspired by Windows 95, and oversaw its development.</p>
+      </div>
+
+      <div class="job">
+        <h3>English–Spanish Interpreter</h3>
+        <div class="org">Karl Bushby, Goliath Expedition</div>
+        <div class="when">2026</div>
+        <p>Provided live English–Spanish interpreting in Colombia for British explorer Karl Bushby during his round-the-world walk.</p>
+      </div>
+
+      <div class="job">
+        <h3>Writer</h3>
+        <div class="org">Angelooo — Independent Substack</div>
+        <div class="when">2025 – Present</div>
+        <p>Publish personal essays on culture, identity, and creative process, including “I’m in Love with Heartbreak” and “The Eyes of Fame.”</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
