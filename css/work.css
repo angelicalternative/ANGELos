@@ -107,13 +107,24 @@ body.work-page { background: var(--maroon); }
 /* "See more projects": a button under the résumé ones; the list pops up above it. */
 .mw-more { position: relative; margin-top: calc(14 * var(--u)); }
 .mw-more[hidden] { display: none; }
-.mw-info .mw-more-btn { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-family: inherit; cursor: pointer; }
-.mw-more-btn img { width: 32px; height: auto; image-rendering: pixelated; margin: -4px 0; }
+.mw-info .mw-more-btn { display: inline-flex; padding: 6px; border-color: #F2EEE3; background: var(--more-grad); background-size: var(--more-period) 100%; color: #14140f; font-family: inherit; cursor: pointer; box-shadow: 6px 6px 0 #000; animation: moreSlide 2.4s steps(8) infinite; }
+.mw-info .mw-more-btn:hover, .mw-info .mw-more-btn:focus-visible { background: var(--more-grad); background-size: var(--more-period) 100%; color: #14140f; transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #000; }
+@keyframes moreSlide { to { background-position: var(--more-period) 0; } }
+.mw-more-chip { display: inline-flex; align-items: center; gap: 10px; padding: calc(8 * var(--u)) calc(14 * var(--u)); background: #F2EEE3; border: 2px solid #14140f; color: #14140f; }
+.mw-more-btn:hover .mw-more-chip, .mw-more-btn:focus-visible .mw-more-chip, .mw-more-bar:hover .mw-more-chip, .mw-more-bar:focus-visible .mw-more-chip { background: var(--blue); color: #fff; }
+.mw-more-chip img { width: 32px; height: auto; image-rendering: pixelated; margin: -4px 0; }
+.mw-more-chip i { font-style: normal; font-family: var(--ui); font-size: .75em; padding: 1px 7px; background: #14140f; color: #F2EEE3; }
+.mw-more-bar { display: none; }
+/* sand that pours out of a folder / falls out of the frame */
+.sand-layer { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; image-rendering: pixelated; transition: opacity .4s; }
+.sand-layer.is-fading { opacity: 0; pointer-events: none; }
+.mw-folder-item.is-pouring .f-open { visibility: visible; }
+.mw-folder-item.is-pouring .f-closed { visibility: hidden; }
 /* the folder window: a little Windows 95 explorer that pops up over the page */
 .mw-folder.win { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 200; width: min(560px, calc(100vw - 24px)); color: var(--black); font-family: var(--ui); animation: mwPop .24s steps(4); }
 .mw-folder[hidden] { display: none; }
 @keyframes mwPop { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mw-folder.win { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mw-folder.win, .mw-info .mw-more-btn, .mw-more-bar { animation: none; } }
 .win.mw-folder { left: 50% !important; top: 50% !important; }
 .win.mw-folder.is-moved { transform: none; animation: none; }
 .mw-folder .titlebar { background: var(--gray); }
@@ -440,7 +451,7 @@ body.work-page { background: var(--maroon); }
 @media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
   body.work-page { overflow: auto; }
   .mw { position: static; min-width: 0; min-height: 100vh; overflow: visible; container-type: normal; display: flex; flex-direction: column; }
-  .mw-cover { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; order: -1; overflow: hidden; }
+  .mw-cover { position: static; width: 100%; height: auto; aspect-ratio: 1; order: 60; overflow: hidden; }
   .mw-cover img { transform: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .band::before, .band.is-outer::before { inset: 0; }
   /* phones: a compact contact card right under the header, so it's seen without scrolling */
@@ -454,16 +465,18 @@ body.work-page { background: var(--maroon); }
   .mw-info-list dt { flex: none; font-size: 12px; }
   .mw-info-list dd { margin: 0; font-size: 16px; text-align: right; }
   .mw-info-resume { grid-area: resume; gap: 8px; }
-  .mw-more { grid-area: more; margin-top: 8px; }
+  .mw-info .mw-more { display: none; }
+  .mw-more-bar { order: 50; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 84px; padding: 16px; border: 0; border-top: 4px solid #14140f; border-bottom: 4px solid #14140f; background: var(--more-grad); background-size: var(--more-period) 100%; font-family: var(--serif); cursor: pointer; animation: moreSlide 2.4s steps(8) infinite; }
+  .mw-more-bar[hidden], .mw.is-open .mw-more-bar { display: none; }
+  .mw-more-bar .mw-more-chip { font-size: 20px; padding: 8px 14px; box-shadow: 5px 5px 0 #14140f; }
   .mw-info .mw-info-btn { font-size: 16px; padding: 6px 12px; }
-  .mw-more-btn img { width: 26px; }
   .mw.is-open .mw-info { display: none; }
   .mw:not(.is-open) .band.is-more { display: none; }
   .mw-header { position: relative; left: 0; height: 64px; order: -3; }
   .mw-header h1 { font-size: 34px; }
   .mw-home { font-size: 12px; right: 12px; }
-  .band { position: relative; left: 0; top: 0; width: 100%; height: auto; min-height: 104px; transform: none; transition: filter .2s; }
-  .band-hit { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; min-height: 104px; padding: 18px; }
+  .band { position: relative; left: 0; top: 0; width: 100%; height: auto; min-height: 84px; transform: none; transition: filter .2s; }
+  .band-hit { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; min-height: 84px; padding: 14px 18px; }
   .band-title, .band-date { position: static; transform: none; writing-mode: horizontal-tb; font-size: 28px; }
   .band-title { white-space: normal; line-height: 1.05; }
   .band-date { font-size: 16px; opacity: .85; }

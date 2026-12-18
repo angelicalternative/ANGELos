@@ -69,6 +69,15 @@
   fwin.setAttribute('role', 'dialog');
   fwin.setAttribute('aria-labelledby', 'mw-folder-title');
   document.body.appendChild(fwin);
+  // On phones "See more projects" is its own striped bar right under the project bars.
+  const moreBar = Object.assign(document.createElement('button'), { type: 'button', className: 'mw-more-bar' });
+  moreBar.setAttribute('aria-haspopup', 'dialog');
+  moreBar.setAttribute('aria-controls', 'mw-folder');
+  mw.insertBefore(moreBar, scan);
+  // Stripes in every project's color, for the "more" button and bar.
+  const STRIPE = 14;
+  mw.style.setProperty('--more-grad', `repeating-linear-gradient(90deg, ${projects.map((p, i) => `${p.color} ${i * STRIPE}px ${(i + 1) * STRIPE}px`).join(', ')})`);
+  mw.style.setProperty('--more-period', `${projects.length * STRIPE}px`);
   // Drag the window around by its title bar, like on the desktop.
   let drag = null;
   fwin.addEventListener('pointerdown', e => {
@@ -104,7 +113,9 @@
     const extra = projects.filter(p => p.more), box = info.querySelector('.mw-more');
     box.hidden = !extra.length;
     const n = extra.length;
-    box.innerHTML = `<button class="mw-info-btn mw-more-btn" type="button" aria-haspopup="dialog" aria-expanded="${!fwin.hidden}" aria-controls="mw-folder"><img src="assets/icons/folder95-open.png" alt="" width="32" height="27" /><span>${T('See more projects')}</span></button>`;
+    moreBar.hidden = !extra.length;
+    moreBar.innerHTML = `<span class="mw-more-chip"><img src="assets/icons/folder95-open.png" alt="" width="32" height="27" />${T('See more projects')}<i>${n}</i></span>`;
+    box.innerHTML = `<button class="mw-info-btn mw-more-btn" type="button" aria-haspopup="dialog" aria-expanded="${!fwin.hidden}" aria-controls="mw-folder"><span class="mw-more-chip"><img src="assets/icons/folder95-open.png" alt="" width="32" height="27" />${T('See more projects')}</span></button>`;
     fwin.innerHTML = `
         <div class="titlebar">
           <button class="tb-close" type="button" aria-label="${T('Close')}"><img src="assets/icons/close.svg" alt="" /></button>
@@ -121,23 +132,39 @@
         </div>
         <div class="mw-folder-status">${n} ${T(n === 1 ? 'object' : 'objects')}</div>`;
   }
+  let pouring = false;
+  const moreOpener = () => (moreBar.offsetParent ? moreBar : info.querySelector('.mw-more-btn'));
   function setMore(open) {
-    const btn = info.querySelector('.mw-more-btn'), win = fwin;
-    if (!btn) return;
+    const btn = moreOpener(), win = fwin;
+    if (!btn || pouring) return;
     const was = !win.hidden;
-    btn.setAttribute('aria-expanded', String(open));
+    [moreBar, info.querySelector('.mw-more-btn')].forEach(b => b && b.setAttribute('aria-expanded', String(open)));
     if (open && !was) { win.classList.remove('is-moved'); win.style.removeProperty('left'); win.style.removeProperty('top'); }
     win.hidden = !open;
     if (open && !was) win.querySelector('.mw-folder-item, .tb-close').focus({ preventScroll: true });
     else if (!open && was && win.contains(document.activeElement)) btn.focus({ preventScroll: true });
   }
   info.addEventListener('click', e => { if (e.target.closest('.mw-more-btn')) setMore(fwin.hidden); });
+  moreBar.addEventListener('click', () => setMore(fwin.hidden));
   fwin.addEventListener('click', e => {
+    if (pouring) return;
     if (e.target.closest('.tb-close')) return setMore(false);
     const go = e.target.closest('[data-goto]');
-    if (go) { setMore(false); open(go.dataset.goto); }
+    if (!go) return;
+    const id = go.dataset.goto, p = projects.find(x => x.id === id);
+    if (reduce || !window.Sand || !p) { setMore(false); return open(id); }
+    // The project's color pours out of the folder like sand, fills the screen, and the project is underneath.
+    pouring = true;
+    go.classList.add('is-pouring');
+    const sand = Sand.pour(go.querySelector('.mw-folder-ico'), p.color, () => {
+      pouring = false;
+      setMore(false);
+      go.classList.remove('is-pouring');
+      open(id);
+      setTimeout(() => sand.fadeOut(), MOVE + 250);
+    });
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.mw-more, .mw-folder')) setMore(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('.mw-more, .mw-more-bar, .mw-folder')) setMore(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMore(false); });
   const handle = (SITE.instagramUrl.match(/instagram\.com\/([^/?#]+)/) || [])[1];
   drawInfo();
@@ -310,13 +337,15 @@
     if (!active) return;
     clearTimeout(dropTimer);
     const band = active;
+    // A project that came out of the folder falls back out of the frame as sand.
+    if (band.classList.contains('is-more') && !reduce && window.Sand) Sand.drop(projects[bands.indexOf(band)].color);
     band.classList.remove('is-dropped');
     band.querySelectorAll('video').forEach(v => v.pause());
     setTimeout(() => {
       mw.classList.remove('is-open');
       band.classList.remove('is-active');
       band.querySelector('.band-hit').setAttribute('aria-expanded', 'false');
-      (band.classList.contains('is-more') ? info.querySelector('.mw-more-btn') : band.querySelector('.band-hit')).focus({ preventScroll: true });
+      (band.classList.contains('is-more') ? moreOpener() : band.querySelector('.band-hit')).focus({ preventScroll: true });
     }, reduce ? 0 : 280);
     active = null;
     document.title = `${T('My Work')} — Angelo Gibbs`;
