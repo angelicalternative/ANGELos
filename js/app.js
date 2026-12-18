@@ -127,7 +127,7 @@
     if (pdf || !window.pdfjsLib) { if (!window.pdfjsLib) fallbackPdf(); return; }
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     try {
-      pdf = await pdfjsLib.getDocument('assets/resume/resume.pdf?v=20261218d').promise;
+      pdf = await pdfjsLib.getDocument('assets/resume/resume.pdf?v=20261218e').promise;
       $('#pdf-pages').textContent = pdf.numPages;
       renderPdf();
     } catch (e) { fallbackPdf(); }
@@ -153,7 +153,7 @@
     rendering = false;
   }
   function fallbackPdf() {
-    pagesWrap.innerHTML = '<iframe class="pdf-fallback" src="assets/resume/resume.pdf?v=20261218d" title="Resume"></iframe>';
+    pagesWrap.innerHTML = '<iframe class="pdf-fallback" src="assets/resume/resume.pdf?v=20261218e" title="Resume"></iframe>';
   }
   $$('[data-zoom]').forEach(b => b.addEventListener('click', () => {
     zi = Math.max(0, Math.min(ZOOMS.length - 1, zi + (b.dataset.zoom === '+' ? 1 : -1)));
