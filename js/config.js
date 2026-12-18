@@ -332,6 +332,14 @@ window.SITE = {
         { src: 'assets/work/tote/tote-02.jpg' },
         { src: 'assets/work/tote/tote-03.jpg' },
         { src: 'assets/work/tote/tote-04.jpg' },
-      ], promo: [], video: '', links: [] },
+        { src: 'assets/work/tote/tote-05.jpg' },
+        { src: 'assets/work/tote/tote-06.jpg' },
+        { src: 'assets/work/tote/tote-07.jpg' },
+      ], promoRatio: '4 / 5', promoCols: 2, promo: [
+        { src: 'assets/work/tote/cover.jpg', caption: 'Launch post', es: { caption: 'Post de lanzamiento' } },
+        { src: 'assets/work/tote/tote-preventa.jpg', caption: 'Pre-sale announcement · 28.11', es: { caption: 'Anuncio de preventa · 28.11' } },
+      ], video: '', links: [
+        { label: 'angelostudio.art', url: 'https://angelostudio.art/' },
+      ] },
   ],
 };
