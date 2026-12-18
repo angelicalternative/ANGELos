@@ -121,7 +121,9 @@
       .filter(([, v]) => v);
     // Photo tiles for a gallery; empty lists show labelled placeholders.
     const tiles = (list, label, count, base) => (list || []).length
-      ? list.map((im, i) => ({ ...im, caption: P(im, 'caption') })).map((im, i) => locked && !im.unlocked
+      ? list.map((im, i) => ({ ...im, caption: P(im, 'caption'), note: P(im, 'note') })).map((im, i) => im.note
+        ? `<div class="pj-note reveal" style="--d:${base + i * 0.1}s"><p>${esc(im.note)}</p></div>`
+        : locked && !im.unlocked
         ? `<figure class="reveal is-locked" style="--d:${base + i * 0.1}s"><img src="${esc(im.src)}" alt="" loading="lazy" /><span class="lock-badge">${LOCK}</span></figure>`
         : `<figure class="reveal" style="--d:${base + i * 0.1}s" tabindex="0" role="button" aria-label="View ${label.toLowerCase()} ${i + 1} larger"><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy"${im.focus ? ` style="object-position:${esc(im.focus)}"` : ''} />${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('')
       : Array.from({ length: count }, (_, i) => `<div class="placeholder reveal" style="--d:${base + i * 0.1}s">${T(label)} 0${i + 1}<small>assets/work/${esc(p.id)}/</small></div>`).join('');

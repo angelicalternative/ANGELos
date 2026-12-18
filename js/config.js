@@ -230,6 +230,9 @@ window.SITE = {
         { src: 'assets/work/face-a/face-a-01.jpg' },
         { src: 'assets/work/face-a/face-a-02.jpg' },
         { src: 'assets/work/face-a/face-a-03.jpg' },
+        // A text box that sits in the photo collage, in the pixel font.
+        { note: "When creating the concept for FACE A, I kept thinking about what made me feel so distant from the concept of the modern party. So my mission when making Angelo Studio's first main event was to create something that mixed my adoration for shine, sparkle and party attire with my profound love for vinyl records and Angelo Studio's everlasting dedication to physical media. I wanted to create a space where guests could feel celebrated for going all out while bringing a piece of physical media that contributed to the general feel of the night.",
+          es: { note: 'Al crear el concepto de FACE A, no dejaba de pensar en qué me hacía sentir tan lejos de la idea de la fiesta moderna. Así que mi misión con el primer gran evento de Angelo Studio fue crear algo que mezclara mi adoración por el brillo, la lentejuela y la ropa de fiesta con mi profundo amor por los discos de vinilo y la dedicación eterna de Angelo Studio a los formatos físicos. Quería crear un espacio donde los invitados se sintieran celebrados por darlo todo, mientras traían una pieza física que aportaba al ambiente de la noche.' } },
         { src: 'assets/work/face-a/face-a-05.jpg' },
         { src: 'assets/work/face-a/face-a-07.jpg' },
         { src: 'assets/work/face-a/face-a-08.jpg' },
@@ -237,6 +240,8 @@ window.SITE = {
         { src: 'assets/work/face-a/face-a-10.jpg' },
         { src: 'assets/work/face-a/face-a-11.jpg' },
         { src: 'assets/work/face-a/face-a-12.jpg' },
+        { src: 'assets/work/face-a/face-a-13.jpg' },
+        { src: 'assets/work/face-a/face-a-14.jpg' },
       ], promoRatio: '1 / 1', promo: [
         { src: 'assets/work/face-a/promo-01.jpg', caption: 'Los discos favoritos del equipo Angelo Studio' },
         { src: 'assets/work/face-a/promo-03.jpg', caption: 'Angelo: Titanic Rising, Weyes Blood' },

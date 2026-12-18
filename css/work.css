@@ -322,6 +322,9 @@ body.work-page { background: var(--maroon); }
 .pj-gallery figure:hover img, .pj-gallery figure:focus-visible img { transform: translate(-3px, -4px); box-shadow: 12px 12px 0 rgba(0, 0, 0, .3); }
 .pj-gallery figure:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .pj-gallery figcaption { margin-top: 8px; font-size: 16px; }
+/* A text box inside a photo collage, in the pixel font */
+.pj-note { margin: 0 0 18px; break-inside: avoid; padding: 22px 22px 24px; background: var(--ink, #000); color: var(--c, #fff); box-shadow: 8px 8px 0 rgba(0, 0, 0, .3); }
+.pj-note p { margin: 0; font-family: var(--ui); font-size: 15px; line-height: 1.55; letter-spacing: .02em; }
 .pj-gallery .placeholder { aspect-ratio: 4 / 5; }
 .pj-video video { display: block; width: 100%; max-height: 70vh; background: #000; border: 4px solid var(--ink); }
 .pj-links { display: flex; flex-wrap: wrap; gap: 12px; }
