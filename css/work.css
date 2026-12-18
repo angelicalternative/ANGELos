@@ -24,7 +24,8 @@ body.work-page { background: var(--maroon); }
 /* Type scales with the page, like the Figma frame (1512×982). */
 .mw { --u: min(1cqw * 100 / 1512, 1cqh * 100 / 982); }
 
-/* The big frame on the first screen: the hovered (or default) project's cover on its own colour. */
+/* The big frame on the first screen: the hovered (or default) project's cover on black,
+   one piece with the black header bar, so it never melts into the band below it. */
 .mw-cover {
   position: absolute;
   left: 0;
@@ -33,8 +34,8 @@ body.work-page { background: var(--maroon); }
   height: calc(511 / 982 * 100%);
   overflow: hidden;
   z-index: 40;
-  background: var(--cc, #0c07a7);
-  transition: transform .7s var(--ease), opacity .5s, background-color .35s;
+  background: #000;
+  transition: transform .7s var(--ease), opacity .5s;
 }
 .mw-cover-btn { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .mw-cover-btn:focus-visible { outline: 4px solid #fff; outline-offset: -10px; }
@@ -42,18 +43,18 @@ body.work-page { background: var(--maroon); }
 .mw-cover-stack img {
   position: absolute;
   left: 50%;
-  top: calc(50% + 84 / 511 * 50%);
-  height: calc((511 - 84 - 56) / 511 * 100%);
+  top: 50%;
+  height: calc((511 - 2 * 52) / 511 * 100%);
   max-width: 86%;
   width: auto;
   object-fit: contain;
-  box-shadow: 12px 12px 0 rgba(0, 0, 0, .35);
+  box-shadow: 12px 12px 0 var(--cc, #444);
+  transition: opacity .3s steps(3), transform .45s var(--soft), box-shadow .35s;
   opacity: 0;
   transform: translate(calc(-50% + var(--cx, 0px)), calc(-50% + var(--cy, 0px))) scale(.97);
-  transition: opacity .3s steps(3), transform .45s var(--soft);
 }
 .mw-cover-stack img.is-on { opacity: 1; transform: translate(calc(-50% + var(--cx, 0px)), calc(-50% + var(--cy, 0px))); }
-.mw-cover-btn:hover img.is-on { transform: translate(calc(-50% + var(--cx, 0px) - 4px), calc(-50% + var(--cy, 0px) - 6px)) rotate(-1deg); box-shadow: 18px 20px 0 rgba(0, 0, 0, .35); }
+.mw-cover-btn:hover img.is-on { transform: translate(calc(-50% + var(--cx, 0px) - 4px), calc(-50% + var(--cy, 0px) - 6px)) rotate(-1deg); box-shadow: 18px 20px 0 var(--cc, #444); }
 .mw-header {
   position: absolute;
   left: calc(506 / 1512 * 100%);
