@@ -20,7 +20,7 @@ window.SITE = {
   // each song's album cover. `bg` tints the box behind it.
   // SPOTIFY MODE (on while applications are being reviewed): the song files are not hosted on the
   // site; pressing play opens the song on Spotify. To go back to playing the songs on the site,
-  // set this to false and restore assets/music from git history (see the commit that removed them).
+  // set this to false and run: git checkout 17d3bd0^ -- assets/music  (Oral stays out.)
   spotifyOnly: true,
   tracks: [
     // Curated to flow: bright and quick → peak energy → slow down → the long goodbye.
