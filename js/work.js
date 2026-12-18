@@ -116,7 +116,7 @@
 
   // ── Project content ──
   function build(p, k) {
-    const isEvent = p.kind === 'event', locked = !!p.locked;
+    const isEvent = p.kind === 'event', isMerch = p.kind === 'merch', locked = !!p.locked;
     const facts = [['ROLE', P(p, 'role')], ['DATE', p.date], ['FORMAT', P(p, 'format')]]
       .filter(([, v]) => v);
     // Photo tiles for a gallery; empty lists show labelled placeholders.
@@ -146,7 +146,7 @@
             <dl class="pj-facts reveal" style="--d:.35s">${facts.map(([t, v]) => `<div><dt>${esc(T(t))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
           </div>
           <section class="pj-section reveal" style="--d:.45s">
-            <h3>${esc(T(isEvent ? 'POSTER & RECAP' : 'THE ISSUE'))}</h3>
+            <h3>${esc(T(isEvent ? 'POSTER & RECAP' : isMerch ? 'THE CAMPAIGN' : 'THE ISSUE'))}</h3>
             ${p.cover && locked ? `
             <div class="pj-cover">
               <div class="pj-cover-art is-locked"><img src="${esc(p.cover)}" alt="" loading="lazy" /><span class="lock-badge">${LOCK}</span></div>
@@ -156,12 +156,12 @@
               </div>
             </div>` : p.cover ? `
             <div class="pj-cover">
-              <a class="pj-cover-art" href="${esc(p.edition || p.pdf || p.cover)}" target="_blank" rel="noopener" aria-label="${p.edition || p.pdf ? 'See the full edition of' : 'View the poster for'} ${esc(p.title)}">
-                <img src="${esc(p.cover)}" alt="${isEvent ? 'Poster' : 'Cover'} of ${esc(p.title)}" loading="lazy" />
+              <a class="pj-cover-art" href="${esc(p.edition || p.pdf || p.cover)}" target="_blank" rel="noopener" aria-label="${p.edition || p.pdf ? 'See the full edition of' : isMerch ? 'View the campaign image for' : 'View the poster for'} ${esc(p.title)}">
+                <img src="${esc(p.cover)}" alt="${isEvent ? 'Poster' : isMerch ? 'Campaign image' : 'Cover'} of ${esc(p.title)}" loading="lazy" />
               </a>
               <div class="pj-cover-side">
                 <p>${esc(P(p, 'format'))}</p>
-                ${p.edition || p.pdf ? `<a class="pj-btn pj-btn-big" href="${esc(p.edition || p.pdf)}" target="_blank" rel="noopener">${T('SEE FULL EDITION')}${arrow('ne')}</a>` : isEvent ? '' : `<p class="pj-soon">${T('FULL EDITION COMING SOON')}</p>`}
+                ${p.edition || p.pdf ? `<a class="pj-btn pj-btn-big" href="${esc(p.edition || p.pdf)}" target="_blank" rel="noopener">${T('SEE FULL EDITION')}${arrow('ne')}</a>` : isEvent || isMerch ? '' : `<p class="pj-soon">${T('FULL EDITION COMING SOON')}</p>`}
               </div>
             </div>` : `
             <div class="mag" data-pdf="${esc(p.pdf || '')}">
@@ -172,7 +172,7 @@
           </section>
           ${p.video ? `<section class="pj-section pj-video reveal" style="--d:.5s"><h3>${T(isEvent ? 'THE NIGHT' : 'MOTION')}</h3><video src="${esc(p.video)}" controls playsinline preload="metadata"></video></section>` : ''}
           <section class="pj-section">
-            <h3 class="reveal" style="--d:.5s">${T(isEvent ? 'PHOTOS' : 'BEHIND THE SCENES')}</h3>
+            <h3 class="reveal" style="--d:.5s">${T(isEvent ? 'PHOTOS' : isMerch ? 'THE SHOOT' : 'BEHIND THE SCENES')}</h3>
             <div class="pj-gallery">${imgs}</div>
           </section>
           ${locked || !(p.promo || []).length ? '' : `<section class="pj-section">

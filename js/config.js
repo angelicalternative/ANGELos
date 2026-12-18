@@ -311,5 +311,26 @@ window.SITE = {
         { src: 'assets/work/unbound/unbound-09.jpg' },
         { src: 'assets/work/unbound/unbound-10.jpg' },
       ], promo: [], video: '', links: [] },
+    { id: 'tote', title: "Your Favorite's Favorite", date: 'NOV 2026', color: '#f4ead2', ink: '#14140f', kind: 'merch',
+      tag: 'MERCH · ANGELO STUDIO TOTE BAG', role: 'Designer · Photoshoot planning', format: 'Canvas tote bag · Merch',
+      favicon: 'assets/icons/tote.svg',
+      cover: 'assets/work/tote/cover.jpg',
+      summary: "Angelo Studio's first piece of merch: a natural canvas tote printed with the studio's name under the line \u201cYour favorite's favorite.\u201d I designed the bag and planned the photoshoots, styling it for everyday life around town (feeding pigeons in the plaza, carrying books, bringing home groceries) so it would read as something you'd actually reach for every day, not just a logo. The tote was sold as Angelo Studio merch.",
+      es: {
+        tag: 'MERCH · TOTE BAG DE ANGELO STUDIO', role: 'Diseñador · Planeación de las sesiones de fotos', format: 'Tote bag de lona · Merch',
+        summary: 'La primera pieza de merch de Angelo Studio: una tote bag de lona natural con el nombre del estudio bajo la frase \u201cYour favorite\u2019s favorite.\u201d Diseñé la bolsa y planeé las sesiones de fotos, mostrándola en la vida diaria por el pueblo (dándole de comer a las palomas en la plaza, cargando libros, trayendo el mercado) para que se viera como algo que de verdad usarías todos los días, no solo un logo. La tote se vendió como merch de Angelo Studio.',
+        credits: ['Diseño y planeación de las sesiones', 'Fotografía', 'Modelos'],
+      },
+      credits: [
+        ['Design & photoshoot planning', 'Angelo Gibbs'],
+        ['Photography', 'Libni Ospina'],
+        ['Models', 'Salomé, Joe & Samantha'],
+      ],
+      pdf: '', images: [
+        { src: 'assets/work/tote/tote-01.jpg' },
+        { src: 'assets/work/tote/tote-02.jpg' },
+        { src: 'assets/work/tote/tote-03.jpg' },
+        { src: 'assets/work/tote/tote-04.jpg' },
+      ], promo: [], video: '', links: [] },
   ],
 };
