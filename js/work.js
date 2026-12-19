@@ -6,6 +6,7 @@
   const mw = document.getElementById('mw');
   const scan = mw.querySelector('.mw-scan');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PHONE = matchMedia('(max-width: 899px), (max-aspect-ratio: 4 / 5)');
   const compact = () => matchMedia('(max-width: 899px), (max-aspect-ratio: 4 / 5)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MOVE = reduce ? 0 : 820; // how long the bands take to rearrange (ms)
@@ -99,7 +100,35 @@
   mw.addEventListener('pointerover', e => { const b = e.target.closest('.band'); if (b && !mw.classList.contains('is-open')) showCover(b.dataset.id); });
   mw.addEventListener('focusin', e => { const b = e.target.closest('.band-hit'); if (b && !mw.classList.contains('is-open')) showCover(b.closest('.band').dataset.id); });
   coverBtn.addEventListener('click', () => open(shown));
-  setTimeout(() => mw.classList.remove('loading'), 1400);
+  // ── Intro: each band pours in like an 80s rainbow ribbon, in date order. It runs down its
+  // column, turns the corner and sweeps left along its row; the title and date appear as the
+  // colour reaches them (they live inside the band, so the same mask uncovers them).
+  // Phones get the same idea on their stacked rows: each one sweeps in from the side.
+  function intro() {
+    const done = () => mw.classList.remove('loading');
+    if (reduce || typeof Element.prototype.animate !== 'function') return done();
+    const pct = (v, total) => (v / total) * 100 + '%';
+    let last = null;
+    bands.forEach((b, k) => {
+      const W = edges[k], H = edges[k] - 84;              // the band's box, in Figma units
+      const cl = (k ? edges[k - 1] : 506), rt = tops[k] - 84; // where its column and row start
+      const X = v => pct(v, W), Y = v => pct(v, H), B = '-30%';
+      const poly = pts => `polygon(${pts.map(([x, y]) => `${x} ${y}`).join(', ')})`;
+      const frames = PHONE.matches
+        ? [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }]
+        : [
+            // down the column…
+            { clipPath: poly([[X(cl), B], [X(W), B], [X(W), '0%'], [X(cl), '0%'], [X(cl), '0%'], [X(cl), '0%']]), offset: 0 },
+            { clipPath: poly([[X(cl), B], [X(W), B], [X(W), Y(rt)], [X(cl), Y(rt)], [X(cl), Y(rt)], [X(cl), Y(rt)]]), offset: rt / (H + cl) },
+            { clipPath: poly([[X(cl), B], [X(W), B], [X(W), '100%'], [X(cl), '100%'], [X(cl), Y(rt)], [X(cl), Y(rt)]]), offset: H / (H + cl) },
+            // …round the corner and left along the row
+            { clipPath: poly([[X(cl), B], [X(W), B], [X(W), '100%'], [B, '100%'], [B, Y(rt)], [X(cl), Y(rt)]]), offset: 1 },
+          ];
+      last = b.animate(frames, { duration: PHONE.matches ? 520 : 1150, delay: 120 + k * (PHONE.matches ? 110 : 170), easing: 'cubic-bezier(.55, 0, .25, 1)', fill: 'backwards' });
+    });
+    if (last) last.finished.then(done, done); else done();
+  }
+  intro();
 
   // ── Hover: layered parallax + the hovered title leans toward the cursor ──
   let raf = 0, pointer = null;
@@ -244,7 +273,6 @@
   // On the first screen they float in the corner; inside a project they move into its top row
   // (next to "All work") so they never cover the project's text.
   const prefsHome = () => document.querySelector('.site-prefs');
-  const PHONE = matchMedia('(max-width: 899px), (max-aspect-ratio: 4 / 5)');
   PHONE.addEventListener('change', () => { if (!active) dockPrefs(null); });
   function dockPrefs(panel) {
     const prefs = prefsHome();

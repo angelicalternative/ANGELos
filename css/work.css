@@ -461,9 +461,12 @@ body.work-page { background: var(--maroon); }
   .lb-prev { grid-column: 1; } .lb-next { grid-column: 2; }
 }
 
-/* Old-computer loading: the whole page paints top→bottom as one sheet, in visible steps, and the
-   white scan line rides exactly on the painted edge (same box, same timing, same steps). */
-.mw.loading { animation: paint 1.3s steps(26, end) both; }
+/* Loading: the bands pour in as ribbons (js/work.js, intro); the cover and the contact panel fade in
+   behind them. The old white scan line is retired. */
+.mw-scan { display: none !important; }
+.mw.loading .mw-cover-stack, .mw.loading .mw-info > * { animation: introFade .5s ease .25s both; }
+.mw.loading .mw-info > * { animation-delay: .7s; }
+@keyframes introFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .mw-scan {
   position: absolute;
   left: 0;
@@ -482,7 +485,7 @@ body.work-page { background: var(--maroon); }
 @keyframes scan { 0% { top: 0; opacity: 1; } 99% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .mw.loading, .mw.loading .mw-scan, .mw-info-icon:hover img { animation: none; }
+  .mw.loading .mw-cover-stack, .mw.loading .mw-info > *, .mw-info-icon:hover img { animation: none; }
   .band, .band-title, .band-date, .pj-drop, .reveal, .mag-spread { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
 
