@@ -303,10 +303,10 @@ window.SITE = {
         { src: 'assets/work/face-a/promo-08.jpg', caption: 'Gaia: Closer to Closure, Lexi Jayde' },
         { src: 'assets/work/face-a/promo-09.jpg', caption: 'Libni: 111xpantia, Fuerza Regida' },
       ],
-      // Screenshots of the two FACE A websites: facea.lat (public) and faceainvite.lat (invite portal).
+      // Screenshots of the two FACE A websites: the public event page and faceainvite.lat (invite portal).
       site: [
-        { src: 'assets/work/face-a/web-01.jpg', caption: "facea.lat, the public event page: tickets and the night's concept.",
-          es: { caption: 'facea.lat, la página pública del evento: boletas y el concepto de la noche.' } },
+        { src: 'assets/work/face-a/web-01.jpg', caption: "The public event page: tickets and the night's concept.",
+          es: { caption: 'La página pública del evento: boletas y el concepto de la noche.' } },
         { src: 'assets/work/face-a/web-02.jpg', caption: 'The concept: a night where the record runs the show.',
           es: { caption: 'El concepto: una noche donde el disco manda.' } },
         { src: 'assets/work/face-a/web-03.jpg', caption: 'Two tickets: bring a vinyl and pay less, or come standard.',
@@ -326,7 +326,6 @@ window.SITE = {
         { src: 'assets/work/face-a/web-10b.jpg', caption: 'The winner page: cracking the code opened a hidden check-in screen.',
           es: { caption: 'La página del ganador: descifrar el código abría una pantalla secreta de registro.' } },
       ], video: '', links: [
-        { label: 'facea.lat', url: 'https://facea.lat/' },
         { label: 'faceainvite.lat (password: sulco)', url: 'https://faceainvite.lat/' },
       ] },
     { id: 'unbound', title: 'UNBOUND', date: 'OCT 2026', color: '#44d95f', ink: '#000000',
