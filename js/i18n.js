@@ -42,7 +42,7 @@
     'My Work': 'Mi Trabajo', 'Email': 'Correo', 'Based in': 'Ubicación',
     'View Resume': 'Ver hoja de vida', 'Download Resume': 'Descargar hoja de vida',
     siteRole: 'Director Creativo y Diseñador Gráfico', studio: 'Fundador, Angelo Studio',
-    'View project': 'Ver proyecto', 'Click a project to open it': 'Haz clic en un proyecto para abrirlo',
+    'View project': 'Ver proyecto',
     'Click or scroll to zoom': 'Haz clic o desplázate para hacer zoom', 'Pinch to zoom': 'Pellizca para hacer zoom',
     'WHAT I DID': 'LO QUE HICE', 'INSIDE THE ISSUE': 'DENTRO DE LA EDICIÓN', 'Read the full edition': 'Lee la edición completa',
     'THE CODE CAMPAIGN & WEBSITES': 'LA CAMPAÑA DEL CÓDIGO Y LAS PÁGINAS WEB', 'PROCESS': 'PROCESO', 'Photography by': 'Fotografía de',

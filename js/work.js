@@ -84,8 +84,7 @@
   const DEFAULT_COVER = projects.some(p => p.id === 'face-a') ? 'face-a' : projects[0].id;
   let shown = null;
   cover.innerHTML = `<button class="mw-cover-btn" type="button"><span class="mw-cover-stack">${projects.map(p =>
-    `<img src="${esc(p.thumb || p.cover)}" alt="" data-id="${esc(p.id)}" />`).join('')}</span></button>
-    <p class="mw-cover-hint" aria-hidden="true">${esc(T('Click a project to open it'))}</p>`;
+    `<img src="${esc(p.thumb || p.cover)}" alt="" data-id="${esc(p.id)}" />`).join('')}</span></button>`;
   const coverBtn = cover.querySelector('.mw-cover-btn');
   function showCover(id) {
     const p = projects.find(x => x.id === id);
@@ -451,7 +450,6 @@
     drawInfo();
     dockPrefs(null);
     bands.forEach((b, k) => { b.querySelector('.band-label').textContent = P(projects[k], 'label'); b.querySelector('.band-go').firstChild.textContent = T('View project') + ' '; });
-    cover.querySelector('.mw-cover-hint').textContent = T('Click a project to open it');
     { const id = shown; shown = null; showCover(id); }
     lb.querySelector('.lb-close').textContent = T('CLOSE');
     bands.forEach(b => { const pnl = b.querySelector('.band-panel'); if (b !== active) { delete pnl.dataset.built; pnl.innerHTML = ''; } });
