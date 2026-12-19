@@ -461,8 +461,9 @@ body.work-page { background: var(--maroon); }
   .lb-prev { grid-column: 1; } .lb-next { grid-column: 2; }
 }
 
-/* Old-computer loading: paint top→bottom in visible steps with a scan line. */
-.mw.loading > :not(.mw-scan) { animation: paint 1.3s steps(26, end) both; }
+/* Old-computer loading: the whole page paints top→bottom as one sheet, in visible steps, and the
+   white scan line rides exactly on the painted edge (same box, same timing, same steps). */
+.mw.loading { animation: paint 1.3s steps(26, end) both; }
 .mw-scan {
   position: absolute;
   left: 0;
@@ -474,13 +475,14 @@ body.work-page { background: var(--maroon); }
   z-index: 60;
   opacity: 0;
   pointer-events: none;
+  transform: translateY(-100%); /* sits just inside the painted edge, so the clip never hides it */
 }
 .mw.loading .mw-scan { animation: scan 1.3s steps(26, end) both; }
 @keyframes paint { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes scan { 0% { top: 0; opacity: 1; } 99% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .mw.loading > *, .mw.loading .mw-scan, .mw-info-icon:hover img { animation: none; }
+  .mw.loading, .mw.loading .mw-scan, .mw-info-icon:hover img { animation: none; }
   .band, .band-title, .band-date, .pj-drop, .reveal, .mag-spread { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
 
