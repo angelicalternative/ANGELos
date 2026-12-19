@@ -81,7 +81,7 @@
   // ── First screen: the big frame shows a project's cover (FACE A by default) ──
   // Hovering or focusing a band swaps the cover; clicking the cover opens that project.
   const cover = mw.querySelector('.mw-cover');
-  const DEFAULT_COVER = projects.some(p => p.id === 'face-a') ? 'face-a' : projects[0].id;
+  const DEFAULT_COVER = projects.some(p => p.id === 'pedro') ? 'pedro' : projects[0].id;
   let shown = null;
   cover.innerHTML = `<button class="mw-cover-btn" type="button"><span class="mw-cover-stack">${projects.map(p =>
     `<img src="${esc(p.thumb || p.cover)}" alt="" data-id="${esc(p.id)}" />`).join('')}</span></button>`;
