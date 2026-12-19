@@ -3,7 +3,7 @@
 //  Files referenced here live in /assets (see assets/README.md).
 // ─────────────────────────────────────────────────────────────
 window.SITE = {
-  email: 'angelicalternative@gmail.com',
+  email: 'miguelgibbs2008@gmail.com',
 
   substackUrl: 'https://angelicalternative.substack.com/',
   location: 'Miami Beach, FL',
