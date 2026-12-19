@@ -35,7 +35,7 @@
   const nm = n, STEP = (982 - 511) / nm;
   const edges = projects.map((_, k) => Math.round(511 + (k + 1) * STEP));
   const tops = [511, ...edges.slice(0, -1)];
-  const titleX = [38, 48, 84, 150, 226];
+  const titleX = [38, 50, 116, 286];
   const bands = projects.map((p, idx) => {
     const k = idx;
     const left = k ? edges[k - 1] : 506;
