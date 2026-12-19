@@ -130,6 +130,16 @@
   }
   intro();
 
+  // The band's visible L (its colour minus the inner bands' corner), as a clip in its own box.
+  // Opening grows that L into the full page; closing shrinks it back, so nothing pops on top.
+  function lShape(k) {
+    const W = edges[k], H = edges[k] - 84, cl = k ? edges[k - 1] : 506, rt = tops[k] - 84, B = '-30%';
+    const X = v => (v / W) * 100 + '%', Y = v => (v / H) * 100 + '%';
+    return { l: `polygon(${X(cl)} ${B}, 100% ${B}, 100% 100%, ${B} 100%, ${B} ${Y(rt)}, ${X(cl)} ${Y(rt)})`,
+             full: `polygon(${B} ${B}, 100% ${B}, 100% 100%, ${B} 100%, ${B} ${B}, ${B} ${B})` };
+  }
+  const EASE = 'cubic-bezier(.7, 0, .2, 1)'; // same as --ease, so the clip and the bands move as one
+
   // ── Hover: layered parallax + the hovered title leans toward the cursor ──
   let raf = 0, pointer = null;
   mw.addEventListener('pointermove', e => {
@@ -303,6 +313,10 @@
     others.forEach((b, i) => b.style.setProperty('--tab', String(others.length - i)));
     mw.style.setProperty('--ntabs', String(others.length));
     resetParallax();
+    if (!switching && !instant && !reduce && !PHONE.matches) {
+      const L = lShape(k);
+      band.animate([{ clipPath: L.l }, { clipPath: L.full }], { duration: MOVE, easing: EASE });
+    }
     mw.classList.add('is-open');
     band.classList.add('is-active');
     band.querySelector('.band-hit').setAttribute('aria-expanded', 'true');
@@ -325,6 +339,15 @@
     showCover(band.dataset.id);
     band.querySelectorAll('video').forEach(v => v.pause());
     setTimeout(() => {
+      // Stay on top while shrinking back, so the push runs cleanly in reverse.
+      band.classList.add('is-leaving');
+      mw.classList.add('is-settling');
+      let shrink = null;
+      if (!reduce && !PHONE.matches) {
+        const L = lShape(bands.indexOf(band));
+        shrink = band.animate([{ clipPath: L.full }, { clipPath: L.l }], { duration: MOVE, easing: EASE, fill: 'forwards' });
+      }
+      setTimeout(() => { band.classList.remove('is-leaving'); mw.classList.remove('is-settling'); if (shrink) shrink.cancel(); }, reduce ? 0 : MOVE + 50);
       mw.classList.remove('is-open');
       band.classList.remove('is-active');
       band.querySelector('.band-hit').setAttribute('aria-expanded', 'false');

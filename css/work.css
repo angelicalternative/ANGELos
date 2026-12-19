@@ -35,7 +35,7 @@ body.work-page { background: var(--maroon); }
   overflow: hidden;
   z-index: 40;
   background: #000;
-  transition: transform .7s var(--ease), opacity .5s;
+  transition: transform .8s var(--ease);
 }
 .mw-cover-btn { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .mw-cover-btn:focus-visible { outline: 4px solid #fff; outline-offset: -10px; }
@@ -65,7 +65,7 @@ body.work-page { background: var(--maroon); }
   place-items: center;
   background: #000;
   z-index: 40;
-  transition: transform .6s var(--ease), opacity .4s;
+  transition: transform .8s var(--ease);
 }
 .mw-header h1 { margin: 0; color: #fff; font-weight: 400; font-size: calc(52 * var(--u)); line-height: 1; }
 .mw-home {
@@ -97,7 +97,7 @@ body.work-page { background: var(--maroon); }
   padding: calc(40 * var(--u)) calc(56 * var(--u)) calc(56 * var(--u)) calc(72 * var(--u));
   color: #F2EEE3;
   font-family: var(--serif);
-  transition: opacity .4s, transform .6s var(--ease);
+  transition: transform .8s var(--ease);
 }
 .mw-info-icon { display: inline-block; align-self: flex-start; flex: none; margin-bottom: calc(22 * var(--u)); }
 .mw-info-icon img { display: block; width: calc(120 * var(--u)); height: calc(120 * var(--u)); image-rendering: pixelated; }
@@ -121,7 +121,7 @@ body.work-page { background: var(--maroon); }
   transition: background-color .2s, color .2s;
 }
 .mw-info .mw-info-btn:hover, .mw-info .mw-info-btn:focus-visible { background: #F2EEE3; color: var(--maroon); }
-.mw.is-open .mw-info { opacity: 0; transform: translateX(40px); pointer-events: none; }
+.mw.is-open .mw-info { transform: translateX(102%); pointer-events: none; }
 
 /* Pixel arrows inside buttons and links */
 .px-arrow { display: inline-block; width: .7em; height: .7em; margin-left: .45em; vertical-align: -.02em; flex: none; }
@@ -200,10 +200,15 @@ body.work-page { background: var(--maroon); }
   transform: translateX(-50%) rotate(180deg);
 }
 .mw:not(.is-open) .band:hover { filter: brightness(1.08) saturate(1.06); }
+/* Coming back from a project, titles wait for their bands to land before fading in. */
+.mw.is-settling .band-title, .mw.is-settling .band-date { transition-delay: .55s, 0s, 0s, 0s, 0s; }
 
-/* ── Open: chosen band fills the page, the rest become tabs on the right ── */
-.mw.is-open .mw-cover { transform: translateX(-102%); opacity: 0; }
-.mw.is-open .mw-header { transform: translateY(-102%); opacity: 0; }
+/* ── Open: the chosen band grows on top and pushes everything out of its way: the cover off to the
+   left, the header up, the contact panel right, and the other bands out from under its right edge,
+   where they stay as tabs. Closing runs the same push backwards (.is-leaving keeps it on top). ── */
+.mw.is-open .mw-cover { transform: translateX(-102%); }
+.mw.is-open .mw-header { transform: translateY(-102%); }
+.band.is-leaving { z-index: 35; }
 .mw.is-open .band { --px: 0px; --py: 0px; }
 .mw.is-open .band:not(.is-active) {
   left: calc(100% - var(--tab) * var(--tabw));
@@ -220,7 +225,7 @@ body.work-page { background: var(--maroon); }
   top: 0;
   width: calc(100% - var(--ntabs) * var(--tabw));
   height: 100%;
-  z-index: 25;
+  z-index: 35;
 }
 .mw.is-open .band.is-active .band-title,
 .mw.is-open .band.is-active .band-date { opacity: 0; }
