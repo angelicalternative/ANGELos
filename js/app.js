@@ -4,6 +4,13 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
+  // Name timer (see SITE.name in config.js).
+  const aboutName = $('.about-head h1');
+  if (aboutName) aboutName.textContent = SITE.name.toUpperCase();
+  const aboutPhoto = $('.about-photo');
+  if (aboutPhoto) aboutPhoto.alt = SITE.name;
+  if (document.title === 'Angelo Gibbs') document.title = SITE.name;
+
   document.querySelectorAll('[data-glyph]').forEach(el => { el.innerHTML = Pixel.glyph(el.dataset.glyph); });
   document.querySelectorAll('.px-box').forEach(Pixel.decorate);
 

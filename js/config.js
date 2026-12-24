@@ -3,6 +3,10 @@
 //  Files referenced here live in /assets (see assets/README.md).
 // ─────────────────────────────────────────────────────────────
 window.SITE = {
+  // The name shown in About Me, the My Work panel and the browser tab.
+  // "Miguel Gibbs" until March 24, 2027, then it goes back to "Angelo Gibbs" on its own.
+  get name() { return Date.now() < Date.UTC(2027, 2, 24) ? 'Miguel Gibbs' : 'Angelo Gibbs'; },
+
   email: 'miguelgibbs2008@gmail.com',
 
   substackUrl: 'https://angelicalternative.substack.com/',

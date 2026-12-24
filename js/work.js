@@ -4,6 +4,10 @@
   const projects = SITE.projects;
   const n = projects.length;
   const mw = document.getElementById('mw');
+  // Name timer (see SITE.name in config.js).
+  const infoName = mw.querySelector('.mw-info-name');
+  if (infoName) infoName.textContent = SITE.name;
+  document.title = document.title.replace('Angelo Gibbs', SITE.name);
   const scan = mw.querySelector('.mw-scan');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PHONE = matchMedia('(max-width: 899px), (max-aspect-ratio: 4 / 5)');
@@ -320,7 +324,7 @@
     mw.classList.add('is-open');
     band.classList.add('is-active');
     band.querySelector('.band-hit').setAttribute('aria-expanded', 'true');
-    document.title = `${projects[k].title} · Angelo Gibbs`;
+    document.title = `${projects[k].title} · ${window.SITE.name}`;
     setFavicon(projects[k]);
     if (push) history.pushState({ id }, '', '#' + id);
     // Once the bands have moved, the project drops down and fades in.
@@ -354,7 +358,7 @@
       band.querySelector('.band-hit').focus({ preventScroll: true });
     }, reduce ? 0 : 280);
     active = null;
-    document.title = `${T('My Work')} · Angelo Gibbs`;
+    document.title = `${T('My Work')} · ${window.SITE.name}`;
     setFavicon(null);
     if (push) history.pushState({}, '', location.pathname + location.search);
   }
@@ -510,9 +514,9 @@
       dockPrefs(pnl);
       pnl.scrollTop = top;
       loadMag(active.querySelector('.mag'));
-    } else document.title = `${T('My Work')} · Angelo Gibbs`;
+    } else document.title = `${T('My Work')} · ${window.SITE.name}`;
   });
-  if (I18N.es) document.title = `${T('My Work')} · Angelo Gibbs`;
+  if (I18N.es) document.title = `${T('My Work')} · ${window.SITE.name}`;
 
   window.addEventListener('popstate', () => {
     const id = location.hash.slice(1);
