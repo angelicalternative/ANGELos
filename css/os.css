@@ -202,6 +202,7 @@ img { image-rendering: pixelated; }
 }
 .about-head { padding-top: 40px; text-align: center; }
 .about-head h1 { margin: 0; font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: .02em; }
+.about-head h1.is-long { font-size: 46px; line-height: 1.1; }
 .about-role { margin: 6px 0 12px; font-family: var(--serif); font-size: 25px; }
 .stats {
   margin: 0;
@@ -939,6 +940,7 @@ html[data-cvd] .mw-info a, html[data-cvd] .contact-addr { text-decoration: under
   .about-photo { width: 100%; height: auto; aspect-ratio: 1; }
   .about-head { padding: 0 16px; }
   .about-head h1 { font-size: 40px; }
+  .about-head h1.is-long { font-size: 30px; }
   .about-bio { margin: 0 16px; font-size: 20px; }
   .zoom { margin-left: 0; }
   /* Globe: stack the globe over the stats so the country list gets the full width. */

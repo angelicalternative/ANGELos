@@ -6,7 +6,7 @@
 
   // Name timer (see SITE.name in config.js).
   const aboutName = $('.about-head h1');
-  if (aboutName) aboutName.textContent = SITE.name.toUpperCase();
+  if (aboutName) { aboutName.textContent = SITE.name.toUpperCase(); aboutName.classList.toggle('is-long', SITE.name.length > 16); }
   const aboutPhoto = $('.about-photo');
   if (aboutPhoto) aboutPhoto.alt = SITE.name;
   if (document.title === 'Angelo Gibbs') document.title = SITE.name;
